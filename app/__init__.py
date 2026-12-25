@@ -27,6 +27,9 @@ def create_app(config_object=Config) -> Flask:
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     app.config["UPLOAD_FOLDER"].mkdir(parents=True, exist_ok=True)
 
+    from .utils.uploads import serve_upload
+    app.add_url_rule("/static/uploads/<filename>", endpoint="stored_upload", view_func=serve_upload)
+
     db.init_app(app)
 
     from .routes.public import public_bp

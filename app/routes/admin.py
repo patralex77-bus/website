@@ -17,7 +17,7 @@ from ..models import (
 )
 from ..utils.csrf import validate_csrf_token
 from ..utils.slug import slugify
-from ..utils.uploads import save_uploaded_image
+from ..utils.uploads import save_uploaded_image, media_exists, r2_enabled, r2_client, bucket
 from ..utils.pricing import calculate_price
 from ..utils.email_notifications import get_email_settings, send_test_notification
 
@@ -1423,7 +1423,7 @@ def _static_media_path(file_path: str | None) -> Path | None:
 
 def _media_file_exists(media: MediaFile) -> bool:
     path = _static_media_path(media.file_path)
-    return bool(path and path.exists())
+    return bool(path and path.exists()) or media_exists(media.file_path)
 
 
 def _media_references(media: MediaFile) -> list[str]:
@@ -1500,9 +1500,13 @@ def media_delete(media_id: int):
     removed_physical_file = False
     if exists and absolute_path and not references:
         try:
-            absolute_path.unlink()
+            if r2_enabled() and file_path.startswith("uploads/"):
+                r2_client().delete_object(Bucket=bucket(), Key=file_path)
+            if absolute_path.exists():
+                absolute_path.unlink()
             removed_physical_file = True
-        except OSError:
+        except Exception:
+            current_app.logger.exception("Media deletion failed")
             removed_physical_file = False
 
     db.session.commit()
