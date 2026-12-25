@@ -1,4 +1,4 @@
-{% if config.GA4_MEASUREMENT_ID and request.host == 'austria-express.eu' and request.blueprint in ['public', 'seo_landing'] %}
+{% if config.GA4_MEASUREMENT_ID and request.host.split(':')[0].lower() == 'austria-express.eu' and request.blueprint in ['public', 'seo_landing'] %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics-consent.css') }}">
 <section id="ae-cookie-banner" hidden aria-labelledby="ae-cookie-title">
   <h2 id="ae-cookie-title">Cookie-Einstellungen</h2>
