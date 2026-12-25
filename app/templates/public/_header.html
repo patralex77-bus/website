@@ -52,7 +52,7 @@
   <div class="ae-wrap">
     <div class="ae-top">
       <a href="{{ url_for('public.index') }}" aria-label="Austria Express – Startseite" style="min-width:0">
-        <img class="ae-logo" src="{{ url_for('static', filename='images/austria-express-logo-v1.png') }}" alt="Austria Express Logo" width="2048" height="682">
+        <img class="ae-logo" src="{{ url_for('static', filename='images/austria-express-logo-v2-320.webp') }}" srcset="{{ url_for('static', filename='images/austria-express-logo-v2-320.webp') }} 320w, {{ url_for('static', filename='images/austria-express-logo-v2-640.webp') }} 640w" sizes="(max-width: 640px) 138px, {% if request.endpoint == 'public.index' %}312px{% else %}192px{% endif %}" alt="Austria Express Logo" width="640" height="213" decoding="async">
       </a>
       <div class="ae-contacts">
         <a class="ae-contact" href="tel:+43676849113200" aria-label="Telefon +43 676 849 113 200">Telefon <span class="ae-number">+43 676 849 113 200</span></a>

@@ -2,6 +2,8 @@
 set -e
 
 echo "Starting Austria Express..."
+echo "Preparing optimized brand assets..."
+python tools/optimize_brand_assets.py
 echo "Running database initialization..."
 flask --app run.py init-db
 
