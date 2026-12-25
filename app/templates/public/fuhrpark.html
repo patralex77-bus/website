@@ -70,9 +70,9 @@
           <article class="vehicle-card rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm" data-vehicle="{{ v.slug }}" data-tags="{{ v.suitable_for or '' }} {{ v.category|lower }}">
             <div class="relative mb-5">
               {% if v.main_image %}
-                <img src="{{ url_for('static', filename=v.main_image) }}" alt="{{ v.alt_text or v.name }}" class="h-56 w-full rounded-3xl object-cover" loading="lazy" decoding="async">
+                <img src="{{ url_for('static', filename=v.main_image, size='thumb') }}" alt="{{ v.alt_text or v.name }}" class="h-56 w-full rounded-3xl object-cover" loading="lazy" decoding="async">
               {% elif v.images %}
-                <img src="{{ url_for('static', filename=v.images[0].image_path) }}" alt="{{ v.images[0].alt_text or v.name }}" class="h-56 w-full rounded-3xl object-cover" loading="lazy" decoding="async">
+                <img src="{{ url_for('static', filename=v.images[0].image_path, size='thumb') }}" alt="{{ v.images[0].alt_text or v.name }}" class="h-56 w-full rounded-3xl object-cover" loading="lazy" decoding="async">
               {% else %}
                 <div class="flex h-56 items-center justify-center rounded-3xl bg-slate-100 text-6xl">{{ v.alt_text or '🚌' }}</div>
               {% endif %}
