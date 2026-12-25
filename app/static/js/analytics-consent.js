@@ -42,8 +42,8 @@
     choice = value;
     try { localStorage.setItem(key, JSON.stringify({value,at:Date.now()})); } catch {}
     banner.hidden = true;
-    if (value === "granted") { start(); manager.focus(); }
-    else { window["ga-disable-" + id] = true; clearCookies(); if (wasActive) location.reload(); else manager.focus(); }
+    if (value === "granted") { start(); manager.focus({preventScroll:true}); }
+    else { window["ga-disable-" + id] = true; clearCookies(); if (wasActive) location.reload(); else manager.focus({preventScroll:true}); }
   }
   banner.querySelectorAll("[data-consent]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.consent)));
   manager.addEventListener("click",()=>{ banner.hidden = false; banner.querySelector("button").focus(); });
