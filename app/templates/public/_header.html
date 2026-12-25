@@ -1,0 +1,71 @@
+<style>
+  #ae-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 8px #0f172a0d}
+  #ae-header .ae-wrap{max-width:1280px;margin:auto;padding:0 20px}
+  #ae-header .ae-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+  #ae-header .ae-logo{display:block;width:auto;height:64px;max-width:100%;object-fit:contain}
+  #ae-header.ae-home:not(.ae-compact) .ae-logo{height:104px}
+  #ae-header .ae-contacts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  #ae-header .ae-contact{display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;white-space:nowrap}
+  #ae-header .ae-wa{background:#15803d;color:white;border-color:#15803d}
+  #ae-header .ae-nav{display:flex;gap:4px;align-items:center;border-top:1px solid #e2e8f0;padding:5px 0;overflow-x:auto;scrollbar-width:thin}
+  #ae-header .ae-nav a{flex:none;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:700;color:#1e293b;text-decoration:none;white-space:nowrap}
+  #ae-header .ae-nav a:hover,#ae-header .ae-nav a[aria-current="page"]{background:#b91c1c;color:white}
+  #ae-header a:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
+  html{scroll-padding-top:var(--ae-header-height,130px)}
+  @media(max-width:640px){
+    #ae-header .ae-wrap{padding:0 10px}
+    #ae-header .ae-top{gap:6px;padding:5px 0}
+    #ae-header .ae-logo,#ae-header.ae-home:not(.ae-compact) .ae-logo{height:46px}
+    #ae-header .ae-contact{padding:7px 8px;font-size:12px}
+    #ae-header .ae-number{display:none}
+    #ae-header .ae-nav a{font-size:13px;padding:8px 10px}
+  }
+</style>
+<header id="ae-header" class="{% if request.endpoint == 'public.index' %}ae-home{% else %}ae-compact{% endif %}">
+  <div class="ae-wrap">
+    <div class="ae-top">
+      <a href="{{ url_for('public.index') }}" aria-label="Austria Express – Startseite" style="min-width:0">
+        <img class="ae-logo" src="{{ url_for('static', filename='images/austria-express-logo-v1.png') }}" alt="Austria Express Logo" width="2048" height="682">
+      </a>
+      <div class="ae-contacts">
+        <a class="ae-contact" href="tel:+43676849113200" aria-label="Telefon +43 676 849 113 200">Telefon <span class="ae-number">+43 676 849 113 200</span></a>
+        <a class="ae-contact ae-wa" href="https://wa.me/43676849113200">WhatsApp</a>
+      </div>
+    </div>
+    <nav class="ae-nav" aria-label="Hauptnavigation">
+      {% for endpoint, label in [('public.bus_rental','Bus Rental'),('public.index','Tours'),('public.schulen','Schulen'),('public.fuhrpark','Fuhrpark'),('public.anfrage','Anfrage'),('public.aktuelles','Aktuelles'),('public.contact','Kontakt')] %}
+        <a href="{{ url_for(endpoint) }}{% if label == 'Tours' %}#tours{% endif %}" {% if request.endpoint == endpoint and label != 'Tours' %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<script>
+(function(){
+  const header=document.getElementById('ae-header');
+  const root=document.documentElement;
+  const home=header.classList.contains('ae-home');
+  function measure(){root.style.setProperty('--ae-header-height',(header.offsetHeight+12)+'px');}
+  function update(){
+    if(home){
+      if(location.hash || window.scrollY>160) header.classList.add('ae-compact');
+      else if(window.scrollY<30) header.classList.remove('ae-compact');
+    }
+    measure();
+    const tours=header.querySelector('a[href$="#tours"]');
+    if(home && location.hash==='#tours') tours.setAttribute('aria-current','page');
+    else tours.removeAttribute('aria-current');
+  }
+  update();
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',measure,{passive:true});
+  if('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+  function alignTours(){
+    if(!home || location.hash!=='#tours') return;
+    update();
+    const target=document.getElementById('tours');
+    if(target) target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  window.addEventListener('hashchange',alignTours);
+  window.addEventListener('load',alignTours,{once:true});
+})();
+</script>
