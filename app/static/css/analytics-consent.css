@@ -1,0 +1,10 @@
+#ae-cookie-banner[hidden]{display:none}
+#ae-cookie-banner{position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:42rem;margin:auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:1rem;padding:1.25rem;box-shadow:0 12px 40px #0f172a33;font:inherit}
+#ae-cookie-banner h2{font-size:1.15rem;font-weight:800;margin:0 0 .5rem}
+#ae-cookie-banner p{line-height:1.5;margin:0 0 1rem}
+#ae-cookie-banner a{text-decoration:underline;color:#991b1b}
+.ae-cookie-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.ae-cookie-actions button{flex:1;min-width:12rem;border-radius:.6rem;padding:.7rem 1rem;background:#fff;color:#991b1b;border:2px solid #991b1b;font-weight:700;cursor:pointer}
+.ae-cookie-actions button:focus-visible,#ae-cookie-settings:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#ae-cookie-settings{display:block;margin:.5rem auto 1rem;padding:.4rem .8rem;font-size:.85rem;text-decoration:underline;color:#475569;background:transparent;border:0;cursor:pointer}
+@media(max-width:480px){#ae-cookie-banner{bottom:.5rem;left:.5rem;right:.5rem;padding:1rem}.ae-cookie-actions button{min-width:100%}}

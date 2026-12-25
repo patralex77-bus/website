@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bewertung erhalten – Austria Express</title>
   <meta name="description" content="Vielen Dank für Ihre Bewertung. Austria Express prüft neue Kundenstimmen vor der Veröffentlichung." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/aktuelles-kundenstimmen" />
 
   <meta property="og:locale" content="de_AT" />
@@ -50,5 +50,6 @@
       <a href="{{ url_for('public.aktuelles') }}" class="mt-8 inline-flex rounded-2xl bg-red-700 px-6 py-4 font-black text-white hover:bg-red-800">Zurück</a>
     </div>
   </main>
+  {% include "public/_analytics.html" %}
 </body>
 </html>

@@ -73,3 +73,5 @@ class Config:
     # Cookie flags are kept conservative; can be hardened later when final domain/HTTPS is fixed.
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+
+    GA4_MEASUREMENT_ID = os.getenv("GA4_MEASUREMENT_ID", "").strip()

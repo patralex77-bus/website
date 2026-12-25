@@ -7,7 +7,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from flask import Blueprint, Response, current_app, flash, redirect, render_template, request, url_for
+from flask import Blueprint, Response, current_app, flash, redirect, render_template, request, session, url_for
 from sqlalchemy import asc, desc
 
 from ..extensions import db
@@ -259,7 +259,11 @@ def post_detail(slug: str):
 
 @public_bp.route("/kontakt")
 def contact():
-    return render_template("public/contact.html")
+    lead = session.pop("analytics_contact_lead", None)
+    response = current_app.make_response(render_template("public/contact.html", analytics_lead=lead))
+    if lead:
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @public_bp.route("/impressum")
@@ -725,7 +729,8 @@ def anfrage():
 
         notify_bus_rental_request(inquiry)
 
-        return render_template("public/bus_rental_thank_you.html")
+        session["analytics_inquiry_lead"] = "school" if request_kind == "school" else "bus_rental"
+        return redirect(url_for("public.inquiry_confirmation"), code=303)
 
     return render_template(
         "public/anfrage.html",
@@ -733,6 +738,17 @@ def anfrage():
         selected_school_slug=selected_school_slug,
         request_kind=request_kind,
     )
+
+
+@public_bp.get("/anfrage/danke")
+def inquiry_confirmation():
+    lead = session.pop("analytics_inquiry_lead", None)
+    if lead is None:
+        return redirect(url_for("public.anfrage"), code=303)
+    response = current_app.make_response(render_template("public/bus_rental_thank_you.html", analytics_lead=lead))
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Robots-Tag"] = "noindex"
+    return response
 
 
 @public_bp.post("/bewertungen")
@@ -833,5 +849,6 @@ def contact_submit():
 
     notify_contact_request(contact_request)
 
+    session["analytics_contact_lead"] = "contact"
     flash("Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.", "success")
     return redirect(url_for("public.contact"))

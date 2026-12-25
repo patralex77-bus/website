@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Anfrage erhalten – Austria Express</title>
   <meta name="description" content="Vielen Dank für Ihre Anfrage bei Austria Express. Wir prüfen Ihre Angaben und melden uns mit einem passenden Angebot." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/bus-rental" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/anfrage" />
 
   <meta property="og:locale" content="de_AT" />
   <meta property="og:type" content="website" />
@@ -47,8 +47,9 @@
       <div class="text-5xl">🚌</div>
       <h1 class="mt-5 text-3xl font-black">Vielen Dank für Ihre Anfrage</h1>
       <p class="mt-4 leading-7 text-slate-600">Ihre Bus Rental Anfrage wurde gespeichert und wird intern geprüft.</p>
-      <a href="{{ url_for('public.bus_rental') }}" class="mt-8 inline-flex rounded-2xl bg-red-700 px-6 py-4 font-black text-white hover:bg-red-800">Zurück</a>
+      <a href="{{ url_for('public.anfrage') }}" class="mt-8 inline-flex rounded-2xl bg-red-700 px-6 py-4 font-black text-white hover:bg-red-800">Zurück</a>
     </div>
   </main>
+  {% include "public/_analytics.html" %}
 </body>
 </html>

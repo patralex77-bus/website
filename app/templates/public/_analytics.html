@@ -1,0 +1,13 @@
+{% if config.GA4_MEASUREMENT_ID and request.host == 'austria-express.eu' and request.blueprint in ['public', 'seo_landing'] %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics-consent.css') }}">
+<section id="ae-cookie-banner" hidden aria-labelledby="ae-cookie-title">
+  <h2 id="ae-cookie-title">Cookie-Einstellungen</h2>
+  <p>Wir verwenden notwendige Cookies für die Website. Mit Ihrer Einwilligung nutzen wir Google Analytics für Nutzungsstatistiken und die Verbesserung unseres Angebots. Keine personalisierte Werbung. <a href="{{ url_for('public.datenschutz') }}">Datenschutz</a></p>
+  <div class="ae-cookie-actions">
+    <button type="button" data-consent="denied">Nur notwendige Cookies</button>
+    <button type="button" data-consent="granted">Statistik erlauben</button>
+  </div>
+</section>
+<button type="button" id="ae-cookie-settings">Cookie-Einstellungen</button>
+<script defer src="{{ url_for('static', filename='js/analytics-consent.js') }}" data-measurement-id="{{ config.GA4_MEASUREMENT_ID }}" data-lead="{{ analytics_lead|default('', true) }}"></script>
+{% endif %}

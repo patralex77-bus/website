@@ -55,13 +55,18 @@ def create_app(config_object=Config) -> Flask:
 
     @app.after_request
     def prevent_indexing_private_responses(response):
+        if request.path == "/static/images/austria-express-logo-v1.png" and response.status_code in {200, 304}:
+            response.cache_control.public = True
+            response.cache_control.max_age = 604800
+            response.cache_control.immutable = True
         if request.path == "/admin" or request.path.startswith("/admin/") or request.method == "POST":
             response.headers["X-Robots-Tag"] = "noindex"
         return response
 
     @app.context_processor
     def inject_csrf():
-        return {"csrf_token": get_csrf_token}
+        from .utils.site_schema import site_schema
+        return {"csrf_token": get_csrf_token, "site_schema": site_schema}
 
     register_cli(app)
     return app

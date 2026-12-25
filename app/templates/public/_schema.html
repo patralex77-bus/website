@@ -1,0 +1,2 @@
+{% set schema = site_schema(page if page is defined else none, post if post is defined else none) %}
+{% if schema %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}
