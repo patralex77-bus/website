@@ -1,0 +1,1 @@
+module.exports = { content: ['./app/templates/**/*.html', './app/static/js/**/*.js', './app/routes/**/*.py', './app/utils/**/*.py'], safelist: [{pattern: /^(bg|text|border|ring)-(slate|gray|red|green|emerald|amber|blue|white|black)(-[0-9]+)?$/, variants:['hover','focus']}], theme: {extend:{}}, plugins: [] };

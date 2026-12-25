@@ -13,7 +13,7 @@
   {% else %}
   <link rel="canonical" href="{{ request.base_url }}">
   {% endif %}
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind-public-v1.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
   {% include "public/_schema.html" %}
 </head>
