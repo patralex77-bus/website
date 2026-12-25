@@ -6,7 +6,9 @@ from pathlib import Path
 from decimal import Decimal
 
 import click
-from flask import Flask
+from urllib.parse import quote
+
+from flask import Flask, redirect, request
 from werkzeug.security import generate_password_hash
 
 from .config import Config
@@ -34,6 +36,28 @@ def create_app(config_object=Config) -> Flask:
     app.register_blueprint(public_bp)
     app.register_blueprint(seo_landing_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
+
+    # Keep Render's health check available on its original service hostname.
+    # Only redirect known production aliases; local and preview hosts are untouched.
+    @app.before_request
+    def redirect_legacy_hostname():
+        host = request.host.partition(":")[0].lower()
+        if request.path == "/health":
+            return None
+        if host not in {"website-mq6h.onrender.com", "www.austria-express.eu"}:
+            return None
+        path = quote(request.path, safe="/:@!$&'()*+,;=-._~")
+        target = "https://austria-express.eu" + path
+        if request.query_string:
+            target += "?" + request.query_string.decode("latin-1")
+        # Preserve non-GET methods, e.g. form submissions from a previously opened tab.
+        return redirect(target, code=301 if request.method in {"GET", "HEAD"} else 308)
+
+    @app.after_request
+    def prevent_indexing_private_responses(response):
+        if request.path == "/admin" or request.path.startswith("/admin/") or request.method == "POST":
+            response.headers["X-Robots-Tag"] = "noindex"
+        return response
 
     @app.context_processor
     def inject_csrf():

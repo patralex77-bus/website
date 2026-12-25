@@ -5,6 +5,7 @@ import os
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from flask import Blueprint, Response, current_app, flash, redirect, render_template, request, url_for
 from sqlalchemy import asc, desc
@@ -43,6 +44,7 @@ def _iso_date(value):
 def robots_txt():
     body = f"""User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: {_absolute_url('/sitemap.xml')}
 """
@@ -77,13 +79,11 @@ def sitemap_xml():
         {"loc": "/agb", "priority": "0.3", "changefreq": "yearly"},
     ]
 
-    now = datetime.now(timezone.utc).date().isoformat()
     urls = []
 
     for page in static_pages:
         urls.append({
             "loc": _absolute_url(page["loc"]),
-            "lastmod": now,
             "changefreq": page["changefreq"],
             "priority": page["priority"],
         })
@@ -105,9 +105,9 @@ def sitemap_xml():
 
     xml_items = []
     for item in urls:
+        lastmod = f"\n    <lastmod>{escape(item['lastmod'])}</lastmod>" if item.get("lastmod") else ""
         xml_items.append(f"""  <url>
-    <loc>{item['loc']}</loc>
-    <lastmod>{item['lastmod']}</lastmod>
+    <loc>{escape(item['loc'])}</loc>{lastmod}
     <changefreq>{item['changefreq']}</changefreq>
     <priority>{item['priority']}</priority>
   </url>""")
@@ -206,6 +206,10 @@ def fuhrpark():
 
 
 @public_bp.route("/aktuelles-kundenstimmen")
+def legacy_aktuelles():
+    return redirect(url_for("public.aktuelles"), code=301)
+
+
 @public_bp.route("/aktuelles")
 def aktuelles():
     selected_category = request.args.get("category", "all").strip()
