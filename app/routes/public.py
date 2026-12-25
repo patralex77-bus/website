@@ -206,7 +206,7 @@ def fuhrpark():
 
 
 @public_bp.route("/aktuelles-kundenstimmen")
-def legacy_aktuelles():
+def legacy_aktuelles_kundenstimmen():
     return redirect(url_for("public.aktuelles"), code=301)
 
 
