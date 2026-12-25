@@ -342,3 +342,15 @@ class PricingCalculation(db.Model):
     manual_note = db.Column(db.Text, nullable=True)
 
     created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+
+class LeadAttribution(db.Model):
+    __tablename__ = "lead_attributions"
+    id = db.Column(db.Integer, primary_key=True)
+    bus_request_id = db.Column(db.Integer, db.ForeignKey("bus_rental_requests.id", ondelete="CASCADE"), unique=True)
+    contact_request_id = db.Column(db.Integer, db.ForeignKey("contact_requests.id", ondelete="CASCADE"), unique=True)
+    source = db.Column(db.String(40), nullable=False)
+    landing = db.Column(db.String(240), nullable=False)
+    device = db.Column(db.String(20), nullable=False)
+    form_kind = db.Column(db.String(20), nullable=False)
+    bus_request = db.relationship("BusRentalRequest", backref=db.backref("attribution", uselist=False, cascade="all, delete-orphan"))
+    contact_request = db.relationship("ContactRequest", backref=db.backref("attribution", uselist=False, cascade="all, delete-orphan"))

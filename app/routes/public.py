@@ -724,6 +724,8 @@ def anfrage():
             req_kitchen=bool(request.form.get("req_kitchen")),
             status="new",
         )
+        from ..utils.lead_attribution import attach_attribution
+        attach_attribution(inquiry, "school" if request_kind == "school" else "bus_rental")
         db.session.add(inquiry)
         db.session.commit()
 
@@ -844,6 +846,8 @@ def contact_submit():
         ip_address=request.headers.get("X-Forwarded-For", request.remote_addr),
         user_agent=request.headers.get("User-Agent"),
     )
+    from ..utils.lead_attribution import attach_attribution
+    attach_attribution(contact_request, "contact")
     db.session.add(contact_request)
     db.session.commit()
 

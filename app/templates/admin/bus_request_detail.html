@@ -36,6 +36,15 @@
     </div>
 
     <h2 class="text-2xl font-black">Anfragedaten</h2>
+    <div class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+      <strong>Herkunft der Anfrage</strong>
+      {% if item.attribution %}
+      <div class="mt-2">Quelle: {{ item.attribution.source }}</div>
+      <div>Einstiegsseite: {{ item.attribution.landing }}</div>
+      <div>Gerät: {{ item.attribution.device }}</div>
+      <div>Formular: {{ item.attribution.form_kind }}</div>
+      {% else %}<div class="mt-2 text-slate-500">Nicht erfasst / keine Statistik-Einwilligung</div>{% endif %}
+    </div>
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       <div class="rounded-2xl bg-slate-50 p-4"><div class="text-xs font-black uppercase tracking-[.16em] text-slate-500">Kontakt</div><div class="mt-2 font-bold">{{ item.contact_name }}</div><div class="text-sm text-slate-600">{{ item.organisation or '-' }}</div></div>

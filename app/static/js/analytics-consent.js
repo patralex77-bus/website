@@ -16,7 +16,39 @@
   const send = (name, data = {}) => {
     if (active && choice === "granted") window.gtag("event", name, {...data, page_location: cleanLocation, page_referrer: referrer});
   };
+  const attributionKey = "ae_lead_source_v1";
+  let attribution = null;
+  function captureAttribution(){
+    try {
+      const old = JSON.parse(sessionStorage.getItem(attributionKey) || "null");
+      if(old && Date.now()-old.at < 1800000){ attribution=old; return; }
+    } catch {}
+    const q = new URLSearchParams(location.search);
+    let host = "";
+    try { host = new URL(document.referrer).hostname; } catch {}
+    const medium = (q.get("utm_medium") || "").toLowerCase();
+    let source = "Direct / Unknown";
+    if (/^(cpc|ppc|paidsearch)$/.test(medium) || q.has("gclid")) source="Paid Search";
+    else if (/social/.test(medium) || /(^|\.)(facebook\.com|instagram\.com|linkedin\.com|tiktok\.com)$/.test(host)) source="Social";
+    else if(q.has("utm_source") || medium) source="Campaign";
+    else if(/(^|\.)google\.[a-z.]+$/.test(host)) source="Google Organic";
+    else if(host && host!==location.hostname) source="Referral";
+    attribution={source,landing:location.pathname,device:matchMedia("(max-width: 767px)").matches?"Mobile":"Desktop / Tablet",at:Date.now()};
+    try { sessionStorage.setItem(attributionKey,JSON.stringify(attribution)); } catch {}
+  }
+  document.addEventListener("submit",event=>{
+    const form=event.target;
+    if(choice!=="granted" || !attribution || !(form instanceof HTMLFormElement)) return;
+    if(form.method.toLowerCase()!=="post" || new URL(form.action,location.href).origin!==location.origin) return;
+    if(!form.querySelector('[name="privacy_consent"]')) return;
+    for(const [name,value] of Object.entries({_ae_source:attribution.source,_ae_landing:attribution.landing,_ae_device:attribution.device})){
+      let field=form.querySelector('input[name="'+name+'"]');
+      if(!field){field=document.createElement("input");field.type="hidden";field.name=name;form.appendChild(field);}
+      field.value=value;
+    }
+  },true);
   function start() {
+    captureAttribution();
     if (active) return;
     active = true;
     window["ga-disable-" + id] = false;
@@ -43,7 +75,7 @@
     try { localStorage.setItem(key, JSON.stringify({value,at:Date.now()})); } catch {}
     banner.hidden = true;
     if (value === "granted") { start(); manager.focus({preventScroll:true}); }
-    else { window["ga-disable-" + id] = true; clearCookies(); if (wasActive) location.reload(); else manager.focus({preventScroll:true}); }
+    else { attribution=null; try { sessionStorage.removeItem(attributionKey); } catch {} window["ga-disable-" + id] = true; clearCookies(); if (wasActive) location.reload(); else manager.focus({preventScroll:true}); }
   }
   banner.querySelectorAll("[data-consent]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.consent)));
   manager.addEventListener("click",()=>{ banner.hidden = false; banner.querySelector("button").focus(); });
