@@ -161,18 +161,18 @@
             <h2 class="text-xl font-black">Kontakt</h2>
             <div class="mt-4 grid gap-4">
               <label class="text-sm font-bold">Firma / Organisation / Schule
-                <input class="field mt-2" name="organisation" placeholder="Name der Firma, Organisation oder Schule" />
+                <input class="field mt-2" name="organisation" autocomplete="organization" placeholder="Name der Firma, Organisation oder Schule" />
               </label>
               <div class="grid gap-4 sm:grid-cols-2">
                 <label class="text-sm font-bold">Ansprechperson
-                  <input class="field mt-2" name="contact_name" placeholder="Vor- und Nachname" />
+                  <input class="field mt-2" name="contact_name" autocomplete="name" placeholder="Vor- und Nachname" />
                 </label>
                 <label class="text-sm font-bold">Telefon
-                  <input class="field mt-2" name="phone" placeholder="+43 ..." />
+                  <input class="field mt-2" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+43 ..." />
                 </label>
               </div>
               <label class="text-sm font-bold">E-Mail
-                <input class="field mt-2" type="email" name="email" placeholder="name@email.at" />
+                <input class="field mt-2" type="email" name="email" autocomplete="email" placeholder="name@email.at" />
               </label>
             </div>
           </section>
@@ -182,10 +182,10 @@
             <div class="mt-4 grid gap-4">
               <div class="grid gap-4 sm:grid-cols-2">
                 <label class="text-sm font-bold">Anzahl Passagiere
-                  <input class="field mt-2" type="number" name="passengers" placeholder="z. B. 48" />
+                  <input class="field mt-2" type="number" name="passengers" inputmode="numeric" min="1" placeholder="z. B. 48" />
                 </label>
                 <label id="daysField" class="text-sm font-bold">Anzahl Reisetage
-                  <input id="daysInput" class="field mt-2" type="number" name="days" placeholder="z. B. 1 / 3 / 7" />
+                  <input id="daysInput" class="field mt-2" type="number" name="days" inputmode="numeric" min="1" placeholder="z. B. 1 / 3 / 7" />
                 </label>
               </div>
               <label class="text-sm font-bold">Gepäck / Besonderheiten der Gruppe
@@ -240,7 +240,7 @@
                   </select>
                 </label>
                 <label class="text-sm font-bold">Anzahl Busse
-                  <input class="field mt-2" type="number" name="bus_count" placeholder="z. B. 1" />
+                  <input class="field mt-2" type="number" name="bus_count" inputmode="numeric" min="1" placeholder="z. B. 1" />
                 </label>
               </div>
               <div class="grid gap-3 text-sm font-bold sm:grid-cols-2">
