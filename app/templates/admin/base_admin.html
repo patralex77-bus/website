@@ -33,6 +33,7 @@
 
       <div class="flex flex-wrap gap-2 text-sm font-bold">
         {{ nav_item('admin.dashboard', 'Dashboard') }}
+        {{ nav_item('admin.marketing_dashboard', 'Marketing & Conversion') }}
         {{ nav_external('public.schulen', 'Public') }}
         <form method="post" action="{{ url_for('admin.logout') }}">
           <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">

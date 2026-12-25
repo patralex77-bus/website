@@ -1,5 +1,9 @@
 {% extends "admin/base_admin.html" %}
 {% block content %}
+<div class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+<strong>Herkunft der Anfrage</strong>
+{% if item.attribution %}<p>{{ item.attribution.source }} · {{ item.attribution.landing }} · {{ item.attribution.device }}</p>{% else %}<p>Nicht erfasst / keine Statistik-Einwilligung</p>{% endif %}
+</div>
 {% set status_labels = {
   'new': 'Neu',
   'read': 'Gelesen',

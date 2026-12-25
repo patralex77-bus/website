@@ -1541,3 +1541,56 @@ def media_cleanup_missing():
     flash(f"{removed} defekte Medien-Einträge bereinigt.", "success")
     return redirect(url_for("admin.media_list"))
 
+
+@admin_bp.get("/marketing")
+@login_required
+def marketing_dashboard():
+    from datetime import datetime, timedelta, timezone
+    from collections import Counter
+    from zoneinfo import ZoneInfo
+    from sqlalchemy.orm import selectinload
+    tz = ZoneInfo("Europe/Vienna")
+    today = datetime.now(tz).date()
+    period = request.args.get("period", "30")
+    if period not in {"7", "30", "90", "365", "all"}:
+        period = "30"
+    start = None if period == "all" else datetime.combine(today - timedelta(days=int(period)-1), datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
+    end = datetime.combine(today + timedelta(days=1), datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
+    busq = BusRentalRequest.query.options(selectinload(BusRentalRequest.attribution), selectinload(BusRentalRequest.calculations).selectinload(PricingCalculation.profile))
+    contactq = ContactRequest.query.options(selectinload(ContactRequest.attribution))
+    busq = busq.filter(BusRentalRequest.created_at < end)
+    contactq = contactq.filter(ContactRequest.created_at < end.replace(tzinfo=None))
+    if start:
+        busq = busq.filter(BusRentalRequest.created_at >= start)
+        contactq = contactq.filter(ContactRequest.created_at >= start.replace(tzinfo=None))
+    rows = []
+    for item in busq.all():
+        rows.append((item, "school" if is_school_request(item) else "bus_rental"))
+    rows.extend((item, "contact") for item in contactq.all())
+    def attr(item, field):
+        return getattr(item.attribution, field, None) or "Nicht erfasst"
+    sources = sorted({attr(i, "source") for i,k in rows})
+    landings = sorted({attr(i, "landing") for i,k in rows})
+    devices = sorted({attr(i, "device") for i,k in rows})
+    filters = {k: request.args.get(k, "all") for k in ("source", "landing", "device", "kind")}
+    rows = [(i,k) for i,k in rows if all(filters[field]=="all" or filters[field]==(k if field=="kind" else attr(i,field)) for field in filters)]
+    bus = [i for i,k in rows if k!="contact"]
+    offered = sum(i.status=="offer_sent" for i in bus)
+    accepted = [i for i in bus if i.status=="accepted"]
+    declined = sum(i.status=="declined" for i in bus)
+    value = Decimal("0")
+    valued = 0
+    for i in accepted:
+        if i.calculations:
+            calc = max(i.calculations, key=lambda c: c.id)
+            value += calculation_display_values(i, calc)["gross_total"]
+            valued += 1
+    counts = Counter(attr(i,"source") for i,k in rows)
+    by_landing = Counter(attr(i,"landing") for i,k in rows)
+    by_device = Counter(attr(i,"device") for i,k in rows)
+    by_kind = Counter(k for i,k in rows)
+    source_rows = []
+    for source,n in counts.most_common():
+        subset = [i for i in bus if attr(i,"source")==source]
+        source_rows.append(dict(source=source,total=n,bus=len(subset),offered=sum(i.status=="offer_sent" for i in subset),accepted=sum(i.status=="accepted" for i in subset)))
+    return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
