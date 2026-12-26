@@ -1,0 +1,58 @@
+"""Read-only Search Console control center."""
+from datetime import datetime, timedelta
+from urllib.parse import quote, urlsplit
+from xml.etree import ElementTree
+from concurrent.futures import ThreadPoolExecutor
+import requests
+from flask import current_app
+from .google_reporting import configured, cipher, token_request
+from ..models import GoogleReportingCredential
+
+SITE = "https://austria-express.eu/"
+API = "https://www.googleapis.com/webmasters/v3/sites/" + quote(SITE, safe="")
+KEYWORDS = ["bus mieten wien", "busvermietung wien", "reisebus mieten wien", "busunternehmen wien", "schulfahrten wien", "schulausflug", "flughafentransfer wien", "mannschaftsbus mieten", "doppeldecker bus mieten", "betriebsausflug ideen"]
+
+def inventory():
+    from ..routes.public import sitemap_xml
+    response = current_app.make_response(sitemap_xml())
+    root = ElementTree.fromstring(response.get_data())
+    return sorted({n.text for n in root.findall(".//{*}loc") if n.text and n.text.startswith(SITE) and urlsplit(n.text).netloc == "austria-express.eu"})
+
+def control(selected, period):
+    result = {"urls": inventory(), "keywords": KEYWORDS}
+    credential = GoogleReportingCredential.query.get(1)
+    if not configured() or not credential:
+        result["error"] = "Google-Verbindung fehlt."
+        return result
+    try:
+        token = token_request(grant_type="refresh_token", refresh_token=cipher().decrypt(credential.encrypted_token.encode()).decode())["access_token"]
+    except Exception:
+        result["error"] = "Google-Verbindung fehlgeschlagen. Bitte erneut verbinden."
+        return result
+    headers = {"Authorization": "Bearer " + token}
+    end = datetime.utcnow().date() - timedelta(days=3)
+    start = end - timedelta(days=int(period)-1)
+    result["range"] = f"{start} bis {end}"
+    body = {"startDate":str(start), "endDate":str(end), "dataState":"final"}
+    def call(method, url, payload=None):
+        try:
+            response = requests.request(method, url, headers=headers, json=payload, timeout=(3,6))
+            response.raise_for_status()
+            return response.json(), None
+        except requests.HTTPError as exc:
+            return {}, "Google API: HTTP " + str(exc.response.status_code)
+        except Exception:
+            return {}, "Google API derzeit nicht erreichbar."
+    jobs = {
+        "sitemaps": ("GET", API+"/sitemaps", None),
+        "pages": ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["page"], rowLimit=250)),
+        "queries": ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["query"], rowLimit=250)),
+    }
+    if selected in result["urls"]:
+        jobs["inspection"] = ("POST", "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {"inspectionUrl":selected,"siteUrl":SITE,"languageCode":"de-DE"})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {k:pool.submit(call,*v) for k,v in jobs.items()}
+        for k,f in futures.items():
+            result[k], result[k+"_error"] = f.result()
+    result["selected"] = selected if selected in result["urls"] else ""
+    return result

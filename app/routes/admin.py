@@ -1653,3 +1653,13 @@ def marketing_google_disconnect():
             db.session.commit()
         flash("Lokale Google-Verbindung entfernt. Google-Zugriff kann im Google-Konto widerrufen werden.", "success")
     return redirect(url_for("admin.marketing_google"))
+
+@admin_bp.get("/marketing/seo")
+@login_required
+def seo_control():
+    from ..utils.seo_control import control
+    period = request.args.get("period", "30")
+    if period not in {"7","30","90","365"}:
+        period = "30"
+    data = control(request.args.get("url",""), period)
+    return render_template("admin/seo_control.html", data=data, period=period), 200, {"Cache-Control":"no-store"}

@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}SEO Control Center{% endblock %}
+{% block content %}
+<div class="space-y-6">
+<h1 class="text-3xl font-black">SEO Control Center</h1>
+<p>Google Search Console · Nur Lesezugriff · Indexprüfung zeigt den zuletzt von Google erfassten Stand, keinen Live-Test.</p>
+<a class="underline" href="{{ url_for('admin.marketing_google') }}">Google-Verbindung verwalten</a>
+{% if data.error %}<p class="bg-amber-100 p-4">{{ data.error }}</p>{% endif %}
+<section class="bg-white rounded-xl p-5">
+<h2 class="text-xl font-bold">Sitemap &amp; URL-Inventar</h2>
+<p>{{ data.urls|length }} URLs in der lokal erzeugten Sitemap. Kein Nachweis der Indexierung.</p>
+{% if data.sitemaps_error %}<p>{{ data.sitemaps_error }}</p>{% elif data.sitemaps is defined %}
+{% for s in data.sitemaps.get('sitemap',[]) %}
+<div class="border-t py-3 break-all"><b>{{ s.path }}</b><p>Eingereicht: {{ s.lastSubmitted|default('—') }} · Gelesen: {{ s.lastDownloaded|default('—') }} · Ausstehend: {{ s.isPending }} · Fehler: {{ s.errors|default('—') }} · Warnungen: {{ s.warnings|default('—') }}</p></div>
+{% else %}<p>Keine Sitemap-Daten von Google zurückgegeben.</p>{% endfor %}
+{% endif %}
+</section>
+<section class="bg-white rounded-xl p-5">
+<h2 class="text-xl font-bold">URL Inspection</h2>
+<form method="get" class="flex flex-wrap gap-3 my-4">
+<input type="hidden" name="period" value="{{ period }}">
+<select name="url" required class="border rounded p-2 max-w-full"><option value="">URL auswählen</option>{% for u in data.urls %}<option value="{{ u }}" {% if u == data.selected %}selected{% endif %}>{{ u }}</option>{% endfor %}</select>
+<button class="bg-red-700 text-white rounded px-4 py-2">Indexstatus prüfen</button></form>
+{% if data.inspection_error %}<p>{{ data.inspection_error }}</p>{% elif data.inspection %}
+{% set i=data.inspection.get('inspectionResult',{}).get('indexStatusResult',{}) %}
+<dl class="grid gap-2 sm:grid-cols-2 break-all">
+{% for label,key in [('Ergebnis','verdict'),('Indexstatus','coverageState'),('Letzter Crawl','lastCrawlTime'),('Robots','robotsTxtState'),('Indexierung','indexingState'),('Abruf','pageFetchState'),('Google Canonical','googleCanonical'),('User Canonical','userCanonical')] %}
+<div><dt class="text-sm text-slate-500">{{ label }}</dt><dd class="font-bold">{{ i.get(key,'—') }}</dd></div>{% endfor %}</dl>
+{% endif %}
+<p class="text-sm mt-4">Indexierung beantragen: <a class="underline" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Faustria-express.eu%2F" target="_blank" rel="noopener">Search Console öffnen</a>.</p>
+</section>
+<section class="bg-white rounded-xl p-5">
+<h2 class="text-xl font-bold">SEO Performance</h2>
+<form method="get" class="my-3"><select name="period" class="border p-2">{% for p in ['7','30','90','365'] %}<option {% if p==period %}selected{% endif %}>{{ p }}</option>{% endfor %}</select> Tage <button class="border rounded p-2">Anzeigen</button></form>
+<p>{{ data.range|default('') }} · Finale Google-Daten · maximal 250 Zeilen je Bericht.</p>
+{% for key,label in [('pages','Seiten'),('queries','Suchbegriffe')] %}
+<h3 class="font-bold mt-5">{{ label }}</h3>
+{% if data.get(key+'_error') %}<p>{{ data.get(key+'_error') }}</p>{% else %}
+<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left"><th>URL / Suchbegriff</th><th>Klicks</th><th>Impressionen</th><th>CTR</th><th>Position</th></tr></thead><tbody>
+{% for row in data.get(key,{}).get('rows',[]) %}<tr class="border-t"><td class="py-2 break-all">{{ row['keys'][0] }}</td><td>{{ row.clicks }}</td><td>{{ row.impressions }}</td><td>{{ '%.2f'|format(row.ctr*100) }}%</td><td>{{ '%.1f'|format(row.position) }}</td></tr>{% else %}<tr><td colspan="5">Keine Daten verfügbar.</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endfor %}
+</section>
+<section class="bg-white rounded-xl p-5"><h2 class="text-xl font-bold">Priorisierte Keywords</h2><p class="text-sm">Aus dem SEO-Plan. Fehlende Zeilen sind kein Nachweis für null Impressionen.</p>
+{% set rows=data.get('queries',{}).get('rows',[]) %}
+{% for keyword in data.keywords %}<div class="border-t py-2 flex justify-between"><span>{{ keyword }}</span><span>{% set match=rows|selectattr('keys','equalto',[keyword])|list %}{% if match %}{{ match[0].impressions }} Impressionen · Pos. {{ '%.1f'|format(match[0].position) }}{% else %}Keine Zeile im Bericht{% endif %}</span></div>{% endfor %}
+</section></div>
+{% endblock %}
