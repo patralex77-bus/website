@@ -82,6 +82,46 @@ def report(period):
         result["pages"] = post(url,dict(body,dimensions=["page"],rowLimit=25)).get("rows",[])
     except Exception:
         result["seo_error"] = "Search Console-Daten derzeit nicht verfügbar. Berechtigungen prüfen."
+    # Optional reports must not suppress the existing core reports.
+    if "ga" in result:
+        try:
+            ga_url = "https://analyticsdata.googleapis.com/v1beta/properties/571619542:batchRunReports"
+            current = [{"startDate":str(start),"endDate":str(end)}]
+            previous = [{"startDate":str(start-timedelta(days=days)),"endDate":str(start-timedelta(days=1))}]
+            def spec(dim, metrics, dates=current, limit=366):
+                return {"dateRanges":dates,"dimensions":[{"name":d} for d in dim],"metrics":[{"name":m} for m in metrics],"limit":limit}
+            rate = "sessionKeyEventRate:generate_lead"
+            requests_list = [
+                spec([],["totalUsers","sessions","screenPageViews"],previous),
+                spec(["date"],["sessions","screenPageViews"]),
+                spec(["sessionDefaultChannelGroup"],["sessions"],limit=25),
+                spec(["deviceCategory"],["sessions"],limit=10),
+                spec(["landingPage"],["sessions"],limit=25),
+            ]
+            reports = post(ga_url,{"requests":requests_list})["reports"]
+            def rows(data):
+                return [{"name":" / ".join(v["value"] for v in r.get("dimensionValues",[])), "values":[float(v["value"]) for v in r["metricValues"]]} for r in data.get("rows",[])]
+            result["previous_ga"] = dict(zip(["totalUsers","sessions","screenPageViews"],(rows(reports[0]) or [{"values":[0,0,0]}])[0]["values"]))
+            result["ga_daily"] = sorted(rows(reports[1]),key=lambda r:r["name"])
+            for name,data in zip(["channels","devices","landings"],reports[2:]):
+                result[name] = sorted(rows(data),key=lambda r:r["values"][0],reverse=True)
+            try:
+                rates = post("https://analyticsdata.googleapis.com/v1beta/properties/571619542:batchRunReports",{"requests":[spec([],[rate]),spec([],[rate],previous),spec(["landingPage"],["sessions",rate],limit=25)]})["reports"]
+                result["lead_rate"] = (rows(rates[0]) or [{"values":[0]}])[0]["values"][0]
+                result["previous_lead_rate"] = (rows(rates[1]) or [{"values":[0]}])[0]["values"][0]
+                result["landing_rates"] = sorted(rows(rates[2]),key=lambda r:r["values"][0],reverse=True)
+            except Exception:
+                result["rate_error"] = "Anfrage-Conversion-Rate nicht verfügbar. GA4-Schlüsselereignis generate_lead prüfen."
+        except Exception:
+            result["ga_extra_error"] = "Erweiterte GA4-Berichte derzeit nicht verfügbar."
+    if "seo" in result and not result.get("seo_error"):
+        try:
+            site = quote("https://austria-express.eu/", safe="")
+            seo_url = f"https://www.googleapis.com/webmasters/v3/sites/{site}/searchAnalytics/query"
+            result["previous_seo"] = (post(seo_url,{"startDate":str(seo_start-timedelta(days=days)),"endDate":str(seo_start-timedelta(days=1)),"dataState":"final"}).get("rows") or [{}])[0]
+            result["seo_daily"] = sorted(post(seo_url,dict(body,dimensions=["date"],rowLimit=366)).get("rows",[]),key=lambda r:r["keys"][0])
+        except Exception:
+            result["seo_extra_error"] = "Erweiterte SEO-Berichte derzeit nicht verfügbar."
     if not result.get("ga_error") and not result.get("seo_error"):
         if len(_cache)>=20:
             _cache.clear()
