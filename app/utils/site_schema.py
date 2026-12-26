@@ -6,6 +6,7 @@ PAGES = {
     "/": "Austria Express",
     "/bus-rental": "Bus Rental",
     "/schulen": "Schulfahrten",
+    "/ausflugsziele": "Ausflugsziele für Gruppen",
     "/fuhrpark": "Fuhrpark",
     "/anfrage": "Anfrage",
     "/kontakt": "Kontakt",

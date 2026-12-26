@@ -18,7 +18,7 @@
       <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{{ page.lead }}</p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="/anfrage" class="rounded-2xl bg-red-700 px-6 py-4 text-center font-black text-white shadow-sm hover:bg-red-800">{{ page.primary_cta }}</a>
+        <a href="{{ page.cta_url|default('/anfrage') }}" class="rounded-2xl bg-red-700 px-6 py-4 text-center font-black text-white shadow-sm hover:bg-red-800">{{ page.primary_cta }}</a>
         <a href="/kontakt" class="rounded-2xl bg-white px-6 py-4 text-center font-black text-slate-950 hover:bg-slate-100">Persönlich Kontakt aufnehmen</a>
       </div>
     </div>
@@ -50,7 +50,7 @@
             <li class="flex gap-3"><span class="font-black text-red-300">{{ loop.index }}.</span><span>{{ item }}</span></li>
           {% endfor %}
         </ul>
-        <a href="/anfrage" class="mt-8 inline-flex rounded-2xl bg-red-700 px-6 py-4 font-black text-white hover:bg-red-800">Anfrageformular öffnen</a>
+        <a href="{{ page.cta_url|default('/anfrage') }}" class="mt-8 inline-flex rounded-2xl bg-red-700 px-6 py-4 font-black text-white hover:bg-red-800">{{ page.primary_cta }}</a>
       </div>
 
       <div class="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm">

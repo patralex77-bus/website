@@ -57,19 +57,7 @@ def sitemap_xml():
         {"loc": "/", "priority": "1.0", "changefreq": "weekly"},
         {"loc": "/bus-rental", "priority": "0.9", "changefreq": "monthly"},
         {"loc": "/anfrage", "priority": "0.95", "changefreq": "monthly"},
-        # SEO_LANDING_PAGES_V1_START
-        {"loc": "/bus-mieten-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/reisebus-mieten-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/schulfahrten-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/schulausflug-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/kindertransport-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/gruppentransfer-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/firmenausflug-bus-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/vereinsausflug-bus-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/tagesausflug-bus-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/busunternehmen-wien", "priority": "0.75", "changefreq": "monthly"},
-        {"loc": "/transportservice-wien", "priority": "0.75", "changefreq": "monthly"},
-        # SEO_LANDING_PAGES_V1_END
+        {"loc": "/ausflugsziele", "priority": "0.8", "changefreq": "monthly"},
         {"loc": "/schulen", "priority": "0.9", "changefreq": "monthly"},
         {"loc": "/fuhrpark", "priority": "0.8", "changefreq": "monthly"},
         {"loc": "/aktuelles", "priority": "0.7", "changefreq": "weekly"},
@@ -79,6 +67,8 @@ def sitemap_xml():
         {"loc": "/agb", "priority": "0.3", "changefreq": "yearly"},
     ]
 
+    from .seo_landing import LANDING_URLS
+    static_pages.extend({"loc": path, "priority": "0.75", "changefreq": "monthly"} for path in LANDING_URLS)
     urls = []
 
     for page in static_pages:
@@ -856,3 +846,8 @@ def contact_submit():
     session["analytics_contact_lead"] = "contact"
     flash("Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.", "success")
     return redirect(url_for("public.contact"))
+
+@public_bp.route("/ausflugsziele")
+def ausflugsziele():
+    destinations = SchoolDestination.query.filter_by(is_active=True).order_by(SchoolDestination.zone.asc(), SchoolDestination.sort_order.asc(), SchoolDestination.title.asc()).all()
+    return render_template("public/ausflugsziele.html", destinations=destinations)

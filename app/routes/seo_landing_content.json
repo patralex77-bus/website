@@ -135,6 +135,14 @@
       {
         "slug": "busunternehmen-wien",
         "label": "Über unser Busunternehmen"
+      },
+      {
+        "slug": "flughafentransfer-wien-gruppen",
+        "label": "Flughafentransfer Wien Gruppen"
+      },
+      {
+        "slug": "doppeldecker-bus-mieten-wien",
+        "label": "Doppeldecker Bus Mieten Wien"
       }
     ]
   },
@@ -270,133 +278,87 @@
       {
         "slug": "busunternehmen-wien",
         "label": "Unser Busunternehmen"
+      },
+      {
+        "slug": "bus-fuer-reisebueros",
+        "label": "Bus Fuer Reisebueros"
+      },
+      {
+        "slug": "doppeldecker-bus-mieten-wien",
+        "label": "Doppeldecker Bus Mieten Wien"
       }
     ]
   },
   {
     "slug": "schulfahrten-wien",
-    "title": "Schulfahrten Wien – Bus für Klassen | Austria Express",
-    "meta_description": "Schulfahrten ab Wien mit Bus: Ausflüge, Museen, Natur, Geschichte, Technik und Tagesfahrten für Schulklassen.",
+    "title": "Schulfahrten Wien – Bus für Schulen | Austria Express",
+    "meta_description": "Bus für Schulfahrten ab Wien und Niederösterreich: Klassenfahrten, Exkursionen und Projekttage mit Fahrer. Ziele und Richtpreise entdecken.",
     "badge": "Schulfahrten Wien",
-    "h1": "Schulfahrten ab Wien – gut geplant für Lehrer, Klassen und Eltern",
-    "lead": "Eine Schulfahrt soll für Kinder spannend sein und für die Schule verlässlich funktionieren. Austria Express hilft bei der klaren Planung von Bus, Zeiten, Ziel und Gruppengröße.",
-    "primary_cta": "Schulfahrt anfragen",
+    "h1": "Schulfahrten ab Wien – Bus für Klassen und Schulgruppen",
+    "lead": "Planen Sie den Transport für Ihre Klasse mit Austria Express. Unser Schulkatalog hilft bei der Auswahl von Ausflugszielen und zeigt verfügbare Richtpreise.",
+    "primary_cta": "Schulziele und Richtpreise ansehen",
     "sections": [
       {
-        "eyebrow": "Der Anlass entscheidet",
-        "title": "Schulfahrten brauchen mehr Struktur als normale Ausflüge",
+        "eyebrow": "Austria Express",
+        "title": "Bus für Schulklassen und Projekttage",
         "paragraphs": [
-          "Eine Schulfahrt soll für Kinder spannend sein und für die Schule verlässlich funktionieren. Austria Express hilft bei der klaren Planung von Bus, Zeiten, Ziel und Gruppengröße. Hinter jeder Anfrage steht ein konkreter Ablauf, der funktionieren muss. Für Lehrerinnen, Lehrer, Schüler, Eltern und Begleitpersonen geht es nicht nur darum, von einem Ort zum anderen zu fahren, sondern darum, dass die gesamte Gruppe zur richtigen Zeit am richtigen Ort ist.",
-          "Typische Anfragen drehen sich um Museen, Naturprogramme, historische Orte, Technikangebote oder Tagesausflüge in Niederösterreich und Umgebung. Diese Fahrten sehen auf dem Papier oft einfach aus, werden aber erst durch gute Planung wirklich angenehm. Treffpunkt, Zeitfenster, Gruppengröße, Gepäck und Rückfahrt müssen zusammenpassen.",
-          "Bei Schulfahrten sind klare Treffpunkte, pünktliche Rückkehr und verständliche Kosten besonders wichtig. Genau deshalb prüfen wir bei Austria Express nicht nur die Strecke, sondern den ganzen Einsatz. So wird aus einer allgemeinen Anfrage eine Fahrt, die am Tag selbst ruhig ablaufen kann."
-        ]
-      },
-      {
-        "eyebrow": "Für Menschen gemacht",
-        "title": "Die Fahrt soll zum Alltag der Gruppe passen",
-        "paragraphs": [
-          "Für Kinder soll die Fahrt Teil des Erlebnisses sein; für die Schule soll sie organisatorisch ruhig bleiben. Das ist besonders wichtig, weil Gruppen sehr unterschiedlich reisen. Manche brauchen eine schnelle und pünktliche Beförderung, andere möchten den Bus als festen Bestandteil eines Tagesprogramms nutzen.",
-          "Wir achten darauf, dass die Anfrage nicht künstlich kompliziert wird. Gleichzeitig soll sie genug Informationen enthalten, damit das Angebot fair und nachvollziehbar ist. Eine ungenaue Anfrage kann zunächst schneller wirken, führt später aber häufig zu Rückfragen oder falschen Erwartungen.",
-          "Deshalb fragen wir lieber früh nach den Punkten, die wirklich zählen: Wer fährt mit, wann beginnt der Einsatz, wann endet er, wo soll der Bus stehen und welche Besonderheiten gibt es? Diese Fragen helfen nicht nur uns, sondern auch dem Organisator."
-        ]
-      },
-      {
-        "eyebrow": "Planung mit Erfahrung",
-        "title": "Warum Einsatzzeit wichtiger sein kann als Kilometer",
-        "paragraphs": [
-          "Viele Kunden denken zuerst an die Entfernung. Für einen Bus ist aber auch die Einsatzzeit entscheidend. Ein Fahrzeug und ein Fahrer sind für die Gruppe gebunden, auch wenn der Bus vor Ort wartet oder später wieder zur Abholung kommt.",
-          "Eine kurze Strecke mit langer Wartezeit kann daher anders kalkuliert werden als eine längere Strecke mit klarer Rückfahrt. Auch Stadtverkehr, Ein- und Aussteigen, mögliche Stopps und Zeitreserven beeinflussen die Planung.",
-          "Diese transparente Betrachtung verhindert Missverständnisse. Der Kunde sieht, warum bestimmte Angaben wichtig sind, und erhält ein Angebot, das nicht nur als Preis, sondern als geplante Leistung verstanden werden kann."
-        ]
-      },
-      {
-        "eyebrow": "Typische Situationen",
-        "title": "So wird aus einer Anfrage eine verlässliche Fahrt",
-        "paragraphs": [
-          "Am Anfang reicht oft eine kurze Beschreibung: Datum, Start, Ziel, Zeitrahmen und Personenanzahl. Danach kann die Fahrt Schritt für Schritt konkretisiert werden. Bei Bedarf fragen wir nach Details, die für die Busgröße oder die Einsatzplanung wichtig sind.",
-          "Gerade bei Gruppen ist eine Kontaktperson hilfreich. Sie kennt den Ablauf, kann am Fahrtag erreichbar sein und sorgt dafür, dass die Gruppe gesammelt bereitsteht. Das erleichtert die Arbeit für alle Beteiligten.",
-          "Wenn sich Zeiten, Personenanzahl oder Programmpunkte ändern, sollte das früh gemeldet werden. Dann kann geprüft werden, ob der ursprüngliche Plan noch passt oder ob eine Anpassung nötig ist."
+          "Für Exkursionen, Wandertage und Projekttage stimmen wir Abholung, Rückfahrt und Gruppengröße mit der Schule ab. Zählen Sie Lehrkräfte und Begleitpersonen bei der Sitzplatzplanung mit."
         ]
       },
       {
         "eyebrow": "Austria Express",
-        "title": "Ein Angebot soll verständlich und brauchbar sein",
+        "title": "Schulbus mieten: Kosten und Richtpreise",
         "paragraphs": [
-          "Ein gutes Angebot ist mehr als eine Zahl. Es beschreibt, welche Fahrt gemeint ist, welche Daten zugrunde liegen und welche Leistung geplant wird. Das ist wichtig für interne Abstimmungen, Elterninformationen, Vereinsbeschlüsse oder Firmenfreigaben.",
-          "Austria Express möchte genau diese Klarheit bieten. Wir schreiben Angebote so, dass Organisatoren sie weitergeben und erklären können. Gleichzeitig bleibt genug Raum, individuelle Wünsche und Besonderheiten aufzunehmen.",
-          "So entsteht eine Busleistung, die nicht nach Suchmaschine klingt, sondern nach echter Planung: konkret, persönlich und auf die jeweilige Gruppe bezogen."
+          "Im Schulkatalog finden Sie Ziele nach Entfernungszonen und die jeweils verfügbaren Richtpreise. Der endgültige Preis hängt von Abfahrtsort, Einsatzzeit, Fahrzeug und Programm ab. Für andere Ziele nutzen Sie die allgemeine Anfrage."
         ]
       },
       {
-        "eyebrow": "Persönlicher Anspruch",
-        "title": "Warum sorgfältige Vorbereitung den Unterschied macht",
+        "eyebrow": "Austria Express",
+        "title": "Organisation für Lehrkräfte",
         "paragraphs": [
-          "Viele Schulfahrten werden lange vorbereitet, müssen aber am Ende in einem einfachen Elternbrief erklärbar sein. Wann fährt die Klasse weg, wann kommt sie zurück, was kostet die Fahrt und welches Ziel wird besucht? Ein klares Busangebot hilft, diese Informationen sauber weiterzugeben.",
-          "Für Lehrkräfte ist außerdem wichtig, dass der Bus am Abfahrtsort praktikabel hält und die Gruppe gesammelt einsteigen kann. Besonders bei mehreren Klassen oder jüngeren Kindern braucht es dafür genug Zeit und einen gut verständlichen Treffpunkt.",
-          "Eine verlässliche Schulfahrt nimmt der Schule organisatorischen Druck und lässt mehr Raum für das eigentliche Ziel: gemeinsames Lernen außerhalb des Klassenzimmers."
-        ]
-      },
-      {
-        "eyebrow": "Zusätzliche Orientierung",
-        "title": "Praktische Details, die später wichtig werden",
-        "paragraphs": [
-          "Bei Schulfahrten ist die Verständlichkeit des Angebots oft genauso wichtig wie der Preis. Lehrkräfte müssen die Fahrt intern erklären, Eltern informieren und manchmal mehrere Klassen koordinieren. Eine klare Struktur nimmt hier viel Arbeit ab.",
-          "Auch die Auswahl des Zieles sollte zur Altersgruppe passen. Ein Ziel kann fachlich interessant sein, aber zeitlich oder organisatorisch schwierig. Deshalb betrachten wir Schulfahrt, Programm und Buslogistik gemeinsam.",
-          "Unser Anspruch ist, dass Schulen eine Anfrage stellen können, ohne jedes Detail perfekt kennen zu müssen. Fehlende Punkte können im nächsten Schritt geklärt werden."
+          "Geben Sie Datum, Schuladresse, Ziel, Anzahl der Personen und gewünschte Rückkehrzeit an. Bei mehreren Klassen prüfen wir den Bedarf an Fahrzeugen. Eintritt und pädagogisches Programm sind gesondert mit dem Zielanbieter zu klären."
         ]
       }
     ],
     "use_cases": [
-      "Schulklassen von Volksschule bis Oberstufe",
-      "Exkursionen, Projekttage und Wandertage",
-      "Museums-, Natur-, Technik- und Geschichtsprogramme",
-      "Horte, Kindergruppen und Jugendgruppen",
-      "Mehrere Klassen oder Jahrgänge mit gemeinsamer Fahrt"
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
     ],
     "planning": [
-      "Schulziel auswählen oder individuelles Ziel beschreiben",
-      "Abfahrtszeit und geplante Rückkehr realistisch eintragen",
-      "Personenanzahl inklusive Begleitpersonen angeben",
-      "Busgröße und besondere Anforderungen auswählen",
-      "Angebot prüfen und Fahrt schriftlich bestätigen"
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
     ],
     "routes": [
-      "Wien – Museum Niederösterreich",
-      "Wien – Carnuntum",
-      "Wien – Technisches Museum",
-      "Wien – Seegrotte",
-      "Wien – Schloss Hof",
-      "Wien – Mauthausen Memorial"
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
     ],
     "trust_points": [
-      "Richtpreise nach Ziel, Zeitangaben und Busgröße",
-      "Verständliche Angebote für interne Schulfreigaben",
-      "Erfahrung mit Kindern, Klassen und Begleitpersonen",
-      "Klare Kommunikation vor der Schulfahrt"
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
     ],
     "faq": [
       {
-        "q": "Können Schulen direkt online anfragen?",
-        "a": "Ja. Über das Anfrageformular können Schulziel, Datum, Uhrzeiten, Personenanzahl und Busgröße übermittelt werden."
+        "q": "Wie frage ich eine Schulfahrt an?",
+        "a": "Wählen Sie ein Ziel im Schulkatalog oder senden Sie eine allgemeine Anfrage mit Ihrem individuellen Programm."
       },
       {
-        "q": "Warum ändern sich Richtpreise nach Zeitangaben?",
-        "a": "Weil die Einsatzzeit des Busses entscheidend ist. Eine kurze Fahrt mit langer Wartezeit kann anders kalkuliert werden als eine kurze Rückkehr."
+        "q": "Sind Begleitpersonen mitzuzählen?",
+        "a": "Ja, alle mitfahrenden Personen müssen bei der Sitzplatzplanung berücksichtigt werden."
       },
       {
-        "q": "Können individuelle Schulziele angefragt werden?",
-        "a": "Ja. Neben hinterlegten Zielen können Schulen eigene Ausflugsziele oder Programme eintragen."
-      },
-      {
-        "q": "Sind Begleitpersonen in der Personenanzahl mitzuzählen?",
-        "a": "Ja. Für die Busgröße zählt die gesamte Gruppe inklusive Lehrkräfte und Begleitpersonen."
-      },
-      {
-        "q": "Was passiert bei Programmänderungen?",
-        "a": "Änderungen sollten möglichst früh bekannt gegeben werden, weil Route, Zeit und Preis betroffen sein können."
+        "q": "Sind die Richtpreise verbindlich?",
+        "a": "Nein. Maßgeblich ist das individuelle Angebot."
       }
     ],
     "related": [
+      {
+        "slug": "schulen",
+        "label": "Schulziele und Richtpreise"
+      },
       {
         "slug": "schulausflug-wien",
         "label": "Schulausflug Wien"
@@ -406,291 +368,155 @@
         "label": "Kindertransport Wien"
       },
       {
-        "slug": "bus-mieten-wien",
-        "label": "Bus mieten Wien"
-      },
-      {
-        "slug": "tagesausflug-bus-wien",
-        "label": "Tagesausflug Bus Wien"
-      },
-      {
-        "slug": "transportservice-wien",
-        "label": "Transportservice Wien"
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
       }
-    ]
+    ],
+    "cta_url": "/schulen"
   },
   {
     "slug": "schulausflug-wien",
-    "title": "Schulausflug Wien – Bus für Schulen | Austria Express",
-    "meta_description": "Schulausflug ab Wien planen: Bus für Museen, Natur, Geschichte, Technik, Wandertage und Tagesausflüge mit Schulklassen.",
+    "title": "Schulausflug Wien – Ideen und Busfahrt | Austria Express",
+    "meta_description": "Schulausflug ab Wien planen: Natur, Geschichte, Tiere und Freizeit in Wien und Niederösterreich. Ausflugsziele und Busangebote entdecken.",
     "badge": "Schulausflug Wien",
-    "h1": "Schulausflug ab Wien – der Bus macht den Tag planbar",
-    "lead": "Ein guter Schulausflug bleibt Kindern in Erinnerung. Damit der Tag gelingt, muss die Fahrt zuverlässig organisiert sein – vom Einstieg vor der Schule bis zur Rückkehr.",
-    "primary_cta": "Schulausflug planen",
+    "h1": "Schulausflug ab Wien – Ideen für Ihren nächsten Wandertag",
+    "lead": "Entdecken Sie Ausflugsziele für Schulklassen nach Thema und Entfernung. Austria Express übernimmt die Busfahrt nach Ihrem Programm.",
+    "primary_cta": "Ausflugsziele entdecken",
     "sections": [
       {
-        "eyebrow": "Der Anlass entscheidet",
-        "title": "Der Ausflug beginnt nicht erst am Ziel",
+        "eyebrow": "Austria Express",
+        "title": "Ausflugsziele nach Unterrichtsthema",
         "paragraphs": [
-          "Ein guter Schulausflug bleibt Kindern in Erinnerung. Damit der Tag gelingt, muss die Fahrt zuverlässig organisiert sein – vom Einstieg vor der Schule bis zur Rückkehr. Hinter jeder Anfrage steht ein konkreter Ablauf, der funktionieren muss. Für Schulklassen, Lehrkräfte und Begleitpersonen geht es nicht nur darum, von einem Ort zum anderen zu fahren, sondern darum, dass die gesamte Gruppe zur richtigen Zeit am richtigen Ort ist.",
-          "Typische Anfragen drehen sich um Museum, Schloss, Naturpark, Gedenkstätte, Technikprogramm oder Freizeitangebot. Diese Fahrten sehen auf dem Papier oft einfach aus, werden aber erst durch gute Planung wirklich angenehm. Treffpunkt, Zeitfenster, Gruppengröße, Gepäck und Rückfahrt müssen zusammenpassen.",
-          "Ein Museumsbesuch hat einen anderen Rhythmus als ein Wandertag oder ein Freizeitprogramm. Genau deshalb prüfen wir bei Austria Express nicht nur die Strecke, sondern den ganzen Einsatz. So wird aus einer allgemeinen Anfrage eine Fahrt, die am Tag selbst ruhig ablaufen kann."
-        ]
-      },
-      {
-        "eyebrow": "Für Menschen gemacht",
-        "title": "Die Fahrt soll zum Alltag der Gruppe passen",
-        "paragraphs": [
-          "Die Fahrt soll den Tag eröffnen, nicht belasten. Genau deshalb muss sie pünktlich, ruhig und verständlich geplant sein. Das ist besonders wichtig, weil Gruppen sehr unterschiedlich reisen. Manche brauchen eine schnelle und pünktliche Beförderung, andere möchten den Bus als festen Bestandteil eines Tagesprogramms nutzen.",
-          "Wir achten darauf, dass die Anfrage nicht künstlich kompliziert wird. Gleichzeitig soll sie genug Informationen enthalten, damit das Angebot fair und nachvollziehbar ist. Eine ungenaue Anfrage kann zunächst schneller wirken, führt später aber häufig zu Rückfragen oder falschen Erwartungen.",
-          "Deshalb fragen wir lieber früh nach den Punkten, die wirklich zählen: Wer fährt mit, wann beginnt der Einsatz, wann endet er, wo soll der Bus stehen und welche Besonderheiten gibt es? Diese Fragen helfen nicht nur uns, sondern auch dem Organisator."
-        ]
-      },
-      {
-        "eyebrow": "Planung mit Erfahrung",
-        "title": "Warum Einsatzzeit wichtiger sein kann als Kilometer",
-        "paragraphs": [
-          "Viele Kunden denken zuerst an die Entfernung. Für einen Bus ist aber auch die Einsatzzeit entscheidend. Ein Fahrzeug und ein Fahrer sind für die Gruppe gebunden, auch wenn der Bus vor Ort wartet oder später wieder zur Abholung kommt.",
-          "Eine kurze Strecke mit langer Wartezeit kann daher anders kalkuliert werden als eine längere Strecke mit klarer Rückfahrt. Auch Stadtverkehr, Ein- und Aussteigen, mögliche Stopps und Zeitreserven beeinflussen die Planung.",
-          "Diese transparente Betrachtung verhindert Missverständnisse. Der Kunde sieht, warum bestimmte Angaben wichtig sind, und erhält ein Angebot, das nicht nur als Preis, sondern als geplante Leistung verstanden werden kann."
-        ]
-      },
-      {
-        "eyebrow": "Typische Situationen",
-        "title": "So wird aus einer Anfrage eine verlässliche Fahrt",
-        "paragraphs": [
-          "Am Anfang reicht oft eine kurze Beschreibung: Datum, Start, Ziel, Zeitrahmen und Personenanzahl. Danach kann die Fahrt Schritt für Schritt konkretisiert werden. Bei Bedarf fragen wir nach Details, die für die Busgröße oder die Einsatzplanung wichtig sind.",
-          "Gerade bei Gruppen ist eine Kontaktperson hilfreich. Sie kennt den Ablauf, kann am Fahrtag erreichbar sein und sorgt dafür, dass die Gruppe gesammelt bereitsteht. Das erleichtert die Arbeit für alle Beteiligten.",
-          "Wenn sich Zeiten, Personenanzahl oder Programmpunkte ändern, sollte das früh gemeldet werden. Dann kann geprüft werden, ob der ursprüngliche Plan noch passt oder ob eine Anpassung nötig ist."
+          "Natur und Wandern eignen sich für Bewegung und Umweltbildung, Museen und historische Orte für Geschichte und Kultur. Tierparks und Freizeitziele bieten weitere Möglichkeiten für gemeinsame Erlebnisse. Im Katalog finden Sie die aktuell gepflegten Ziele."
         ]
       },
       {
         "eyebrow": "Austria Express",
-        "title": "Ein Angebot soll verständlich und brauchbar sein",
+        "title": "Halbtagesausflug oder ganzer Schultag",
         "paragraphs": [
-          "Ein gutes Angebot ist mehr als eine Zahl. Es beschreibt, welche Fahrt gemeint ist, welche Daten zugrunde liegen und welche Leistung geplant wird. Das ist wichtig für interne Abstimmungen, Elterninformationen, Vereinsbeschlüsse oder Firmenfreigaben.",
-          "Austria Express möchte genau diese Klarheit bieten. Wir schreiben Angebote so, dass Organisatoren sie weitergeben und erklären können. Gleichzeitig bleibt genug Raum, individuelle Wünsche und Besonderheiten aufzunehmen.",
-          "So entsteht eine Busleistung, die nicht nach Suchmaschine klingt, sondern nach echter Planung: konkret, persönlich und auf die jeweilige Gruppe bezogen."
+          "Berücksichtigen Sie Fahrzeit, Aufenthaltsdauer und Rückkehr zur Schule. Die Entfernungszonen helfen bei der Vorauswahl. Öffnungszeiten, Eintritt und Gruppenreservierungen klären Sie direkt mit dem Ausflugsziel."
         ]
       },
       {
-        "eyebrow": "Persönlicher Anspruch",
-        "title": "Warum sorgfältige Vorbereitung den Unterschied macht",
+        "eyebrow": "Austria Express",
+        "title": "Vom Ausflugsziel zur Busanfrage",
         "paragraphs": [
-          "Ein Schulausflug hat oft einen pädagogischen Hintergrund, auch wenn er für die Kinder wie ein besonderer freier Tag wirkt. Die Busfahrt verbindet Unterricht, Erlebnis und Organisation. Deshalb sollte sie nicht zufällig geplant werden.",
-          "Ob die Klasse ein Museum, einen Naturraum oder einen historischen Ort besucht: Die Fahrt soll den Ablauf unterstützen. Dazu gehören sinnvolle Abfahrtszeiten, eine Rückkehr, die zum Schulalltag passt, und genug Reserve für die Gruppe.",
-          "Wir achten darauf, dass die Anfrage nicht nur die Adresse des Zieles enthält, sondern auch die Idee hinter dem Ausflug erkennbar wird."
-        ]
-      },
-      {
-        "eyebrow": "Zusätzliche Orientierung",
-        "title": "Praktische Details, die später wichtig werden",
-        "paragraphs": [
-          "Ein Schulausflug gelingt besser, wenn der Bus nicht nur als Hin- und Rückfahrt gesehen wird. Er ist Teil des Tages: Treffpunkt, Einstieg, Ankunft, Rückfahrt und Abschluss hängen direkt zusammen.",
-          "Gerade bei jüngeren Schülerinnen und Schülern sind einfache Abläufe wichtig. Kurze Wege zum Bus, klare Sammelpunkte und genug Zeit zum Einsteigen machen den Unterschied zwischen Hektik und ruhigem Start.",
-          "Darum fragen wir lieber nach dem tatsächlichen Tagesplan als nur nach einer Adresse. So kann der Bus den Ausflug unterstützen, statt den Ablauf zu belasten.",
-          "Für eine Anfrage ist deshalb nicht entscheidend, möglichst viele Schlagworte zu verwenden. Entscheidend ist, dass die geplante Fahrt ehrlich beschrieben wird: wer fährt, warum die Gruppe unterwegs ist, wann der Bus gebraucht wird und welche Details den Ablauf beeinflussen. Genau dadurch bleibt die Seite für Menschen nützlich und die spätere Organisation verlässlich."
+          "Öffnen Sie im Schulkatalog das gewünschte Ziel und prüfen Sie die verfügbaren Informationen und Richtpreise. Geben Sie anschließend Datum, Personenzahl und Abfahrtsadresse an."
         ]
       }
     ],
     "use_cases": [
-      "Museumsbesuche und Kulturprogramme",
-      "Wandertage, Naturziele und Erlebnisprogramme",
-      "Gedenkstätten und geschichtliche Exkursionen",
-      "Sporttage und Freizeitaktivitäten",
-      "Halbtages- und Ganztagesausflüge"
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
     ],
     "planning": [
-      "Ziel oder Thema des Ausflugs auswählen",
-      "Zeitfenster von Abfahrt bis Rückkehr realistisch planen",
-      "Gruppengröße inklusive Lehrkräfte eintragen",
-      "Besondere Hinweise wie Gepäck oder Begleitung angeben",
-      "Angebot abstimmen und Fahrt bestätigen"
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
     ],
     "routes": [
-      "Wien – Laxenburg",
-      "Wien – Burg Kreuzenstein",
-      "Wien – Bärenpark",
-      "Wien – Mauthausen",
-      "Wien – Flughafen Schwechat",
-      "Wien – Lobau"
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
     ],
     "trust_points": [
-      "Praktische Planung für den Schulalltag",
-      "Richtpreise für ausgewählte Schulziele",
-      "Busse für unterschiedliche Klassengrößen",
-      "Erfahrung mit Tagesausflügen ab Wien"
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
     ],
     "faq": [
       {
-        "q": "Welche Ziele eignen sich für einen Schulausflug ab Wien?",
-        "a": "Geeignet sind Museen, Naturziele, Schlösser, historische Orte, Technikangebote, Freizeitprogramme und viele Ziele in Niederösterreich."
+        "q": "Wo finde ich Ideen für einen Schulausflug?",
+        "a": "Unser Schulkatalog enthält nach Themen und Entfernungszonen geordnete Ziele."
       },
       {
-        "q": "Kann ein Schulausflug nur wenige Stunden dauern?",
-        "a": "Ja. Auch Halbtagesfahrten sind möglich, sofern Zeitfenster und Route realistisch zusammenpassen."
-      },
-      {
-        "q": "Wie wichtig ist die Rückkehrzeit?",
-        "a": "Sehr wichtig, weil sie die Einsatzzeit des Busses bestimmt und für Schule und Eltern verbindlich planbar sein muss."
-      },
-      {
-        "q": "Können mehrere Klassen gemeinsam fahren?",
-        "a": "Ja. Dann sollte die gesamte Personenanzahl inklusive Begleitpersonen angegeben werden."
-      },
-      {
-        "q": "Kann die Schule ein Ziel vorschlagen, das nicht in der Liste steht?",
-        "a": "Ja. Individuelle Ziele können im Anfrageformular beschrieben werden."
+        "q": "Kann ich ein anderes Ziel vorschlagen?",
+        "a": "Ja, über die allgemeine Busanfrage können Sie ein individuelles Ziel angeben."
       }
     ],
     "related": [
+      {
+        "slug": "schulen",
+        "label": "Schulziele und Richtpreise"
+      },
       {
         "slug": "schulfahrten-wien",
         "label": "Schulfahrten Wien"
       },
       {
-        "slug": "kindertransport-wien",
-        "label": "Kindertransport Wien"
-      },
-      {
-        "slug": "tagesausflug-bus-wien",
-        "label": "Tagesausflug Bus Wien"
-      },
-      {
-        "slug": "bus-mieten-wien",
-        "label": "Bus mieten Wien"
-      },
-      {
-        "slug": "reisebus-mieten-wien",
-        "label": "Reisebus mieten Wien"
+        "slug": "ausflugsziele",
+        "label": "Ausflugsziele für Gruppen"
       }
-    ]
+    ],
+    "cta_url": "/schulen"
   },
   {
     "slug": "kindertransport-wien",
-    "title": "Kindertransport Wien – Bus für Kindergruppen | Austria Express",
-    "meta_description": "Kindertransport in Wien und Umgebung: Busse für Schulen, Ferienprogramme, Vereine, Camps und Kindergruppen.",
+    "title": "Kindertransport Wien – Bus für Gruppen | Austria Express",
+    "meta_description": "Bus mit Fahrer für organisierte Kindergruppen, Horte und Ausflüge ab Wien. Gruppengröße und Anforderungen individuell abstimmen.",
     "badge": "Kindertransport Wien",
-    "h1": "Kindertransport in Wien – verantwortungsvoll organisiert",
-    "lead": "Wenn Kinder gemeinsam unterwegs sind, zählt mehr als der Fahrpreis. Es geht um Ruhe, Übersicht, klare Zeiten und einen Ablauf, dem Eltern, Betreuer und Organisatoren vertrauen können.",
-    "primary_cta": "Kindertransport anfragen",
+    "h1": "Kindergruppen gemeinsam mit dem Bus befördern",
+    "lead": "Für organisierte Ausflüge von Horten, Schulen und Kindergruppen planen wir eine Busfahrt passend zur Gruppengröße.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
     "sections": [
       {
-        "eyebrow": "Der Anlass entscheidet",
-        "title": "Kindergruppen brauchen besondere Aufmerksamkeit",
+        "eyebrow": "Austria Express",
+        "title": "Gruppentransport statt Einzelfahrdienst",
         "paragraphs": [
-          "Wenn Kinder gemeinsam unterwegs sind, zählt mehr als der Fahrpreis. Es geht um Ruhe, Übersicht, klare Zeiten und einen Ablauf, dem Eltern, Betreuer und Organisatoren vertrauen können. Hinter jeder Anfrage steht ein konkreter Ablauf, der funktionieren muss. Für Kinder, Jugendliche, Betreuer, Lehrer, Eltern und Organisationen geht es nicht nur darum, von einem Ort zum anderen zu fahren, sondern darum, dass die gesamte Gruppe zur richtigen Zeit am richtigen Ort ist.",
-          "Typische Anfragen drehen sich um Ferienbetreuung, Sommercamps, Sporttage, Ausflüge, Veranstaltungen und Transfers. Diese Fahrten sehen auf dem Papier oft einfach aus, werden aber erst durch gute Planung wirklich angenehm. Treffpunkt, Zeitfenster, Gruppengröße, Gepäck und Rückfahrt müssen zusammenpassen.",
-          "Kindergruppen bewegen sich anders als Erwachsene: Einsteigen, Sammeln und kurze Pausen brauchen Zeit. Genau deshalb prüfen wir bei Austria Express nicht nur die Strecke, sondern den ganzen Einsatz. So wird aus einer allgemeinen Anfrage eine Fahrt, die am Tag selbst ruhig ablaufen kann."
-        ]
-      },
-      {
-        "eyebrow": "Für Menschen gemacht",
-        "title": "Die Fahrt soll zum Alltag der Gruppe passen",
-        "paragraphs": [
-          "Eine gute Fahrt gibt Eltern und Begleitpersonen Sicherheit und lässt Kinder entspannt in den Tag starten. Das ist besonders wichtig, weil Gruppen sehr unterschiedlich reisen. Manche brauchen eine schnelle und pünktliche Beförderung, andere möchten den Bus als festen Bestandteil eines Tagesprogramms nutzen.",
-          "Wir achten darauf, dass die Anfrage nicht künstlich kompliziert wird. Gleichzeitig soll sie genug Informationen enthalten, damit das Angebot fair und nachvollziehbar ist. Eine ungenaue Anfrage kann zunächst schneller wirken, führt später aber häufig zu Rückfragen oder falschen Erwartungen.",
-          "Deshalb fragen wir lieber früh nach den Punkten, die wirklich zählen: Wer fährt mit, wann beginnt der Einsatz, wann endet er, wo soll der Bus stehen und welche Besonderheiten gibt es? Diese Fragen helfen nicht nur uns, sondern auch dem Organisator."
-        ]
-      },
-      {
-        "eyebrow": "Planung mit Erfahrung",
-        "title": "Warum Einsatzzeit wichtiger sein kann als Kilometer",
-        "paragraphs": [
-          "Viele Kunden denken zuerst an die Entfernung. Für einen Bus ist aber auch die Einsatzzeit entscheidend. Ein Fahrzeug und ein Fahrer sind für die Gruppe gebunden, auch wenn der Bus vor Ort wartet oder später wieder zur Abholung kommt.",
-          "Eine kurze Strecke mit langer Wartezeit kann daher anders kalkuliert werden als eine längere Strecke mit klarer Rückfahrt. Auch Stadtverkehr, Ein- und Aussteigen, mögliche Stopps und Zeitreserven beeinflussen die Planung.",
-          "Diese transparente Betrachtung verhindert Missverständnisse. Der Kunde sieht, warum bestimmte Angaben wichtig sind, und erhält ein Angebot, das nicht nur als Preis, sondern als geplante Leistung verstanden werden kann."
-        ]
-      },
-      {
-        "eyebrow": "Typische Situationen",
-        "title": "So wird aus einer Anfrage eine verlässliche Fahrt",
-        "paragraphs": [
-          "Am Anfang reicht oft eine kurze Beschreibung: Datum, Start, Ziel, Zeitrahmen und Personenanzahl. Danach kann die Fahrt Schritt für Schritt konkretisiert werden. Bei Bedarf fragen wir nach Details, die für die Busgröße oder die Einsatzplanung wichtig sind.",
-          "Gerade bei Gruppen ist eine Kontaktperson hilfreich. Sie kennt den Ablauf, kann am Fahrtag erreichbar sein und sorgt dafür, dass die Gruppe gesammelt bereitsteht. Das erleichtert die Arbeit für alle Beteiligten.",
-          "Wenn sich Zeiten, Personenanzahl oder Programmpunkte ändern, sollte das früh gemeldet werden. Dann kann geprüft werden, ob der ursprüngliche Plan noch passt oder ob eine Anpassung nötig ist."
+          "Unser Angebot richtet sich an organisierte Gruppen mit gemeinsamem Abfahrtsort und Ziel. Es handelt sich nicht um einen individuellen täglichen Abholdienst für einzelne Kinder."
         ]
       },
       {
         "eyebrow": "Austria Express",
-        "title": "Ein Angebot soll verständlich und brauchbar sein",
+        "title": "Anforderungen vor der Buchung klären",
         "paragraphs": [
-          "Ein gutes Angebot ist mehr als eine Zahl. Es beschreibt, welche Fahrt gemeint ist, welche Daten zugrunde liegen und welche Leistung geplant wird. Das ist wichtig für interne Abstimmungen, Elterninformationen, Vereinsbeschlüsse oder Firmenfreigaben.",
-          "Austria Express möchte genau diese Klarheit bieten. Wir schreiben Angebote so, dass Organisatoren sie weitergeben und erklären können. Gleichzeitig bleibt genug Raum, individuelle Wünsche und Besonderheiten aufzunehmen.",
-          "So entsteht eine Busleistung, die nicht nach Suchmaschine klingt, sondern nach echter Planung: konkret, persönlich und auf die jeweilige Gruppe bezogen."
+          "Nennen Sie Alter, Anzahl der Kinder und Begleitpersonen sowie besondere Anforderungen an Rückhaltesysteme oder Mobilität. Wir prüfen die geeignete Fahrzeugausstattung und die Umsetzbarkeit."
         ]
       },
       {
-        "eyebrow": "Persönlicher Anspruch",
-        "title": "Warum sorgfältige Vorbereitung den Unterschied macht",
+        "eyebrow": "Austria Express",
+        "title": "Treffpunkt und Aufsicht",
         "paragraphs": [
-          "Bei Kindertransporten entsteht Vertrauen durch Details. Eltern und Betreuer möchten wissen, dass Abholung, Rückkehr und Begleitung nachvollziehbar organisiert sind. Ein ruhiger Ablauf beginnt deshalb schon mit einer klaren Anfrage.",
-          "Besonders bei Ferienprogrammen oder Kindergruppen außerhalb des Schulalltags sind Zuständigkeiten wichtig: Wer sammelt die Kinder, wer zählt die Gruppe, wer ist während der Fahrt erreichbar? Diese organisatorischen Punkte sind oft genauso wichtig wie die Route selbst.",
-          "Unser Ziel ist ein Transport, bei dem Kinder sicher gemeinsam unterwegs sind und Erwachsene den Ablauf verständlich erklären können."
-        ]
-      },
-      {
-        "eyebrow": "Zusätzliche Orientierung",
-        "title": "Praktische Details, die später wichtig werden",
-        "paragraphs": [
-          "Bei Kindergruppen zählt jedes organisatorische Detail. Wer die Kinder übernimmt, wer zählt, wer erreichbar ist und wann die Gruppe zurückkehrt, sind keine Nebensachen, sondern Teil der Sicherheit.",
-          "Ein Bus für Kindertransport soll den verantwortlichen Erwachsenen Sicherheit geben. Dazu gehört, dass Zeiten realistisch sind und dass die Gruppe nicht unter unnötigem Zeitdruck steht.",
-          "Austria Express legt deshalb Wert auf klare Angaben und ruhige Kommunikation. Die Fahrt soll für Kinder selbstverständlich wirken und für Erwachsene nachvollziehbar organisiert sein.",
-          "Für eine Anfrage ist deshalb nicht entscheidend, möglichst viele Schlagworte zu verwenden. Entscheidend ist, dass die geplante Fahrt ehrlich beschrieben wird: wer fährt, warum die Gruppe unterwegs ist, wann der Bus gebraucht wird und welche Details den Ablauf beeinflussen. Genau dadurch bleibt die Seite für Menschen nützlich und die spätere Organisation verlässlich."
+          "Stimmen Sie Ein- und Ausstieg, Treffpunkt und Zeitplan mit den verantwortlichen Begleitpersonen ab. Die Aufsicht über die Kinder bleibt bei der zuständigen Organisation."
         ]
       }
     ],
     "use_cases": [
-      "Ferienprogramme und Sommercamps",
-      "Schulen, Horte und Tagesbetreuung",
-      "Sportvereine und Jugendgruppen",
-      "Ausflüge zu Museen, Natur- und Freizeitangeboten",
-      "Soziale Einrichtungen und Kinderprojekte"
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
     ],
     "planning": [
-      "Alter und Anzahl der Kinder angeben",
-      "Begleitpersonen und Kontaktperson nennen",
-      "Start, Ziel und Rückkehrzeit genau festlegen",
-      "Gepäck, Ausrüstung oder besondere Bedürfnisse mitteilen",
-      "Genügend Zeitreserve für den Ablauf einplanen"
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
     ],
     "routes": [
-      "Wien – Familypark",
-      "Wien – Eis-Greissler",
-      "Wien – Zotter",
-      "Wien – Tierpark",
-      "Wien – Sportanlage",
-      "Wien – Ferienlager"
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
     ],
     "trust_points": [
-      "Organisation mit Blick auf Kindergruppen",
-      "Klare Abhol- und Rückkehrzeiten",
-      "Fahrzeuge passend zur Gruppengröße",
-      "Ruhige Abstimmung mit Schulen, Vereinen und Betreuern"
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
     ],
     "faq": [
       {
-        "q": "Kann Austria Express Fahrten für Feriencamps organisieren?",
-        "a": "Ja. Fahrten für Ferienprogramme, Camps, Horte und Kindergruppen können individuell angefragt werden."
+        "q": "Kann ein Hort einen Bus anfragen?",
+        "a": "Ja, organisierte Gruppen können Ausflüge mit Fahrer anfragen."
       },
       {
-        "q": "Was ist bei Kindergruppen besonders wichtig?",
-        "a": "Wichtig sind klare Treffpunkte, ausreichend Begleitpersonen, realistische Zeiten und gute Kommunikation vor dem Fahrtag."
-      },
-      {
-        "q": "Müssen Begleitpersonen in der Personenanzahl enthalten sein?",
-        "a": "Ja. Für die Busgröße zählt die gesamte Gruppe inklusive Betreuerinnen, Betreuer und Begleitpersonen."
-      },
-      {
-        "q": "Sind auch Fahrten außerhalb Wiens möglich?",
-        "a": "Ja. Kindergruppen können Ziele in Wien, Niederösterreich, Österreich und darüber hinaus anfragen."
-      },
-      {
-        "q": "Kann der Bus während des Programms warten?",
-        "a": "Das ist möglich, muss aber in der Planung berücksichtigt werden, weil es die Einsatzzeit beeinflusst."
+        "q": "Was gilt bei besonderen Sitzanforderungen?",
+        "a": "Bitte nennen Sie diese vor der Buchung, damit wir die geeignete Ausstattung prüfen können."
       }
     ],
     "related": [
+      {
+        "slug": "schulen",
+        "label": "Schulziele und Richtpreise"
+      },
       {
         "slug": "schulfahrten-wien",
         "label": "Schulfahrten Wien"
@@ -698,18 +524,6 @@
       {
         "slug": "schulausflug-wien",
         "label": "Schulausflug Wien"
-      },
-      {
-        "slug": "transportservice-wien",
-        "label": "Transportservice Wien"
-      },
-      {
-        "slug": "gruppentransfer-wien",
-        "label": "Gruppentransfer Wien"
-      },
-      {
-        "slug": "bus-mieten-wien",
-        "label": "Bus mieten Wien"
       }
     ]
   },
@@ -857,153 +671,90 @@
       {
         "slug": "busunternehmen-wien",
         "label": "Busunternehmen Wien"
+      },
+      {
+        "slug": "flughafentransfer-wien-gruppen",
+        "label": "Flughafentransfer Wien Gruppen"
       }
     ]
   },
   {
     "slug": "firmenausflug-bus-wien",
-    "title": "Firmenausflug Bus Wien – Betriebsausflug | Austria Express",
-    "meta_description": "Firmenausflug mit Bus ab Wien planen: Betriebsausflug, Seminar, Teamevent, Eventtransfer und Tagesfahrt mit Reisebus.",
-    "badge": "Firmenausflug Bus Wien",
-    "h1": "Firmenausflug mit Bus ab Wien – gemeinsam unterwegs, professionell organisiert",
-    "lead": "Wenn Mitarbeiter gemeinsam reisen, soll die Organisation im Hintergrund funktionieren. Austria Express plant Busfahrten für Firmen, Teams, Seminare und Veranstaltungen ab Wien.",
-    "primary_cta": "Firmenfahrt anfragen",
+    "title": "Firmenausflug Wien – Bus für Betriebsausflüge | Austria Express",
+    "meta_description": "Bus mit Fahrer für Betriebsausflug, Seminar und Firmenevent ab Wien. Ausflugsziele entdecken und individuelles Angebot anfragen.",
+    "badge": "Firmenausflug Wien",
+    "h1": "Bus für Firmenausflüge und Betriebsausflüge ab Wien",
+    "lead": "Bringen Sie Ihr Team gemeinsam zum Ausflugsziel, Seminarhotel oder Firmenevent.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
     "sections": [
       {
-        "eyebrow": "Der Anlass entscheidet",
-        "title": "Der Bus ist Teil des Firmenauftritts",
+        "eyebrow": "Austria Express",
+        "title": "Betriebsausflug und Teamevent",
         "paragraphs": [
-          "Wenn Mitarbeiter gemeinsam reisen, soll die Organisation im Hintergrund funktionieren. Austria Express plant Busfahrten für Firmen, Teams, Seminare und Veranstaltungen ab Wien. Hinter jeder Anfrage steht ein konkreter Ablauf, der funktionieren muss. Für Unternehmen, Teams, Gäste, Seminargruppen und Veranstalter geht es nicht nur darum, von einem Ort zum anderen zu fahren, sondern darum, dass die gesamte Gruppe zur richtigen Zeit am richtigen Ort ist.",
-          "Typische Anfragen drehen sich um Betriebsausflüge, Veranstaltungen, Seminare, Messebesuche, Hoteltransfers und mehrtägige Programme. Diese Fahrten sehen auf dem Papier oft einfach aus, werden aber erst durch gute Planung wirklich angenehm. Treffpunkt, Zeitfenster, Gruppengröße, Gepäck und Rückfahrt müssen zusammenpassen.",
-          "Bei Firmen zählt ein professioneller Ablauf: klare Zeiten, ein sauberer Treffpunkt und ein Angebot, das intern freigegeben werden kann. Genau deshalb prüfen wir bei Austria Express nicht nur die Strecke, sondern den ganzen Einsatz. So wird aus einer allgemeinen Anfrage eine Fahrt, die am Tag selbst ruhig ablaufen kann."
-        ]
-      },
-      {
-        "eyebrow": "Für Menschen gemacht",
-        "title": "Die Fahrt soll zum Alltag der Gruppe passen",
-        "paragraphs": [
-          "Die Teilnehmer sollen gemeinsam ankommen und sich auf das Programm konzentrieren können, nicht auf die Anreise. Das ist besonders wichtig, weil Gruppen sehr unterschiedlich reisen. Manche brauchen eine schnelle und pünktliche Beförderung, andere möchten den Bus als festen Bestandteil eines Tagesprogramms nutzen.",
-          "Wir achten darauf, dass die Anfrage nicht künstlich kompliziert wird. Gleichzeitig soll sie genug Informationen enthalten, damit das Angebot fair und nachvollziehbar ist. Eine ungenaue Anfrage kann zunächst schneller wirken, führt später aber häufig zu Rückfragen oder falschen Erwartungen.",
-          "Deshalb fragen wir lieber früh nach den Punkten, die wirklich zählen: Wer fährt mit, wann beginnt der Einsatz, wann endet er, wo soll der Bus stehen und welche Besonderheiten gibt es? Diese Fragen helfen nicht nur uns, sondern auch dem Organisator."
-        ]
-      },
-      {
-        "eyebrow": "Planung mit Erfahrung",
-        "title": "Warum Einsatzzeit wichtiger sein kann als Kilometer",
-        "paragraphs": [
-          "Viele Kunden denken zuerst an die Entfernung. Für einen Bus ist aber auch die Einsatzzeit entscheidend. Ein Fahrzeug und ein Fahrer sind für die Gruppe gebunden, auch wenn der Bus vor Ort wartet oder später wieder zur Abholung kommt.",
-          "Eine kurze Strecke mit langer Wartezeit kann daher anders kalkuliert werden als eine längere Strecke mit klarer Rückfahrt. Auch Stadtverkehr, Ein- und Aussteigen, mögliche Stopps und Zeitreserven beeinflussen die Planung.",
-          "Diese transparente Betrachtung verhindert Missverständnisse. Der Kunde sieht, warum bestimmte Angaben wichtig sind, und erhält ein Angebot, das nicht nur als Preis, sondern als geplante Leistung verstanden werden kann."
-        ]
-      },
-      {
-        "eyebrow": "Typische Situationen",
-        "title": "So wird aus einer Anfrage eine verlässliche Fahrt",
-        "paragraphs": [
-          "Am Anfang reicht oft eine kurze Beschreibung: Datum, Start, Ziel, Zeitrahmen und Personenanzahl. Danach kann die Fahrt Schritt für Schritt konkretisiert werden. Bei Bedarf fragen wir nach Details, die für die Busgröße oder die Einsatzplanung wichtig sind.",
-          "Gerade bei Gruppen ist eine Kontaktperson hilfreich. Sie kennt den Ablauf, kann am Fahrtag erreichbar sein und sorgt dafür, dass die Gruppe gesammelt bereitsteht. Das erleichtert die Arbeit für alle Beteiligten.",
-          "Wenn sich Zeiten, Personenanzahl oder Programmpunkte ändern, sollte das früh gemeldet werden. Dann kann geprüft werden, ob der ursprüngliche Plan noch passt oder ob eine Anpassung nötig ist."
+          "Ob Weinregion, Naturausflug oder Kulturprogramm: Sie wählen das Ziel, wir kalkulieren den Transport. Für Ideen steht unser gemeinsamer Ausflugszielkatalog zur Verfügung."
         ]
       },
       {
         "eyebrow": "Austria Express",
-        "title": "Ein Angebot soll verständlich und brauchbar sein",
+        "title": "Seminar und Veranstaltung",
         "paragraphs": [
-          "Ein gutes Angebot ist mehr als eine Zahl. Es beschreibt, welche Fahrt gemeint ist, welche Daten zugrunde liegen und welche Leistung geplant wird. Das ist wichtig für interne Abstimmungen, Elterninformationen, Vereinsbeschlüsse oder Firmenfreigaben.",
-          "Austria Express möchte genau diese Klarheit bieten. Wir schreiben Angebote so, dass Organisatoren sie weitergeben und erklären können. Gleichzeitig bleibt genug Raum, individuelle Wünsche und Besonderheiten aufzunehmen.",
-          "So entsteht eine Busleistung, die nicht nach Suchmaschine klingt, sondern nach echter Planung: konkret, persönlich und auf die jeweilige Gruppe bezogen."
+          "Planen Sie Hoteltransfers, gemeinsame Anreise und Rückfahrt oder mehrere Stopps. Geben Sie verbindliche Veranstaltungszeiten und gewünschte Abholpunkte an."
         ]
       },
       {
-        "eyebrow": "Persönlicher Anspruch",
-        "title": "Warum sorgfältige Vorbereitung den Unterschied macht",
+        "eyebrow": "Austria Express",
+        "title": "Kosten für die Firmenfahrt",
         "paragraphs": [
-          "Bei Firmenfahrten geht es häufig auch um Wirkung. Teilnehmer, Gäste oder Mitarbeiter erleben die Anreise als Teil der Veranstaltung. Wenn der Transport professionell organisiert ist, beginnt der Termin mit mehr Ruhe.",
-          "Für interne Planung sind klare Angebotsdaten wichtig. Unternehmen müssen Kosten freigeben, Teilnehmer informieren und manchmal mehrere Abteilungen koordinieren. Ein nachvollziehbares Busangebot macht diese Abstimmung leichter.",
-          "Austria Express plant Firmenfahrten daher nicht nur nach Strecke, sondern nach Anlass, Zeitplan und gewünschtem Eindruck."
-        ]
-      },
-      {
-        "eyebrow": "Zusätzliche Orientierung",
-        "title": "Praktische Details, die später wichtig werden",
-        "paragraphs": [
-          "Bei Firmenfahrten ist der Bus häufig Teil einer größeren Organisation. Neben dem Transport gibt es Programm, Teilnehmerliste, Location, Zeitplan und interne Kommunikation. Das Angebot muss in diese Struktur passen.",
-          "Ein klar geplanter Bus nimmt dem Organisator Arbeit ab. Mitarbeiter oder Gäste erhalten einen Treffpunkt, eine Uhrzeit und eine verständliche Rückfahrt. Dadurch wird der Ausflug professioneller und entspannter.",
-          "Austria Express achtet darauf, dass Firmenanfragen nicht nur als Strecke, sondern als Veranstaltung verstanden werden.",
-          "Für eine Anfrage ist deshalb nicht entscheidend, möglichst viele Schlagworte zu verwenden. Entscheidend ist, dass die geplante Fahrt ehrlich beschrieben wird: wer fährt, warum die Gruppe unterwegs ist, wann der Bus gebraucht wird und welche Details den Ablauf beeinflussen. Genau dadurch bleibt die Seite für Menschen nützlich und die spätere Organisation verlässlich."
+          "Fahrzeuggröße, Strecke, Einsatzdauer und Wartezeit bestimmen den Preis. Sie erhalten ein Angebot zur internen Budgetfreigabe."
         ]
       }
     ],
     "use_cases": [
-      "Betriebsausflüge und Teamevents",
-      "Seminare, Workshops und Tagungen",
-      "Messe- und Kongressfahrten",
-      "Kundenevents und Abendveranstaltungen",
-      "Hotel-, Restaurant- und Flughafentransfers"
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
     ],
     "planning": [
-      "Zweck der Fahrt und Teilnehmerzahl klären",
-      "Startort, Ziel und Zeitfenster festlegen",
-      "Rückfahrt und mögliche Abendverlängerung planen",
-      "Kontaktperson und Treffpunkt definieren",
-      "Angebot intern prüfen und bestätigen"
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
     ],
     "routes": [
-      "Wien – Wachau",
-      "Wien – Burgenland",
-      "Wien – Seminarhotel",
-      "Wien – Messe",
-      "Wien – Salzburg",
-      "Wien – Budapest"
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
     ],
     "trust_points": [
-      "Professionelle Angebote für interne Freigaben",
-      "Planung für Tages- und Abendveranstaltungen",
-      "Busgrößen passend zu Team und Gepäck",
-      "Erfahrung mit Firmen- und Eventfahrten"
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
     ],
     "faq": [
       {
-        "q": "Kann eine Firma einen Bus für einen Betriebsausflug mieten?",
-        "a": "Ja. Firmenausflüge, Seminare und Betriebsausflüge ab Wien können individuell angefragt werden."
+        "q": "Kann der Bus am Veranstaltungsort warten?",
+        "a": "Ja, wenn die Wartezeit im Angebot berücksichtigt ist."
       },
       {
-        "q": "Sind Abendfahrten oder späte Rückfahrten möglich?",
-        "a": "Ja, sofern Verfügbarkeit und Fahrerplanung passen. Die Zeiten sollten frühzeitig angegeben werden."
-      },
-      {
-        "q": "Kann ein Firmenausflug mehrere Stationen haben?",
-        "a": "Ja. Mehrere Programmpunkte, Hotels oder Restaurants können eingeplant werden."
-      },
-      {
-        "q": "Erhalten wir ein schriftliches Angebot?",
-        "a": "Ja. Das Angebot enthält die wesentlichen Daten der Fahrt und kann intern weitergegeben werden."
-      },
-      {
-        "q": "Kann auch ein Kundenevent organisiert werden?",
-        "a": "Ja. Transfers und Gruppenfahrten für Kundenevents, Messen und Veranstaltungen sind möglich."
+        "q": "Sind mehrere Abholorte möglich?",
+        "a": "Ja, bitte geben Sie die Adressen und Zeiten an."
       }
     ],
     "related": [
+      {
+        "slug": "ausflugsziele",
+        "label": "Ausflugsziele für Gruppen"
+      },
+      {
+        "slug": "bus-mieten-wien",
+        "label": "Bus Mieten Wien"
+      },
       {
         "slug": "gruppentransfer-wien",
         "label": "Gruppentransfer Wien"
       },
       {
-        "slug": "bus-mieten-wien",
-        "label": "Bus mieten Wien"
-      },
-      {
-        "slug": "reisebus-mieten-wien",
-        "label": "Reisebus mieten Wien"
-      },
-      {
-        "slug": "tagesausflug-bus-wien",
-        "label": "Tagesausflug Bus Wien"
-      },
-      {
-        "slug": "transportservice-wien",
-        "label": "Transportservice Wien"
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
       }
     ]
   },
@@ -1151,6 +902,14 @@
       {
         "slug": "busunternehmen-wien",
         "label": "Busunternehmen Wien"
+      },
+      {
+        "slug": "mannschaftsbus-mieten-wien",
+        "label": "Mannschaftsbus Mieten Wien"
+      },
+      {
+        "slug": "ausflugsziele",
+        "label": "Ausflugsziele für Gruppen"
       }
     ]
   },
@@ -1298,6 +1057,10 @@
       {
         "slug": "schulfahrten-wien",
         "label": "Schulfahrten Wien"
+      },
+      {
+        "slug": "ausflugsziele",
+        "label": "Ausflugsziele für Gruppen"
       }
     ]
   },
@@ -1450,149 +1213,398 @@
   },
   {
     "slug": "busunternehmen-wien",
-    "title": "Busunternehmen Wien – Gruppen, Schulen & Transfers | Austria Express",
-    "meta_description": "Busunternehmen in Wien für Gruppenfahrten, Schulfahrten, Transfers, Tagesausflüge, Firmenfahrten und Reisebusse mit Fahrer.",
+    "title": "Busunternehmen Wien – Austria Express | Austria Express",
+    "meta_description": "Austria Express: Busunternehmen in Wien für Schulen, Firmen, Vereine und Reiseveranstalter. Reisebusse mit Fahrer und individuelle Angebote.",
     "badge": "Busunternehmen Wien",
-    "h1": "Busunternehmen in Wien – Austria Express als Partner für Gruppenfahrten",
-    "lead": "Ein gutes Busunternehmen erkennt man nicht nur am Fahrzeug, sondern an der Organisation dahinter: Planung, Kommunikation, Erfahrung und ein Angebot, das zum Kunden passt.",
-    "primary_cta": "Anfrage senden",
+    "h1": "Ihr Busunternehmen in Wien – Austria Express",
+    "lead": "Austria Express ist die Marke der Austrian Incentive Service GmbH in Wien. Wir organisieren Busfahrten für Gruppen in Österreich und Europa.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
     "sections": [
       {
-        "eyebrow": "Der Anlass entscheidet",
-        "title": "Was ein Busunternehmen heute leisten muss",
+        "eyebrow": "Austria Express",
+        "title": "Ein Ansprechpartner für Ihre Gruppenfahrt",
         "paragraphs": [
-          "Ein gutes Busunternehmen erkennt man nicht nur am Fahrzeug, sondern an der Organisation dahinter: Planung, Kommunikation, Erfahrung und ein Angebot, das zum Kunden passt. Hinter jeder Anfrage steht ein konkreter Ablauf, der funktionieren muss. Für Schulen, Firmen, Vereine, Reiseveranstalter, Hotels und private Gruppen geht es nicht nur darum, von einem Ort zum anderen zu fahren, sondern darum, dass die gesamte Gruppe zur richtigen Zeit am richtigen Ort ist.",
-          "Typische Anfragen drehen sich um Busmiete mit Fahrer, Schulfahrten, Gruppentransfers, Tagesausflüge, Firmenfahrten und internationale Reisen. Diese Fahrten sehen auf dem Papier oft einfach aus, werden aber erst durch gute Planung wirklich angenehm. Treffpunkt, Zeitfenster, Gruppengröße, Gepäck und Rückfahrt müssen zusammenpassen.",
-          "Ein Busunternehmen muss früh die richtigen Fragen stellen, damit der Auftrag später sauber funktioniert. Genau deshalb prüfen wir bei Austria Express nicht nur die Strecke, sondern den ganzen Einsatz. So wird aus einer allgemeinen Anfrage eine Fahrt, die am Tag selbst ruhig ablaufen kann."
-        ]
-      },
-      {
-        "eyebrow": "Für Menschen gemacht",
-        "title": "Die Fahrt soll zum Alltag der Gruppe passen",
-        "paragraphs": [
-          "Kunden suchen nicht nur einen Bus, sondern Vertrauen in die Organisation der Fahrt. Das ist besonders wichtig, weil Gruppen sehr unterschiedlich reisen. Manche brauchen eine schnelle und pünktliche Beförderung, andere möchten den Bus als festen Bestandteil eines Tagesprogramms nutzen.",
-          "Wir achten darauf, dass die Anfrage nicht künstlich kompliziert wird. Gleichzeitig soll sie genug Informationen enthalten, damit das Angebot fair und nachvollziehbar ist. Eine ungenaue Anfrage kann zunächst schneller wirken, führt später aber häufig zu Rückfragen oder falschen Erwartungen.",
-          "Deshalb fragen wir lieber früh nach den Punkten, die wirklich zählen: Wer fährt mit, wann beginnt der Einsatz, wann endet er, wo soll der Bus stehen und welche Besonderheiten gibt es? Diese Fragen helfen nicht nur uns, sondern auch dem Organisator."
-        ]
-      },
-      {
-        "eyebrow": "Planung mit Erfahrung",
-        "title": "Warum Einsatzzeit wichtiger sein kann als Kilometer",
-        "paragraphs": [
-          "Viele Kunden denken zuerst an die Entfernung. Für einen Bus ist aber auch die Einsatzzeit entscheidend. Ein Fahrzeug und ein Fahrer sind für die Gruppe gebunden, auch wenn der Bus vor Ort wartet oder später wieder zur Abholung kommt.",
-          "Eine kurze Strecke mit langer Wartezeit kann daher anders kalkuliert werden als eine längere Strecke mit klarer Rückfahrt. Auch Stadtverkehr, Ein- und Aussteigen, mögliche Stopps und Zeitreserven beeinflussen die Planung.",
-          "Diese transparente Betrachtung verhindert Missverständnisse. Der Kunde sieht, warum bestimmte Angaben wichtig sind, und erhält ein Angebot, das nicht nur als Preis, sondern als geplante Leistung verstanden werden kann."
-        ]
-      },
-      {
-        "eyebrow": "Typische Situationen",
-        "title": "So wird aus einer Anfrage eine verlässliche Fahrt",
-        "paragraphs": [
-          "Am Anfang reicht oft eine kurze Beschreibung: Datum, Start, Ziel, Zeitrahmen und Personenanzahl. Danach kann die Fahrt Schritt für Schritt konkretisiert werden. Bei Bedarf fragen wir nach Details, die für die Busgröße oder die Einsatzplanung wichtig sind.",
-          "Gerade bei Gruppen ist eine Kontaktperson hilfreich. Sie kennt den Ablauf, kann am Fahrtag erreichbar sein und sorgt dafür, dass die Gruppe gesammelt bereitsteht. Das erleichtert die Arbeit für alle Beteiligten.",
-          "Wenn sich Zeiten, Personenanzahl oder Programmpunkte ändern, sollte das früh gemeldet werden. Dann kann geprüft werden, ob der ursprüngliche Plan noch passt oder ob eine Anpassung nötig ist."
+          "Von der Anfrage über die Fahrzeugauswahl bis zur Abstimmung des Reiseprogramms erhalten Sie eine individuelle Transportlösung. Unser Angebot richtet sich an Schulen, Firmen, Vereine und Reiseveranstalter."
         ]
       },
       {
         "eyebrow": "Austria Express",
-        "title": "Ein Angebot soll verständlich und brauchbar sein",
+        "title": "Fuhrpark und Einsatzplanung",
         "paragraphs": [
-          "Ein gutes Angebot ist mehr als eine Zahl. Es beschreibt, welche Fahrt gemeint ist, welche Daten zugrunde liegen und welche Leistung geplant wird. Das ist wichtig für interne Abstimmungen, Elterninformationen, Vereinsbeschlüsse oder Firmenfreigaben.",
-          "Austria Express möchte genau diese Klarheit bieten. Wir schreiben Angebote so, dass Organisatoren sie weitergeben und erklären können. Gleichzeitig bleibt genug Raum, individuelle Wünsche und Besonderheiten aufzunehmen.",
-          "So entsteht eine Busleistung, die nicht nach Suchmaschine klingt, sondern nach echter Planung: konkret, persönlich und auf die jeweilige Gruppe bezogen."
+          "Unsere aktuelle Fuhrparkübersicht zeigt die angebotenen Fahrzeugtypen, Sitzplätze und Ausstattung. Wir prüfen die Verfügbarkeit für Ihren Termin und berücksichtigen die erforderlichen Fahrerzeiten."
         ]
       },
       {
-        "eyebrow": "Persönlicher Anspruch",
-        "title": "Warum sorgfältige Vorbereitung den Unterschied macht",
+        "eyebrow": "Austria Express",
+        "title": "Persönlicher Kontakt in Wien",
         "paragraphs": [
-          "Ein Busunternehmen wird oft erst dann richtig wahrgenommen, wenn etwas nicht funktioniert. Deshalb ist gute Vorbereitung so wichtig. Je sauberer die Anfrage, desto geringer das Risiko von Missverständnissen am Fahrtag.",
-          "Austria Express möchte für Kunden ein verlässlicher Ansprechpartner sein: nicht anonym, nicht unnötig kompliziert, sondern mit klaren Fragen und brauchbaren Antworten. Diese Haltung prägt auch die Art, wie Angebote formuliert werden.",
-          "Für Gruppen aus Wien bedeutet das: Sie erhalten nicht nur einen Bus, sondern eine organisierte Leistung, die zu Anlass, Strecke und Menschen passt."
-        ]
-      },
-      {
-        "eyebrow": "Zusätzliche Orientierung",
-        "title": "Praktische Details, die später wichtig werden",
-        "paragraphs": [
-          "Ein Busunternehmen sollte nicht erst dann reagieren, wenn ein Problem entsteht. Gute Organisation beginnt bei der ersten Anfrage und setzt sich in Angebot, Abstimmung und Fahrtvorbereitung fort.",
-          "Für Kunden ist ein verlässlicher Ansprechpartner wichtig. Wer eine Gruppe organisiert, möchte Rückfragen klären können und nicht nur eine automatisierte Standardantwort erhalten.",
-          "Diese persönliche Arbeitsweise ist für Austria Express ein wichtiger Teil der Leistung. Sie macht aus einer Busfahrt eine vertrauensvolle Zusammenarbeit.",
-          "Für eine Anfrage ist deshalb nicht entscheidend, möglichst viele Schlagworte zu verwenden. Entscheidend ist, dass die geplante Fahrt ehrlich beschrieben wird: wer fährt, warum die Gruppe unterwegs ist, wann der Bus gebraucht wird und welche Details den Ablauf beeinflussen. Genau dadurch bleibt die Seite für Menschen nützlich und die spätere Organisation verlässlich."
+          "Sie erreichen uns unter +43 676 849 113 200 oder office@austria-express.eu. Unternehmensangaben und Anschrift finden Sie im Impressum. Für eine Kalkulation nutzen Sie unser Anfrageformular."
         ]
       }
     ],
     "use_cases": [
-      "Schulen und Bildungseinrichtungen",
-      "Firmen, Hotels und Veranstalter",
-      "Vereine, Sportgruppen und Kulturgruppen",
-      "Reiseveranstalter und Incoming-Agenturen",
-      "Private Gruppen und Kindergruppen"
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
     ],
     "planning": [
-      "Anfrage mit vollständigen Eckdaten senden",
-      "Route, Zeit und Busgröße abstimmen",
-      "Angebot prüfen und offene Punkte klären",
-      "Fahrt schriftlich bestätigen",
-      "Details für den Fahrtag finalisieren"
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
     ],
     "routes": [
       "Wien und Umgebung",
       "Niederösterreich",
-      "Österreichweite Fahrten",
-      "Nachbarländer ab Wien",
-      "Europaweite Gruppenreisen",
-      "Individuelle Transfers"
+      "Burgenland"
     ],
     "trust_points": [
-      "Breites Leistungsspektrum für Gruppenfahrten",
-      "Persönliche Kommunikation und klare Angebote",
-      "Erfahrung mit unterschiedlichen Kundengruppen",
-      "Fahrten ab Wien in Österreich und Europa"
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
     ],
     "faq": [
       {
-        "q": "Welche Leistungen bietet Austria Express als Busunternehmen?",
-        "a": "Angeboten werden Busmiete mit Fahrer, Schulfahrten, Gruppentransfers, Tagesfahrten, Firmenfahrten, Vereinsfahrten und Reisebusreisen."
+        "q": "Wer steht hinter Austria Express?",
+        "a": "Die Austrian Incentive Service GmbH mit Sitz in Wien."
       },
       {
-        "q": "Ist Austria Express nur in Wien tätig?",
-        "a": "Wien ist ein wichtiger Ausgangspunkt, Fahrten können aber auch in andere Bundesländer und ins Ausland führen."
-      },
-      {
-        "q": "Können Reiseveranstalter anfragen?",
-        "a": "Ja. Auch Reiseveranstalter, Hotels und Agenturen können Gruppenfahrten und Transfers anfragen."
-      },
-      {
-        "q": "Wie entsteht ein Angebot?",
-        "a": "Auf Basis von Route, Datum, Zeiten, Personenanzahl, Busgröße und besonderen Anforderungen."
-      },
-      {
-        "q": "Warum sollte man früh anfragen?",
-        "a": "Frühe Anfragen verbessern die Chance auf passende Verfügbarkeit, besonders in starken Reisezeiten."
+        "q": "Sind internationale Gruppenfahrten möglich?",
+        "a": "Ja, wir prüfen individuelle Programme in Österreich und Europa."
       }
     ],
     "related": [
       {
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
+      },
+      {
+        "slug": "kontakt",
+        "label": "Kontakt"
+      },
+      {
+        "slug": "impressum",
+        "label": "Impressum"
+      },
+      {
         "slug": "bus-mieten-wien",
-        "label": "Bus mieten Wien"
+        "label": "Bus Mieten Wien"
       },
       {
-        "slug": "transportservice-wien",
-        "label": "Transportservice Wien"
+        "slug": "bus-fuer-reisebueros",
+        "label": "Bus Fuer Reisebueros"
+      }
+    ]
+  },
+  {
+    "slug": "flughafentransfer-wien-gruppen",
+    "title": "Flughafentransfer Wien für Gruppen – Bus mit Fahrer | Austria Express",
+    "meta_description": "Gruppentransfer zum Flughafen Wien oder vom Airport zum Hotel, Kongress und Reiseziel. Bus mit Fahrer für Reisegruppen anfragen.",
+    "badge": "Flughafentransfer Wien für Gruppen",
+    "h1": "Flughafentransfer Wien für Gruppen",
+    "lead": "Organisieren Sie den gemeinsamen Transfer Ihrer Reisegruppe zwischen Flughafen Wien, Hotel und Veranstaltungsort.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
+    "sections": [
+      {
+        "eyebrow": "Austria Express",
+        "title": "Airport Transfer für Reisegruppen",
+        "paragraphs": [
+          "Für ankommende Gruppen benötigen wir Flugnummer, Ankunftszeit, Zieladresse und Personenzahl. Bei Abflügen geben Sie die gewünschte Ankunftszeit am Flughafen an."
+        ]
       },
       {
-        "slug": "reisebus-mieten-wien",
-        "label": "Reisebus mieten Wien"
+        "eyebrow": "Austria Express",
+        "title": "Gepäck und Fahrzeuggröße",
+        "paragraphs": [
+          "Die Anzahl und Größe der Gepäckstücke beeinflussen die Fahrzeugwahl. Bitte nennen Sie auch Sondergepäck und gegebenenfalls mehrere Hotelstopps."
+        ]
       },
       {
-        "slug": "schulfahrten-wien",
-        "label": "Schulfahrten Wien"
+        "eyebrow": "Austria Express",
+        "title": "Transferpreis und Wartezeit",
+        "paragraphs": [
+          "Der Preis richtet sich nach Strecke, Fahrzeug, Einsatzzeit und vereinbarten Wartezeiten. Teilen Sie uns Flugänderungen möglichst früh mit. Die Konditionen bei Verspätungen werden im Angebot abgestimmt."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich mehrere Hotelstopps buchen?",
+        "a": "Ja, bitte geben Sie alle Adressen und die Reihenfolge an."
       },
+      {
+        "q": "Was passiert bei Flugverspätung?",
+        "a": "Kontaktieren Sie uns möglichst früh; Wartezeit und Änderungen richten sich nach den vereinbarten Konditionen."
+      },
+      {
+        "q": "Bieten Sie Einzelfahrten mit Taxi an?",
+        "a": "Diese Seite richtet sich an organisierte Gruppen, die einen Bus mit Fahrer benötigen."
+      }
+    ],
+    "related": [
       {
         "slug": "gruppentransfer-wien",
         "label": "Gruppentransfer Wien"
+      },
+      {
+        "slug": "bus-fuer-reisebueros",
+        "label": "Bus Fuer Reisebueros"
+      },
+      {
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
       }
+    ],
+    "planning": [
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
+    ],
+    "trust_points": [
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
+    ],
+    "use_cases": [
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
+    ],
+    "routes": [
+      "Flughafen Wien – Wiener Hotels",
+      "Flughafen Wien – Messe und Kongress",
+      "Flughafen Wien – Niederösterreich"
+    ]
+  },
+  {
+    "slug": "bus-fuer-reisebueros",
+    "title": "Bus für Reisebüros und Reiseveranstalter – Wien | Austria Express",
+    "meta_description": "Reisebus mit Fahrer für Reisebüros, Incoming-Agenturen und Tour Operator: Transfers, Rundreisen und Mehrtagestouren ab Wien.",
+    "badge": "Bus für Reisebüros und Reiseveranstalter",
+    "h1": "Reisebuspartner für Reisebüros und Reiseveranstalter",
+    "lead": "Planen Sie Ihre Gruppenprogramme mit Austria Express als Transportpartner für einzelne Fahrten und wiederkehrende Touren.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
+    "sections": [
+      {
+        "eyebrow": "Austria Express",
+        "title": "Incoming und Rundreisen",
+        "paragraphs": [
+          "Wir kalkulieren Transfers, Besichtigungsfahrten und mehrtägige Programme mit wechselnden Hotels. Senden Sie uns Ihren Reiseverlauf mit täglichen Einsatzzeiten und Stationen."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Wiederkehrende Programme",
+        "paragraphs": [
+          "Für Serienreisen können Sie mehrere Termine gemeinsam anfragen. Fahrzeugverfügbarkeit und Konditionen werden für die gewünschten Einsätze abgestimmt."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Kalkulation für Reiseveranstalter",
+        "paragraphs": [
+          "Geben Sie Gruppengröße einschließlich Reiseleitung, Gepäck, Hoteladressen und Programmpunkte an. Fahrerzeiten, Maut und gegebenenfalls Übernachtungen werden bei der Angebotsplanung berücksichtigt."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich eine Terminserie anfragen?",
+        "a": "Ja, senden Sie die geplanten Termine und Programme gesammelt."
+      },
+      {
+        "q": "Sind grenzüberschreitende Rundreisen möglich?",
+        "a": "Ja, die Umsetzbarkeit wird anhand des Reiseverlaufs geprüft."
+      }
+    ],
+    "related": [
+      {
+        "slug": "reisebus-mieten-wien",
+        "label": "Reisebus Mieten Wien"
+      },
+      {
+        "slug": "flughafentransfer-wien-gruppen",
+        "label": "Flughafentransfer Wien Gruppen"
+      },
+      {
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
+      },
+      {
+        "slug": "busunternehmen-wien",
+        "label": "Busunternehmen Wien"
+      }
+    ],
+    "planning": [
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
+    ],
+    "trust_points": [
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
+    ],
+    "use_cases": [
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
+    ],
+    "routes": [
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
+    ]
+  },
+  {
+    "slug": "doppeldecker-bus-mieten-wien",
+    "title": "Doppeldecker Bus mieten Wien – große Gruppen | Austria Express",
+    "meta_description": "Doppeldecker-Reisebus für große Gruppen in Wien anfragen. Sitzplätze, Gepäck, Zufahrt und Fahrzeugverfügbarkeit individuell prüfen.",
+    "badge": "Doppeldecker Bus mieten Wien",
+    "h1": "Doppeldecker Bus mieten in Wien – für große Gruppen",
+    "lead": "Für große Reisegruppen prüfen wir den Einsatz eines Doppeldeckers oder mehrerer Reisebusse entsprechend dem Termin und Programm.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
+    "sections": [
+      {
+        "eyebrow": "Austria Express",
+        "title": "Große Gruppen gemeinsam befördern",
+        "paragraphs": [
+          "Ein Doppeldecker kann bei geeigneter Kapazität die gemeinsame Beförderung einer großen Gruppe erleichtern. Die tatsächliche Sitzplatzzahl und Verfügbarkeit müssen für den konkreten Termin bestätigt werden."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Zufahrt und Gepäck prüfen",
+        "paragraphs": [
+          "Fahrzeughöhe, Zufahrtsbeschränkungen, Haltestellen und Gepäckbedarf sind besonders wichtig. Nennen Sie alle Zieladressen und besondere Anforderungen an die Mobilität."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Alternativen bei fehlender Verfügbarkeit",
+        "paragraphs": [
+          "Falls kein geeigneter Doppeldecker verfügbar ist, prüfen wir alternative Fahrzeugkombinationen. Sie erhalten ein Angebot für die tatsächlich verfügbare Lösung."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie viele Sitzplätze hat ein Doppeldecker?",
+        "a": "Die Kapazität ist fahrzeugabhängig und wird im konkreten Angebot bestätigt."
+      },
+      {
+        "q": "Kann ich einen Doppeldecker verbindlich reservieren?",
+        "a": "Eine Reservierung setzt die bestätigte Fahrzeugverfügbarkeit und Buchungsbestätigung voraus."
+      }
+    ],
+    "related": [
+      {
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
+      },
+      {
+        "slug": "bus-mieten-wien",
+        "label": "Bus Mieten Wien"
+      },
+      {
+        "slug": "reisebus-mieten-wien",
+        "label": "Reisebus Mieten Wien"
+      }
+    ],
+    "planning": [
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
+    ],
+    "trust_points": [
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
+    ],
+    "use_cases": [
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
+    ],
+    "routes": [
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
+    ]
+  },
+  {
+    "slug": "mannschaftsbus-mieten-wien",
+    "title": "Mannschaftsbus mieten Wien – Sportvereine | Austria Express",
+    "meta_description": "Bus mit Fahrer für Sportmannschaften, Turniere und Auswärtsspiele ab Wien. Sportgepäck, Spielzeiten und Rückfahrt abstimmen.",
+    "badge": "Mannschaftsbus mieten Wien",
+    "h1": "Mannschaftsbus für Sportvereine und Auswärtsspiele",
+    "lead": "Organisieren Sie die gemeinsame Anreise Ihrer Mannschaft zu Turnieren, Wettkämpfen und Trainingslagern.",
+    "primary_cta": "Unverbindliches Angebot anfragen",
+    "sections": [
+      {
+        "eyebrow": "Austria Express",
+        "title": "Busfahrt zum Auswärtsspiel",
+        "paragraphs": [
+          "Geben Sie Spielort, Treffpunkt, gewünschte Ankunftszeit und voraussichtliches Spielende an. Für mehrere Spielorte benötigen wir den gesamten Zeitplan."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Sportgepäck und Mannschaftsgröße",
+        "paragraphs": [
+          "Zählen Sie Trainer, Betreuer und Begleitpersonen mit. Teilen Sie uns den Bedarf an Stauraum für Taschen, Ausrüstung und größere Sportgeräte mit."
+        ]
+      },
+      {
+        "eyebrow": "Austria Express",
+        "title": "Turniere und Trainingslager",
+        "paragraphs": [
+          "Für mehrtägige Programme stimmen wir Hotelstandorte, tägliche Fahrten und Fahrerzeiten ab. Wiederkehrende Vereinsfahrten können gemeinsam angefragt werden."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann Sportausrüstung mitgenommen werden?",
+        "a": "Ja, sofern die geeignete Gepäckkapazität bestätigt ist. Bitte nennen Sie Art und Umfang vorab."
+      },
+      {
+        "q": "Kann ich mehrere Auswärtsspiele anfragen?",
+        "a": "Ja, übermitteln Sie die Termine und Spielorte für eine individuelle Kalkulation."
+      }
+    ],
+    "related": [
+      {
+        "slug": "vereinsausflug-bus-wien",
+        "label": "Vereinsausflug Bus Wien"
+      },
+      {
+        "slug": "reisebus-mieten-wien",
+        "label": "Reisebus Mieten Wien"
+      },
+      {
+        "slug": "fuhrpark",
+        "label": "Fuhrpark und Ausstattung"
+      }
+    ],
+    "planning": [
+      "Datum und Gruppengröße nennen",
+      "Abfahrtsort, Ziel und Uhrzeiten angeben",
+      "Gepäck und besondere Anforderungen mitteilen",
+      "Verfügbarkeit und Angebot abstimmen"
+    ],
+    "trust_points": [
+      "Bus mit Fahrer",
+      "Individuelle Kalkulation",
+      "Persönliche Abstimmung"
+    ],
+    "use_cases": [
+      "Organisierte Gruppenfahrten",
+      "Individuelle Reiseprogramme"
+    ],
+    "routes": [
+      "Wien und Umgebung",
+      "Niederösterreich",
+      "Burgenland"
     ]
   }
 ]

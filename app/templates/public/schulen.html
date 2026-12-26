@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Schulfahrten ab Wien &amp; Niederösterreich – Austria Express</title>
+  <title>Schulausflugsziele &amp; Buspreise ab Wien – Austria Express</title>
   <meta name="description" content="Busse für Schulfahrten ab Wien und Niederösterreich: Ausflugsziele, Zonen, Richtpreise und passende Reisebusse für Schulgruppen." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/schulen" />
@@ -11,12 +11,12 @@
   <meta property="og:locale" content="de_AT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Austria Express" />
-  <meta property="og:title" content="Schulfahrten ab Wien &amp; Niederösterreich – Austria Express" />
+  <meta property="og:title" content="Schulausflugsziele &amp; Buspreise ab Wien – Austria Express" />
   <meta property="og:description" content="Busse für Schulfahrten ab Wien und Niederösterreich: Ausflugsziele, Zonen, Richtpreise und passende Reisebusse für Schulgruppen." />
   <meta property="og:url" content="{{ request.url_root.rstrip('/') }}/schulen" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Schulfahrten ab Wien &amp; Niederösterreich – Austria Express" />
+  <meta name="twitter:title" content="Schulausflugsziele &amp; Buspreise ab Wien – Austria Express" />
   <meta name="twitter:description" content="Busse für Schulfahrten ab Wien und Niederösterreich: Ausflugsziele, Zonen, Richtpreise und passende Reisebusse für Schulgruppen." />
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind-public-v1.css') }}">
   <style>
@@ -82,7 +82,7 @@
 
           <div class="rounded-[2rem] bg-white p-6 text-slate-950 shadow-sm">
             <p class="text-sm font-black uppercase tracking-[.18em] text-red-700">Schulfahrten</p>
-            <h2 class="mt-3 text-2xl font-black">Bestehende Ziele bleiben erhalten</h2>
+            <h2 class="mt-3 text-2xl font-black">Ausflugsziele nach Entfernung</h2>
             <p class="mt-4 leading-7 text-slate-600">
               Die Auswahl umfasst kurze Halbtagesprogramme, klassische Tagesausflüge und besondere Ziele für ältere Schulgruppen.
             </p>
@@ -228,7 +228,7 @@
         <div class="max-w-3xl">
           <p class="text-sm font-black uppercase tracking-[.18em] text-red-700">Ziele & Richtpreise</p>
           <h2 class="mt-3 text-3xl font-black tracking-tight">Destinationen nach Zone</h2>
-          <p class="mt-3 text-slate-600">Die Auswahl wird laufend erweitert und an typische Schulprogramme angepasst.</p>
+          <p class="mt-3 text-slate-600">Die Auswahl wird laufend erweitert und an typische Schulprogramme angepasst. <a class="underline" href="/schulfahrten-wien">Bus für Schulfahrten</a> · <a class="underline" href="/schulausflug-wien">Ideen für Schulausflüge</a> · <a class="underline" href="/ausflugsziele">Ausflugsziele für andere Gruppen</a></p>
         </div>
         <div class="flex flex-wrap gap-3">
           {% for f in filters %}
