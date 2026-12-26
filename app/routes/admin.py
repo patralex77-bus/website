@@ -766,7 +766,7 @@ def bus_requests_list():
 @admin_bp.route("/bus-rental-requests/<int:item_id>", methods=["GET", "POST"])
 @login_required
 def bus_request_detail(item_id: int):
-    item = BusRentalRequest.query.get_or_404(item_id)
+    item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404() if request.method == "POST" else BusRentalRequest.query.get_or_404(item_id)
     allowed_statuses = {
         "new", "reviewed", "offer_in_preparation", "offer_sent",
         "accepted", "declined", "archived"
@@ -782,13 +782,17 @@ def bus_request_detail(item_id: int):
 
         item.status = status
         item.internal_notes = request.form.get("internal_notes", "").strip() or None
-        db.session.commit()
+        _commit_ae1_change(item.id)
         flash("Anfrage aktualisiert.", "success")
         return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
     profiles = PricingProfile.query.filter_by(is_active=True).order_by(PricingProfile.name.asc()).all()
     attach_calculation_display_values(item)
-    return render_template("admin/bus_request_detail.html", item=item, profiles=profiles, school_pricing_mode=is_school_request(item))
+    from ..models import MarketingOrderValue, AE1OrderSync
+    return render_template("admin/bus_request_detail.html", item=item, profiles=profiles,
+                           school_pricing_mode=is_school_request(item),
+                           confirmed_value=db.session.get(MarketingOrderValue,item.id),
+                           ae1_sync_row=db.session.get(AE1OrderSync,item.id))
 
 
 @admin_bp.post("/bus-rental-requests/<int:item_id>/status")
@@ -797,7 +801,7 @@ def bus_request_status(item_id: int):
     if not require_csrf():
         return redirect(url_for("admin.bus_request_detail", item_id=item_id))
 
-    item = BusRentalRequest.query.get_or_404(item_id)
+    item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
     allowed_statuses = {
         "new", "reviewed", "offer_in_preparation", "offer_sent",
         "accepted", "declined", "archived"
@@ -808,7 +812,7 @@ def bus_request_status(item_id: int):
         return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
     item.status = status
-    db.session.commit()
+    _commit_ae1_change(item.id)
     flash("Status aktualisiert.", "success")
     return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
@@ -841,9 +845,9 @@ def bus_request_mark_offer_sent(item_id: int):
     if not require_csrf():
         return redirect(url_for("admin.bus_request_offer", item_id=item_id))
 
-    item = BusRentalRequest.query.get_or_404(item_id)
+    item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
     item.status = "offer_sent"
-    db.session.commit()
+    _commit_ae1_change(item.id)
     flash("Anfrage wurde als Angebot gesendet markiert.", "success")
     return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
@@ -1045,7 +1049,7 @@ def bus_request_calculate(item_id: int):
     if not require_csrf():
         return redirect(url_for("admin.bus_request_detail", item_id=item_id))
 
-    item = BusRentalRequest.query.get_or_404(item_id)
+    item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
     profile = PricingProfile.query.get_or_404(to_int(request.form.get("profile_id"), 0))
 
     total_km = to_float(request.form.get("total_km"), 0)
@@ -1122,7 +1126,7 @@ def bus_request_calculate(item_id: int):
     )
     db.session.add(calc)
     item.status = "offer_in_preparation"
-    db.session.commit()
+    _commit_ae1_change(item.id)
     flash("Preisberechnung gespeichert.", "success")
     return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
@@ -1588,6 +1592,11 @@ def marketing_dashboard():
     from ..models import MarketingOrderValue
     confirmed = {v.request_id: v for v in MarketingOrderValue.query.filter(MarketingOrderValue.request_id.in_([i.id for i in accepted])).all()}
     confirmed_total = sum((v.gross for v in confirmed.values()), Decimal("0"))
+    from ..models import AE1OrderSync
+    from ..ae1_sync import enabled as ae1_enabled
+    sync_records = {r.request_id: r for r in AE1OrderSync.query.filter(AE1OrderSync.request_id.in_([i.id for i in bus])).all()}
+    sync_rows = [(i, sync_records[i.id]) for i in bus if i.id in sync_records]
+
     counts = Counter(attr(i,"source") for i,k in rows)
     by_landing = Counter(attr(i,"landing") for i,k in rows)
     by_device = Counter(attr(i,"device") for i,k in rows)
@@ -1596,7 +1605,7 @@ def marketing_dashboard():
     for source,n in counts.most_common():
         subset = [i for i in bus if attr(i,"source")==source]
         source_rows.append(dict(source=source,total=n,bus=len(subset),offered=sum(i.status=="offer_sent" for i in subset),accepted=sum(i.status=="accepted" for i in subset), gross=sum((confirmed[i.id].gross for i in subset if i.id in confirmed), Decimal("0"))))
-    return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, confirmed=confirmed, confirmed_total=confirmed_total, accepted_rows=accepted, source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
+    return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, confirmed=confirmed, confirmed_total=confirmed_total, accepted_rows=accepted, sync_records=sync_records, sync_rows=sync_rows, ae1_enabled=ae1_enabled(), source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
 
 @admin_bp.post("/marketing/google/connect")
 @login_required
@@ -1710,24 +1719,57 @@ def seo_monitor_change():
     return redirect(url_for("admin.seo_monitor"))
 
 
+def _commit_ae1_change(request_id, *, create=False, existing_order_id=None):
+    from ..ae1_sync import mark_changed, sync_one
+    row = mark_changed(request_id, create=create, existing_order_id=existing_order_id)
+    queued = row is not None
+    db.session.commit()
+    if queued:
+        try:
+            state = sync_one(request_id)
+            if state in {"error", "disabled", "review"}:
+                flash("AE1: Übertragung offen oder manuelle Prüfung erforderlich. Status unter Marketing.", "warning")
+        except Exception:
+            db.session.rollback()
+            # The pending row has already committed; no customer details in logs.
+            current_app.logger.warning("AE1 sync deferred for request %s", request_id)
+            flash("AE1: Übertragung zur Wiederholung vorgemerkt.", "warning")
+
+
+@admin_bp.post("/marketing/ae1-sync/<int:request_id>")
+@login_required
+def marketing_ae1_sync(request_id):
+    if not require_csrf():
+        return redirect(url_for("admin.marketing_dashboard"))
+    from ..ae1_sync import sync_one
+    sync_one(request_id)
+    return redirect(url_for("admin.marketing_dashboard", period=request.form.get("period","30")))
+
+
 @admin_bp.post("/marketing/order-value/<int:request_id>")
 @login_required
 def marketing_order_value(request_id):
     from ..models import MarketingOrderValue
     if not require_csrf():
         return redirect(url_for("admin.marketing_dashboard"))
-    item = BusRentalRequest.query.get_or_404(request_id)
+    item = BusRentalRequest.query.filter_by(id=request_id).with_for_update().first_or_404()
     existing = db.session.get(MarketingOrderValue, request_id)
     if request.form.get("remove") == "1":
         if existing:
             db.session.delete(existing)
-            db.session.commit()
+            _commit_ae1_change(item.id)
         return redirect(url_for("admin.marketing_dashboard"))
     try:
         gross = Decimal(request.form.get("gross", "").replace(",", "."))
         reference = request.form.get("reference", "").strip()
         if item.status != "accepted" or not gross.is_finite() or gross <= 0 or gross > Decimal("9999999999.99") or not reference or len(reference) > 120:
             raise ValueError()
+        existing_order_id = None
+        link = request.form.get("existing_order_id", "").strip()
+        if link:
+            existing_order_id = int(link)
+            if not 1 <= existing_order_id <= 2147483647:
+                raise ValueError()
         gross = gross.quantize(Decimal("0.01"))
         if gross <= 0:
             raise ValueError()
@@ -1739,6 +1781,18 @@ def marketing_order_value(request_id):
         db.session.add(existing)
     existing.gross = gross
     existing.reference = reference
-    db.session.commit()
+    # Historical manual values are not automatically imported until explicitly
+    # approved via this form; operators may link an already existing AE1 order.
+    from ..models import AE1OrderSync
+    sync_row = db.session.get(AE1OrderSync, item.id)
+    if sync_row and sync_row.remote_order_id and existing_order_id and existing_order_id != sync_row.remote_order_id:
+        db.session.rollback()
+        flash("AE1-Zuordnung darf nicht stillschweigend geändert werden.", "error")
+        return redirect(url_for("admin.marketing_dashboard"))
+    if sync_row and not sync_row.remote_order_id and existing_order_id:
+        sync_row.existing_order_id = existing_order_id
+    _commit_ae1_change(item.id, create=request.form.get("transfer_to_ae1") == "1",
+                       existing_order_id=existing_order_id)
     flash("Auftragswert gespeichert.", "success")
     return redirect(url_for("admin.marketing_dashboard"))
+

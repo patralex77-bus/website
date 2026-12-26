@@ -390,3 +390,17 @@ class MarketingOrderValue(db.Model):
     gross = db.Column(db.Numeric(12, 2), nullable=False)
     reference = db.Column(db.String(120), nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+
+class AE1OrderSync(db.Model):
+    """Durable, opt-in per-booking sync record. No customer data duplicated."""
+    __tablename__ = "ae1_order_sync"
+    request_id = db.Column(db.Integer, db.ForeignKey("bus_rental_requests.id", ondelete="CASCADE"), primary_key=True)
+    state = db.Column(db.String(30), nullable=False, default="pending", index=True)
+    existing_order_id = db.Column(db.Integer, nullable=True)
+    remote_order_id = db.Column(db.Integer, nullable=True)
+    remote_summary = db.Column(db.JSON, nullable=True)
+    checked_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    last_error = db.Column(db.String(80), nullable=True)
+    attempts = db.Column(db.Integer, nullable=False, default=0)

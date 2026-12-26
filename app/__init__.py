@@ -163,6 +163,15 @@ def _set_fleet_features(vehicle: FleetVehicle, item: dict) -> None:
 
 
 def register_cli(app: Flask) -> None:
+    @app.cli.command("ae1-sync")
+    @click.option("--limit", type=click.IntRange(1, 1000), default=100)
+    def ae1_sync_command(limit):
+        from .ae1_sync import sync_batch, enabled
+        if not enabled():
+            click.echo("AE1 sync is disabled.")
+            return
+        click.echo(json.dumps(sync_batch(limit), sort_keys=True))
+
     @app.cli.command("init-db")
     def init_db():
         db.create_all()
@@ -389,3 +398,4 @@ def register_cli(app: Flask) -> None:
 
         db.session.commit()
         click.echo("Demo data seeded.")
+

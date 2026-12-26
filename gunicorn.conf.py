@@ -1,0 +1,8 @@
+"""Periodic booking synchronization in the existing paid web service.
+
+No extra paid Render service is required. Each worker may wake the loop;
+a Postgres advisory lock lets only one run a batch at a time.
+"""
+def post_worker_init(worker):
+    from app.ae1_sync import start_worker_sync
+    start_worker_sync(worker.wsgi)

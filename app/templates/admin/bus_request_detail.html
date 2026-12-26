@@ -36,6 +36,23 @@
     </div>
 
     <h2 class="text-2xl font-black">Anfragedaten</h2>
+    {% if item.status == 'accepted' %}
+    <section class="mt-4 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <h3 class="font-bold">Verbindlicher Auftragswert · AE1</h3>
+      <form class="mt-2 grid gap-2 sm:grid-cols-2" method="post" action="{{ url_for('admin.marketing_order_value',request_id=item.id) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>Auftragsreferenz<input class="field" name="reference" maxlength="120" required value="{{ confirmed_value.reference if confirmed_value else '' }}"></label>
+        <label>Brutto EUR (inkl. USt)<input class="field" name="gross" inputmode="decimal" required value="{{ confirmed_value.gross if confirmed_value else '' }}"></label>
+        {% if not ae1_sync_row %}
+        <label class="text-sm"><input type="checkbox" name="transfer_to_ae1" value="1" {{ 'checked' if not confirmed_value else '' }}> Verbindlich an AE1 übertragen</label>
+        <label class="text-sm">Vorhandene AE1-Auftragsnummer (optional)<input class="field" type="number" min="1" name="existing_order_id"></label>
+        {% else %}
+        <p>AE1: {% if ae1_sync_row.remote_order_id %}<a class="underline" target="_blank" rel="noopener" href="https://ae1.onrender.com/orders/entry?edit={{ ae1_sync_row.remote_order_id }}">#{{ ae1_sync_row.remote_order_id }}</a>{% else %}{{ ae1_sync_row.state }}{% endif %}</p>
+        {% endif %}
+        <button class="rounded-xl bg-red-700 px-4 py-2 font-bold text-white">Auftragswert speichern</button>
+      </form>
+    </section>
+    {% endif %}
     <div class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
       <strong>Herkunft der Anfrage</strong>
       {% if item.attribution %}
@@ -195,3 +212,4 @@
   </div>
 </section>
 {% endblock %}
+
