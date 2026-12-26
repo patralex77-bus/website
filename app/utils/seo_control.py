@@ -36,13 +36,21 @@ def control(selected, period):
     body = {"startDate":str(start), "endDate":str(end), "dataState":"final"}
     def call(method, url, payload=None):
         try:
-            response = requests.request(method, url, headers=headers, json=payload, timeout=(3,6))
+            response = requests.request(method, url, headers=headers, json=payload, timeout=(4,12))
             response.raise_for_status()
             return response.json(), None
         except requests.HTTPError as exc:
-            return {}, "Google API: HTTP " + str(exc.response.status_code)
-        except Exception:
-            return {}, "Google API derzeit nicht erreichbar."
+            status = exc.response.status_code
+            hints = {400:"Anfrage oder Property prüfen",401:"Google erneut verbinden",403:"API-Freigabe und Property-Berechtigung prüfen",429:"API-Kontingent erreicht"}
+            return {}, f"Google API: HTTP {status} – {hints.get(status, 'Google-Dienstfehler')}"
+        except requests.Timeout:
+            return {}, "Google API: Zeitüberschreitung (Timeout). Bitte erneut versuchen."
+        except requests.ConnectionError:
+            return {}, "Google API: Netzwerkverbindung fehlgeschlagen."
+        except ValueError:
+            return {}, "Google API: Ungültiges Antwortformat."
+        except Exception as exc:
+            return {}, "Google API: " + type(exc).__name__
     jobs = {
         "sitemaps": ("GET", API+"/sitemaps", None),
         "pages": ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["page"], rowLimit=250)),
