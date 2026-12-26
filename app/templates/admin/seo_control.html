@@ -2,7 +2,7 @@
 {% block title %}SEO Control Center{% endblock %}
 {% block content %}
 <div class="space-y-6">
-<h1 class="text-3xl font-black">SEO Control Center</h1>
+<h1 class="text-3xl font-black">SEO Control Center</h1><a class="bg-red-700 text-white rounded px-4 py-2 inline-block" href="{{ url_for('admin.seo_monitor') }}">Indexierungsmonitor</a>
 <p>Google Search Console · Nur Lesezugriff · Indexprüfung zeigt den zuletzt von Google erfassten Stand, keinen Live-Test.</p>
 <a class="underline" href="{{ url_for('admin.marketing_google') }}">Google-Verbindung verwalten</a>
 {% if data.error %}<p class="bg-amber-100 p-4">{{ data.error }}</p>{% endif %}

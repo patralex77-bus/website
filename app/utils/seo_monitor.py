@@ -1,0 +1,69 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import requests
+from ..extensions import db
+from ..models import SeoInspection, SeoSitemapSnapshot, GoogleReportingCredential
+from .google_reporting import configured, cipher, token_request
+from .seo_control import SITE, API, inventory
+
+def access_token():
+    item = db.session.get(GoogleReportingCredential, 1)
+    if not configured() or not item:
+        raise ValueError("Google-Verbindung fehlt")
+    return token_request(grant_type="refresh_token", refresh_token=cipher().decrypt(item.encrypted_token.encode()).decode())["access_token"]
+
+def call(token, url, body=None):
+    try:
+        headers = {"Authorization":"Bearer "+token}
+        response = requests.get(url, headers=headers, timeout=(4,12)) if body is None else requests.post(url, headers=headers, json=body, timeout=(4,12))
+        response.raise_for_status()
+        return response.json(), None
+    except requests.HTTPError as exc:
+        return {}, "HTTP "+str(exc.response.status_code)
+    except Exception as exc:
+        return {}, type(exc).__name__
+
+def inspect(url, token):
+    data, error = call(token, "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {"inspectionUrl":url,"siteUrl":SITE,"languageCode":"de-DE"})
+    payload = data.get("inspectionResult",{}).get("indexStatusResult",{})
+    if not payload.get("verdict"):
+        error = error or "Kein Indexstatus"
+    db.session.add(SeoInspection(url=url,payload=payload,error=error))
+    db.session.commit()
+    return error
+
+def sitemap(token):
+    data,error = call(token, API+"/sitemaps")
+    db.session.add(SeoSitemapSnapshot(payload=data,error=error))
+    db.session.commit()
+    return error
+
+def overview():
+    urls = inventory()
+    rows = []
+    counts = dict(indexed=0,not_indexed=0,unknown=0)
+    for url in urls:
+        latest = SeoInspection.query.filter_by(url=url).order_by(SeoInspection.id.desc()).first()
+        good = SeoInspection.query.filter_by(url=url,error=None).order_by(SeoInspection.id.desc()).limit(2).all()
+        p = good[0].payload if good else {}
+        verdict = p.get("verdict")
+        state = "indexed" if verdict=="PASS" else "not_indexed" if verdict in ("FAIL","NEUTRAL") else "unknown"
+        counts[state] += 1
+        warnings = []
+        if len(good)>1 and good[1].payload.get("verdict")=="PASS" and state=="not_indexed":
+            warnings.append("Index verloren")
+        if p.get("googleCanonical") and p["googleCanonical"]!=url:
+            warnings.append("Google Canonical abweichend")
+        if p.get("robotsTxtState")=="DISALLOWED":
+            warnings.append("Robots blockiert")
+        rows.append(dict(url=url,state=state,p=p,latest=latest,good=good[0] if good else None,warnings=warnings))
+    return dict(rows=rows,counts=counts,history=SeoInspection.query.order_by(SeoInspection.id.desc()).limit(200).all(),sitemaps=SeoSitemapSnapshot.query.order_by(SeoSitemapSnapshot.id.desc()).limit(30).all())
+
+def daily():
+    # Hourly scheduler can call this at 04:00 and 05:00 UTC; only 06:00 Vienna runs.
+    if datetime.now(ZoneInfo("Europe/Vienna")).hour != 6:
+        return
+    token=access_token()
+    for url in inventory():
+        inspect(url,token)
+    sitemap(token)

@@ -359,3 +359,18 @@ class GoogleReportingCredential(db.Model):
     __tablename__ = "google_reporting_credentials"
     id = db.Column(db.Integer, primary_key=True)
     encrypted_token = db.Column(db.Text, nullable=False)
+
+class SeoInspection(db.Model):
+    __tablename__ = "seo_inspections"
+    id = db.Column(db.Integer, primary_key=True)
+    url = db.Column(db.Text, nullable=False, index=True)
+    checked_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    payload = db.Column(db.JSON, nullable=False)
+    error = db.Column(db.String(200))
+
+class SeoSitemapSnapshot(db.Model):
+    __tablename__ = "seo_sitemap_snapshots"
+    id = db.Column(db.Integer, primary_key=True)
+    checked_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    payload = db.Column(db.JSON, nullable=False)
+    error = db.Column(db.String(200))

@@ -1,0 +1,34 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Indexierungsmonitor{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-black">Indexierungsmonitor</h1>
+<a class="underline" href="{{ url_for('admin.seo_control') }}">SEO Control Center</a>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5">
+{% for label,n in [('URLs',monitor.rows|length),('Indexiert',monitor.counts.indexed),('Nicht indexiert',monitor.counts.not_indexed),('Unbekannt',monitor.counts.unknown)] %}
+<div class="bg-white rounded-xl p-4">{{ label }}<div class="text-3xl font-bold">{{ n }}</div></div>{% endfor %}
+</div>
+<button id="check-all" class="bg-red-700 text-white rounded px-4 py-2">Alle URLs prüfen</button>
+<p id="progress" role="status" class="my-3">Letzter erfolgreicher Status bleibt bei API-Fehlern erhalten.</p>
+<div class="bg-white overflow-x-auto rounded-xl p-4"><table class="w-full text-sm"><thead><tr class="text-left"><th>URL</th><th>Status</th><th>Letzte erfolgreiche Prüfung (UTC)</th><th>Warnungen / Fehler</th></tr></thead><tbody>
+{% for r in monitor.rows %}<tr class="border-t"><td class="py-2 break-all">{{ r.url }}</td><td>{{ {'indexed':'Indexiert','not_indexed':'Nicht indexiert','unknown':'Unbekannt'}[r.state] }}<br>{{ r.p.get('coverageState','') }}</td><td>{{ r.good.checked_at if r.good else '—' }}</td><td>{{ r.warnings|join(' · ') }} {{ r.latest.error if r.latest and r.latest.error else '' }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2 class="text-xl font-bold mt-6">Indexierungsverlauf – letzte 200 Prüfungen</h2>
+<div class="bg-white p-4 overflow-x-auto"><table class="w-full text-sm">{% for r in monitor.history %}<tr class="border-t"><td>{{ r.checked_at }}</td><td>{{ r.url }}</td><td>{{ r.error or r.payload.get('coverageState','—') }}</td></tr>{% endfor %}</table></div>
+<h2 class="text-xl font-bold mt-6">Sitemap Verlauf – letzte 30 Prüfungen</h2>
+<div class="bg-white p-4">{% for r in monitor.sitemaps %}<div class="border-t py-2">{{ r.checked_at }} {{ r.error or '' }}{% for s in r.payload.get('sitemap',[]) %}<p>{{ s.path }} · Gelesen: {{ s.lastDownloaded|default('—') }} · Ausstehend: {{ s.isPending }} · Fehler: {{ s.errors|default('—') }} · Warnungen: {{ s.warnings|default('—') }}</p>{% endfor %}</div>{% endfor %}</div>
+<script>
+const urls={{ monitor.rows|map(attribute='url')|list|tojson }};
+const endpoint={{ url_for('admin.seo_monitor_check')|tojson }};
+const csrf={{ csrf_token()|tojson }};
+document.getElementById('check-all').addEventListener('click',async function(){
+ this.disabled=true; let errors=0,done=0;
+ for(const url of [...urls,'sitemap']){
+  document.getElementById('progress').textContent=done+'/'+(urls.length+1)+' · '+url;
+  try {const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams({url,_csrf_token:csrf})});const data=await response.json();if(!response.ok||data.error)errors++;}catch(e){errors++;}
+  done++;
+ }
+ document.getElementById('progress').textContent='Fertig: '+done+' Prüfungen, '+errors+' Fehler. Seite neu laden für Ergebnisse.';
+ this.disabled=false;
+});
+</script>
+{% endblock %}

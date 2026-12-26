@@ -1663,3 +1663,28 @@ def seo_control():
         period = "30"
     data = control(request.args.get("url",""), period)
     return render_template("admin/seo_control.html", data=data, period=period), 200, {"Cache-Control":"no-store"}
+
+@admin_bp.get("/marketing/seo/monitor")
+@login_required
+def seo_monitor():
+    from ..utils.seo_monitor import overview
+    return render_template("admin/seo_monitor.html", monitor=overview()), 200, {"Cache-Control":"no-store"}
+
+@admin_bp.post("/marketing/seo/monitor/check")
+@login_required
+def seo_monitor_check():
+    from flask import jsonify
+    from ..utils.seo_monitor import access_token, inspect, sitemap
+    from ..utils.seo_control import inventory
+    if not require_csrf():
+        return jsonify(error="CSRF"), 403
+    url = request.form.get("url","")
+    if url != "sitemap" and url not in inventory():
+        return jsonify(error="Ungültige URL"), 400
+    try:
+        token=access_token()
+        error=sitemap(token) if url=="sitemap" else inspect(url,token)
+        return jsonify(error=error)
+    except Exception:
+        db.session.rollback()
+        return jsonify(error="Google-Verbindung oder Datenbank fehlgeschlagen"), 503
