@@ -1585,6 +1585,9 @@ def marketing_dashboard():
             calc = max(i.calculations, key=lambda c: c.id)
             value += calculation_display_values(i, calc)["gross_total"]
             valued += 1
+    from ..models import MarketingOrderValue
+    confirmed = {v.request_id: v for v in MarketingOrderValue.query.filter(MarketingOrderValue.request_id.in_([i.id for i in accepted])).all()}
+    confirmed_total = sum((v.gross for v in confirmed.values()), Decimal("0"))
     counts = Counter(attr(i,"source") for i,k in rows)
     by_landing = Counter(attr(i,"landing") for i,k in rows)
     by_device = Counter(attr(i,"device") for i,k in rows)
@@ -1592,8 +1595,8 @@ def marketing_dashboard():
     source_rows = []
     for source,n in counts.most_common():
         subset = [i for i in bus if attr(i,"source")==source]
-        source_rows.append(dict(source=source,total=n,bus=len(subset),offered=sum(i.status=="offer_sent" for i in subset),accepted=sum(i.status=="accepted" for i in subset)))
-    return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
+        source_rows.append(dict(source=source,total=n,bus=len(subset),offered=sum(i.status=="offer_sent" for i in subset),accepted=sum(i.status=="accepted" for i in subset), gross=sum((confirmed[i.id].gross for i in subset if i.id in confirmed), Decimal("0"))))
+    return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, confirmed=confirmed, confirmed_total=confirmed_total, accepted_rows=accepted, source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
 
 @admin_bp.post("/marketing/google/connect")
 @login_required
@@ -1705,3 +1708,37 @@ def seo_monitor_change():
         else:
             flash("Bitte gültige Angaben eingeben.","error")
     return redirect(url_for("admin.seo_monitor"))
+
+
+@admin_bp.post("/marketing/order-value/<int:request_id>")
+@login_required
+def marketing_order_value(request_id):
+    from ..models import MarketingOrderValue
+    if not require_csrf():
+        return redirect(url_for("admin.marketing_dashboard"))
+    item = BusRentalRequest.query.get_or_404(request_id)
+    existing = db.session.get(MarketingOrderValue, request_id)
+    if request.form.get("remove") == "1":
+        if existing:
+            db.session.delete(existing)
+            db.session.commit()
+        return redirect(url_for("admin.marketing_dashboard"))
+    try:
+        gross = Decimal(request.form.get("gross", "").replace(",", "."))
+        reference = request.form.get("reference", "").strip()
+        if item.status != "accepted" or not gross.is_finite() or gross <= 0 or gross > Decimal("9999999999.99") or not reference or len(reference) > 120:
+            raise ValueError()
+        gross = gross.quantize(Decimal("0.01"))
+        if gross <= 0:
+            raise ValueError()
+    except (ValueError, ArithmeticError):
+        flash("Bitte bestätigten Auftrag, gültigen Bruttobetrag und Auftragsreferenz angeben.", "error")
+        return redirect(url_for("admin.marketing_dashboard"))
+    if existing is None:
+        existing = MarketingOrderValue(request_id=request_id)
+        db.session.add(existing)
+    existing.gross = gross
+    existing.reference = reference
+    db.session.commit()
+    flash("Auftragswert gespeichert.", "success")
+    return redirect(url_for("admin.marketing_dashboard"))

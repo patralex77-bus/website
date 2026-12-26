@@ -382,3 +382,11 @@ class SeoChange(db.Model):
     url = db.Column(db.Text, nullable=False)
     title = db.Column(db.String(160), nullable=False)
     notes = db.Column(db.Text, nullable=False)
+
+
+class MarketingOrderValue(db.Model):
+    __tablename__ = "marketing_order_values"
+    request_id = db.Column(db.Integer, db.ForeignKey("bus_rental_requests.id", ondelete="CASCADE"), primary_key=True)
+    gross = db.Column(db.Numeric(12, 2), nullable=False)
+    reference = db.Column(db.String(120), nullable=False)
+    updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)

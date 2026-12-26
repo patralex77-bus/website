@@ -11,7 +11,7 @@
 {% if report.error %}<p class="mt-3 text-red-700">{{ report.error }}</p>{% endif %}
 </div>
 <form class="mt-5" method="get"><select name="period">{% for p in ['7','30','90','365'] %}<option {% if p==period %}selected{% endif %}>{{ p }}</option>{% endfor %}</select> Tage <button class="rounded bg-slate-900 text-white px-3 py-2">Anzeigen</button></form>
-<h2 class="mt-6 text-xl font-black">GA4</h2><p>{{ report.range or '' }}</p>
+<section class="mt-5 rounded-xl bg-white p-5"><h2 class="font-black">Anfragen, Aufträge &amp; Umsatz</h2><p>Bestätigte Auftragswerte und Herkunft im Business Dashboard; Klicks sind keine Aufträge.</p><a class="text-red-700 font-bold" href="{{ url_for('admin.marketing_dashboard',period=period) }}">Business Funnel öffnen</a></section><h2 class="mt-6 text-xl font-black">GA4</h2><p>{{ report.range or '' }}</p>
 {% if report.ga_error %}<p>{{ report.ga_error }}</p>{% elif report.ga is defined %}
 <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{% for k,l in [('totalUsers','Nutzer'),('sessions','Sitzungen'),('screenPageViews','Seitenaufrufe'),('generate_lead','Anfrage-Ereignisse'),('phone_click','Telefon-Klicks'),('whatsapp_click','WhatsApp-Klicks'),('email_click','E-Mail-Klicks')] %}<div class="rounded-xl bg-white p-4">{{ l }}<p class="text-2xl font-black">{{ report.ga[k] }}</p></div>{% endfor %}</div>
 <p class="mt-2 text-sm">Nur erfasste Analytics-Ereignisse; keine bestätigten Aufträge. Daten können verzögert sein.</p>
