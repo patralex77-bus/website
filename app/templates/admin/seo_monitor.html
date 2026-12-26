@@ -8,27 +8,46 @@
 <div class="bg-white rounded-xl p-4">{{ label }}<div class="text-3xl font-bold">{{ n }}</div></div>{% endfor %}
 </div>
 <button id="check-all" class="bg-red-700 text-white rounded px-4 py-2">Alle URLs prüfen</button>
-<p id="progress" role="status" class="my-3">Letzter erfolgreicher Status bleibt bei API-Fehlern erhalten.</p>
-<div class="bg-white overflow-x-auto rounded-xl p-4"><table class="w-full text-sm"><thead><tr class="text-left"><th>URL</th><th>Status</th><th>Letzte erfolgreiche Prüfung (UTC)</th><th>Warnungen / Fehler</th></tr></thead><tbody>
-{% for r in monitor.rows %}<tr class="border-t"><td class="py-2 break-all">{{ r.url }}</td><td>{{ {'indexed':'Indexiert','not_indexed':'Nicht indexiert','unknown':'Unbekannt'}[r.state] }}<br>{{ r.p.get('coverageState','') }}</td><td>{{ r.good.checked_at if r.good else '—' }}</td><td>{{ r.warnings|join(' · ') }} {{ r.latest.error if r.latest and r.latest.error else '' }}</td></tr>{% endfor %}
+<label class="ml-4"><input type="checkbox" id="only-missing"> Nur nicht indexierte URLs</label><p id="progress" role="status" class="my-3">Letzter erfolgreicher Status bleibt bei API-Fehlern erhalten.</p>
+<div class="bg-white overflow-x-auto rounded-xl p-4"><table class="w-full text-sm"><thead><tr class="text-left"><th>URL</th><th>Status</th><th>Letzte erfolgreiche Prüfung (Wien)</th><th>Warnungen / Fehler</th></tr></thead><tbody>
+{% for r in monitor.rows %}<tr class="border-t" data-state="{{ r.state }}"><td class="py-2 break-all">{{ r.url }}</td><td class="font-semibold {{ 'text-green-700' if r.state=='indexed' else 'text-red-700' if r.state=='not_indexed' else 'text-amber-700' }}">{{ {'indexed':'Indexiert','not_indexed':'Nicht indexiert','unknown':'Unbekannt'}[r.state] }}<br>{{ r.p.get('coverageState','') }}</td><td>{{ monitor.local(r.good.checked_at) if r.good else '—' }}</td><td>{{ r.warnings|join(' · ') }} {{ r.latest.error if r.latest and r.latest.error else '' }} <button type="button" class="check-one underline" data-url="{{ r.url }}">Erneut prüfen</button></td></tr>{% endfor %}
 </tbody></table></div>
 <h2 class="text-xl font-bold mt-6">Indexierungsverlauf – letzte 200 Prüfungen</h2>
-<div class="bg-white p-4 overflow-x-auto"><table class="w-full text-sm">{% for r in monitor.history %}<tr class="border-t"><td>{{ r.checked_at }}</td><td>{{ r.url }}</td><td>{{ r.error or r.payload.get('coverageState','—') }}</td></tr>{% endfor %}</table></div>
+<div class="bg-white p-4 overflow-x-auto"><table class="w-full text-sm">{% for r in monitor.history %}<tr class="border-t"><td>{{ monitor.local(r.checked_at) }}</td><td>{{ r.url }}</td><td>{{ r.error or r.payload.get('coverageState','—') }}</td></tr>{% endfor %}</table></div>
 <h2 class="text-xl font-bold mt-6">Sitemap Verlauf – letzte 30 Prüfungen</h2>
-<div class="bg-white p-4">{% for r in monitor.sitemaps %}<div class="border-t py-2">{{ r.checked_at }} {{ r.error or '' }}{% for s in r.payload.get('sitemap',[]) %}<p>{{ s.path }} · Gelesen: {{ s.lastDownloaded|default('—') }} · Ausstehend: {{ s.isPending }} · Fehler: {{ s.errors|default('—') }} · Warnungen: {{ s.warnings|default('—') }}</p>{% endfor %}</div>{% endfor %}</div>
+<div class="bg-white p-4">{% for r in monitor.sitemaps %}<div class="border-t py-2">{{ monitor.local(r.checked_at) }} {{ r.error or '' }}{% for s in r.payload.get('sitemap',[]) %}<p>{{ s.path }} · Gelesen: {{ monitor.local(s.lastDownloaded|default(none)) }} · Ausstehend: {{ s.isPending }} · Fehler: {{ s.errors|default('—') }} · Warnungen: {{ s.warnings|default('—') }}</p>{% endfor %}</div>{% endfor %}</div>
+<h2 class="text-xl font-bold mt-6">Indexierungsentwicklung (90 Tage)</h2>
+<div class="bg-white p-4 rounded-xl">
+<p class="text-sm">Tagesendstand, aktuelles URL-Inventar; letzte erfolgreiche Prüfung je URL.</p>
+{% for d in monitor.trend %}<div class="flex items-center gap-3 my-2"><span class="w-28">{{ d.day }}</span><div class="flex-1 bg-slate-200 rounded h-4"><div class="bg-green-600 h-4 rounded" style="width:{{ (100*d.indexed/d.total) if d.total else 0 }}%"></div></div><span>{{ d.indexed }}/{{ d.total }} · {{ (100*d.indexed/d.total)|round(1) if d.total else 0 }}% ({{ d.known }} bekannt)</span></div>{% else %}<p>Noch keine Messwerte.</p>{% endfor %}
+</div>
+<h2 class="text-xl font-bold mt-6">SEO Änderungsprotokoll</h2>
+<form method="post" action="{{ url_for('admin.seo_monitor_change') }}" class="bg-white p-4 grid gap-3">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<label>Seite<select name="url" class="block border p-2 w-full"><option>Website gesamt</option>{% for r in monitor.rows %}<option>{{ r.url }}</option>{% endfor %}</select></label>
+<label>Änderung<input name="title" maxlength="160" required class="block border p-2 w-full"></label>
+<label>Beschreibung / Ziel<textarea name="notes" maxlength="5000" required class="block border p-2 w-full"></textarea></label>
+<button class="bg-red-700 text-white rounded p-2">Änderung speichern</button>
+</form>
+{% for c in monitor.changes %}<div class="bg-white border-t p-4"><b>{{ c.title }}</b> · {{ monitor.local(c.created_at) }}<p>{{ c.url }}</p><p class="whitespace-pre-wrap">{{ c.notes }}</p></div>{% endfor %}
 <script>
 const urls={{ monitor.rows|map(attribute='url')|list|tojson }};
 const endpoint={{ url_for('admin.seo_monitor_check')|tojson }};
 const csrf={{ csrf_token()|tojson }};
-document.getElementById('check-all').addEventListener('click',async function(){
- this.disabled=true; let errors=0,done=0;
- for(const url of [...urls,'sitemap']){
-  document.getElementById('progress').textContent=done+'/'+(urls.length+1)+' · '+url;
+document.getElementById('only-missing').addEventListener('change',function(){document.querySelectorAll('tr[data-state]').forEach(r=>r.hidden=this.checked&&r.dataset.state!=='not_indexed');});
+let busy=false;
+async function runChecks(targets){
+ if(busy)return; busy=true; document.querySelectorAll('#check-all,.check-one').forEach(b=>b.disabled=true); let errors=0,done=0;
+ for(const url of targets){
+  document.getElementById('progress').textContent=done+'/'+targets.length+' · '+url;
   try {const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams({url,_csrf_token:csrf})});const data=await response.json();if(!response.ok||data.error)errors++;}catch(e){errors++;}
   done++;
  }
  document.getElementById('progress').textContent='Fertig: '+done+' Prüfungen, '+errors+' Fehler. Seite neu laden für Ergebnisse.';
- this.disabled=false;
-});
+ busy=false; document.querySelectorAll('#check-all,.check-one').forEach(b=>b.disabled=false);
+ if(!errors) location.reload();
+}
+document.getElementById('check-all').addEventListener('click',()=>runChecks([...urls,'sitemap']));
+document.querySelectorAll('.check-one').forEach(b=>b.addEventListener('click',()=>runChecks([b.dataset.url])));
 </script>
 {% endblock %}

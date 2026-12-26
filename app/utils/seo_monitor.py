@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import requests
 from ..extensions import db
-from ..models import SeoInspection, SeoSitemapSnapshot, GoogleReportingCredential
+from ..models import SeoInspection, SeoSitemapSnapshot, GoogleReportingCredential, SeoChange
 from .google_reporting import configured, cipher, token_request
 from .seo_control import SITE, API, inventory
 
@@ -57,7 +57,7 @@ def overview():
         if p.get("robotsTxtState")=="DISALLOWED":
             warnings.append("Robots blockiert")
         rows.append(dict(url=url,state=state,p=p,latest=latest,good=good[0] if good else None,warnings=warnings))
-    return dict(rows=rows,counts=counts,history=SeoInspection.query.order_by(SeoInspection.id.desc()).limit(200).all(),sitemaps=SeoSitemapSnapshot.query.order_by(SeoSitemapSnapshot.id.desc()).limit(30).all())
+    return dict(rows=rows,counts=counts,trend=trend(urls),local=local,changes=SeoChange.query.order_by(SeoChange.id.desc()).limit(200).all(),history=SeoInspection.query.order_by(SeoInspection.id.desc()).limit(200).all(),sitemaps=SeoSitemapSnapshot.query.order_by(SeoSitemapSnapshot.id.desc()).limit(30).all())
 
 def daily():
     # Hourly scheduler can call this at 04:00 and 05:00 UTC; only 06:00 Vienna runs.
@@ -67,3 +67,34 @@ def daily():
     for url in inventory():
         inspect(url,token)
     sitemap(token)
+
+def local(value):
+    if not value:
+        return "—"
+    if isinstance(value,str):
+        try:
+            value=datetime.fromisoformat(value.replace("Z","+00:00"))
+        except ValueError:
+            return value
+    if value.tzinfo is None:
+        value=value.replace(tzinfo=timezone.utc)
+    return value.astimezone(ZoneInfo("Europe/Vienna")).strftime("%d.%m.%Y %H:%M:%S")
+
+def trend(urls):
+    zone=ZoneInfo("Europe/Vienna")
+    cutoff=datetime.now(timezone.utc)-timedelta(days=90)
+    q=SeoInspection.query.filter(SeoInspection.url.in_(urls),SeoInspection.error.is_(None))
+    states={}
+    for url in urls:
+        old=q.filter(SeoInspection.url==url,SeoInspection.checked_at<cutoff).order_by(SeoInspection.checked_at.desc(),SeoInspection.id.desc()).first()
+        if old:
+            states[url]=old.payload.get("verdict")
+    days={}
+    for row in q.filter(SeoInspection.checked_at>=cutoff).order_by(SeoInspection.checked_at,SeoInspection.id).yield_per(500):
+        stamp=row.checked_at
+        if stamp.tzinfo is None:
+            stamp=stamp.replace(tzinfo=timezone.utc)
+        day=stamp.astimezone(zone).date().isoformat()
+        states[row.url]=row.payload.get("verdict")
+        days[day]={"day":day,"indexed":sum(v=="PASS" for v in states.values()),"total":len(urls),"known":sum(v in ("PASS","FAIL","NEUTRAL") for v in states.values())}
+    return list(days.values())

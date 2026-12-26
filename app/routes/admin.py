@@ -1688,3 +1688,20 @@ def seo_monitor_check():
     except Exception:
         db.session.rollback()
         return jsonify(error="Google-Verbindung oder Datenbank fehlgeschlagen"), 503
+
+@admin_bp.post("/marketing/seo/monitor/change")
+@login_required
+def seo_monitor_change():
+    from ..models import SeoChange
+    from ..utils.seo_control import inventory
+    if require_csrf():
+        url=request.form.get("url","")
+        title=request.form.get("title","").strip()
+        notes=request.form.get("notes","").strip()
+        if url in inventory() + ["Website gesamt"] and title and len(title)<=160 and notes and len(notes)<=5000:
+            db.session.add(SeoChange(url=url,title=title,notes=notes))
+            db.session.commit()
+            flash("SEO-Änderung gespeichert.","success")
+        else:
+            flash("Bitte gültige Angaben eingeben.","error")
+    return redirect(url_for("admin.seo_monitor"))

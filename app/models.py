@@ -374,3 +374,11 @@ class SeoSitemapSnapshot(db.Model):
     checked_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
     payload = db.Column(db.JSON, nullable=False)
     error = db.Column(db.String(200))
+
+class SeoChange(db.Model):
+    __tablename__ = "seo_changes"
+    id = db.Column(db.Integer, primary_key=True)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    url = db.Column(db.Text, nullable=False)
+    title = db.Column(db.String(160), nullable=False)
+    notes = db.Column(db.Text, nullable=False)
