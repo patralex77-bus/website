@@ -1,0 +1,25 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Google Reporting – Austria Express{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin.marketing_dashboard') }}" class="font-bold text-red-700">← Business Dashboard</a>
+<h1 class="mt-4 text-3xl font-black">Website Analytics &amp; Google SEO</h1>
+<div class="mt-4 rounded-2xl bg-white p-5">
+{% if not report.configured %}<p>OAuth-Konfiguration in Render fehlt.</p>{% else %}
+<form method="post" action="{{ url_for('admin.marketing_google_connect') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="rounded-xl bg-red-700 text-white px-4 py-3">{{ 'Google erneut verbinden' if report.connected else 'Mit Google verbinden' }}</button></form>
+{% endif %}
+{% if report.connected %}<form class="mt-3" method="post" action="{{ url_for('admin.marketing_google_disconnect') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="underline">Lokale Verbindung entfernen</button></form>{% endif %}
+{% if report.error %}<p class="mt-3 text-red-700">{{ report.error }}</p>{% endif %}
+</div>
+<form class="mt-5" method="get"><select name="period">{% for p in ['7','30','90','365'] %}<option {% if p==period %}selected{% endif %}>{{ p }}</option>{% endfor %}</select> Tage <button class="rounded bg-slate-900 text-white px-3 py-2">Anzeigen</button></form>
+<h2 class="mt-6 text-xl font-black">GA4</h2><p>{{ report.range or '' }}</p>
+{% if report.ga_error %}<p>{{ report.ga_error }}</p>{% elif report.ga is defined %}
+<div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{% for k,l in [('totalUsers','Nutzer'),('sessions','Sitzungen'),('screenPageViews','Seitenaufrufe'),('generate_lead','Anfrage-Ereignisse'),('phone_click','Telefon-Klicks'),('whatsapp_click','WhatsApp-Klicks'),('email_click','E-Mail-Klicks')] %}<div class="rounded-xl bg-white p-4">{{ l }}<p class="text-2xl font-black">{{ report.ga[k] }}</p></div>{% endfor %}</div>
+<p class="mt-2 text-sm">Nur erfasste Analytics-Ereignisse; keine bestätigten Aufträge. Daten können verzögert sein.</p>
+{% else %}<p>Keine verbundenen Daten.</p>{% endif %}
+<h2 class="mt-6 text-xl font-black">Google Search Console</h2><p>{{ report.seo_range or '' }}</p>
+{% if report.seo_error %}<p>{{ report.seo_error }}</p>{% elif report.seo is defined %}
+<div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{% for k,l in [('clicks','Klicks'),('impressions','Impressionen'),('ctr','CTR'),('position','Ø Position')] %}<div class="rounded-xl bg-white p-4">{{ l }}<p class="text-2xl font-black">{% if k not in report.seo %}–{% elif k=='ctr' %}{{ '%.2f'|format(report.seo[k]*100) }} %{% else %}{{ '%.2f'|format(report.seo[k]) if k=='position' else report.seo[k]|int }}{% endif %}</p></div>{% endfor %}</div>
+{% for title,rows in [('Suchbegriffe',report.queries),('Seiten',report.pages)] %}<section class="mt-5 rounded-xl bg-white p-4 overflow-x-auto"><h3 class="font-black">{{ title }}</h3><table class="w-full text-sm text-left"><thead><tr>{% for l in ['Begriff / Seite','Klicks','Impressionen','CTR','Position'] %}<th class="p-2">{{ l }}</th>{% endfor %}</tr></thead><tbody>{% for r in rows %}<tr class="border-t"><td class="p-2 break-all">{{ r['keys'][0] }}</td><td>{{ r.clicks|int }}</td><td>{{ r.impressions|int }}</td><td>{{ '%.2f'|format(r.ctr*100) }} %</td><td>{{ '%.2f'|format(r.position) }}</td></tr>{% else %}<tr><td colspan="5">Keine Daten</td></tr>{% endfor %}</tbody></table></section>{% endfor %}
+{% else %}<p>Keine verbundenen Daten.</p>{% endif %}
+<p class="mt-6 text-sm text-slate-600">Google-Berichte werden separat vom Business-Dashboard gefiltert. Erfolgreiche Berichte werden bis zu 15 Minuten pro Serverprozess zwischengespeichert.</p>
+{% endblock %}

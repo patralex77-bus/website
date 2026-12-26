@@ -8,3 +8,6 @@ psycopg[binary]>=3.2,<4
 boto3>=1.35,<2
 
 Pillow>=11.3,<13
+
+cryptography>=44,<48
+requests>=2.32,<3

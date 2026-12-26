@@ -354,3 +354,8 @@ class LeadAttribution(db.Model):
     form_kind = db.Column(db.String(20), nullable=False)
     bus_request = db.relationship("BusRentalRequest", backref=db.backref("attribution", uselist=False, cascade="all, delete-orphan"))
     contact_request = db.relationship("ContactRequest", backref=db.backref("attribution", uselist=False, cascade="all, delete-orphan"))
+
+class GoogleReportingCredential(db.Model):
+    __tablename__ = "google_reporting_credentials"
+    id = db.Column(db.Integer, primary_key=True)
+    encrypted_token = db.Column(db.Text, nullable=False)

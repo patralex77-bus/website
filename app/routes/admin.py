@@ -1594,3 +1594,62 @@ def marketing_dashboard():
         subset = [i for i in bus if attr(i,"source")==source]
         source_rows.append(dict(source=source,total=n,bus=len(subset),offered=sum(i.status=="offer_sent" for i in subset),accepted=sum(i.status=="accepted" for i in subset)))
     return render_template("admin/marketing.html", period=period, filters=filters, sources=sources, landings=landings, devices=devices, total=len(rows), bus_total=len(bus), offered=offered, accepted=len(accepted), declined=declined, value=value, valued=valued, source_rows=source_rows, by_landing=by_landing.most_common(), by_device=by_device.most_common(), by_kind=by_kind.most_common())
+
+@admin_bp.post("/marketing/google/connect")
+@login_required
+def marketing_google_connect():
+    import os, secrets, hashlib, base64, time
+    from urllib.parse import urlencode
+    from ..utils.google_reporting import configured, SCOPES, REDIRECT
+    if not require_csrf() or not configured():
+        return redirect(url_for("admin.marketing_google"))
+    state = secrets.token_urlsafe(32)
+    verifier = secrets.token_urlsafe(64)
+    session["google_reporting_oauth"] = {"state":state,"verifier":verifier,"time":time.time(),"admin":session.get("admin_id")}
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+    return redirect("https://accounts.google.com/o/oauth2/v2/auth?" + urlencode(dict(client_id=os.environ["GOOGLE_OAUTH_CLIENT_ID"],redirect_uri=REDIRECT,response_type="code",scope=" ".join(SCOPES),access_type="offline",prompt="consent",state=state,code_challenge=challenge,code_challenge_method="S256")))
+
+@admin_bp.get("/marketing/google/callback")
+@login_required
+def marketing_google_callback():
+    import secrets, time
+    from ..utils.google_reporting import token_request, cipher, REDIRECT, SCOPES
+    from ..models import GoogleReportingCredential
+    pending = session.pop("google_reporting_oauth", None)
+    if not pending or pending["admin"] != session.get("admin_id") or time.time()-pending["time"]>600 or not secrets.compare_digest(pending["state"],request.args.get("state","")) or not request.args.get("code"):
+        flash("Google-Autorisierung ungültig oder abgebrochen.", "error")
+        return redirect(url_for("admin.marketing_google"))
+    try:
+        data = token_request(grant_type="authorization_code",code=request.args["code"],redirect_uri=REDIRECT,code_verifier=pending["verifier"])
+        if not set(SCOPES).issubset(set(data.get("scope","").split())) or not data.get("refresh_token"):
+            raise ValueError("Missing permissions or refresh token")
+        item = GoogleReportingCredential.query.get(1) or GoogleReportingCredential(id=1)
+        item.encrypted_token = cipher().encrypt(data["refresh_token"].encode()).decode()
+        db.session.add(item)
+        db.session.commit()
+        flash("Google-Verbindung gespeichert.", "success")
+    except Exception:
+        db.session.rollback()
+        flash("Google-Verbindung konnte nicht gespeichert werden.", "error")
+    return redirect(url_for("admin.marketing_google"))
+
+@admin_bp.get("/marketing/google")
+@login_required
+def marketing_google():
+    from ..utils.google_reporting import report
+    period = request.args.get("period","30")
+    if period not in {"7","30","90","365"}:
+        period = "30"
+    return render_template("admin/marketing_google.html", period=period, report=report(period)), 200, {"Cache-Control":"no-store"}
+
+@admin_bp.post("/marketing/google/disconnect")
+@login_required
+def marketing_google_disconnect():
+    from ..models import GoogleReportingCredential
+    if require_csrf():
+        item = GoogleReportingCredential.query.get(1)
+        if item:
+            db.session.delete(item)
+            db.session.commit()
+        flash("Lokale Google-Verbindung entfernt. Google-Zugriff kann im Google-Konto widerrufen werden.", "success")
+    return redirect(url_for("admin.marketing_google"))
