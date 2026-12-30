@@ -75,3 +75,8 @@ class Config:
     SESSION_COOKIE_SAMESITE = "Lax"
 
     GA4_MEASUREMENT_ID = os.getenv("GA4_MEASUREMENT_ID", "").strip()
+
+    TURNSTILE_SITE_KEY = os.getenv("TURNSTILE_SITE_KEY", "").strip()
+    TURNSTILE_SECRET_KEY = os.getenv("TURNSTILE_SECRET_KEY", "").strip()
+    TURNSTILE_HOSTNAMES = {"austria-express.eu", "www.austria-express.eu"}
+    SEC_RENDER_PROXY = os.getenv("RENDER", "").lower() == "true"

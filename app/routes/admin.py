@@ -109,7 +109,7 @@ def dashboard():
         "destinations": SchoolDestination.query.count(),
         "vehicles": FleetVehicle.query.count(),
         "bus requests": BusRentalRequest.query.filter_by(status="new").count(),
-        "calculations": PricingCalculation.query.count(),
+        "calculations": PricingCalculation.query.filter(~PricingCalculation.request.has(BusRentalRequest.status == "spam")).count(),
     }
     return render_template("admin/dashboard.html", counts=counts)
 
@@ -751,16 +751,64 @@ def fleet_gallery_update(item_id: int):
 
 
 
+# ---------- SEC-001 Spam management ----------
+def spam_locked(item):
+    if not isinstance(item, BusRentalRequest):
+        return False
+    from ..models import AE1OrderSync, MarketingOrderValue
+    return (item.status == "accepted" or
+            db.session.get(AE1OrderSync, item.id) is not None or
+            db.session.get(MarketingOrderValue, item.id) is not None)
+
+@admin_bp.post("/<any('bus-rental-requests','contact-requests'):kind>/spam")
+@login_required
+def spam_action(kind):
+    model = BusRentalRequest if kind == "bus-rental-requests" else ContactRequest
+    endpoint = "admin.bus_requests_list" if model is BusRentalRequest else "admin.contact_requests_list"
+    action = request.form.get("action")
+    target = url_for(endpoint, status="spam" if action in {"restore","delete"} else "all")
+    if not require_csrf():
+        return redirect(target)
+    ids = request.form.getlist("ids", type=int)
+    if action not in {"mark","restore","delete"} or not ids or len(ids)>500:
+        flash("Bitte wählen Sie gültige Anfragen aus.", "error")
+        return redirect(target)
+    if action == "delete" and request.form.get("confirm_delete") != "yes":
+        flash("Bitte bestätigen Sie die endgültige Löschung.", "error")
+        return redirect(target)
+    items = model.query.filter(model.id.in_(ids)).order_by(model.id).with_for_update().all()
+    changed = 0
+    for item in items:
+        if spam_locked(item):
+            continue
+        if action == "mark" and item.status != "spam":
+            item.spam_previous_status = item.status
+            item.status = "spam"
+            item.spam_reason = item.spam_reason or "Manuell markiert"
+        elif action == "restore" and item.status == "spam":
+            item.status = item.spam_previous_status or "new"
+            item.spam_previous_status = None
+        elif action == "delete" and item.status == "spam":
+            db.session.delete(item)
+        else:
+            continue
+        changed += 1
+    db.session.commit()
+    flash(f"{changed} Anfrage(n) bearbeitet. Geschützte oder nicht passende Einträge bleiben unverändert.", "success")
+    return redirect(target)
+
 # ---------- Bus Rental Requests ----------
 @admin_bp.route("/bus-rental-requests")
 @login_required
 def bus_requests_list():
     status = request.args.get("status", "all")
     query = BusRentalRequest.query
-    if status != "all":
+    if status == "all":
+        query = query.filter(BusRentalRequest.status != "spam")
+    else:
         query = query.filter_by(status=status)
     items = query.order_by(BusRentalRequest.created_at.desc()).all()
-    return render_template("admin/bus_requests_list.html", items=items, selected_status=status)
+    return render_template("admin/bus_requests_list.html", items=items, selected_status=status, spam_count=BusRentalRequest.query.filter_by(status="spam").count())
 
 
 @admin_bp.route("/bus-rental-requests/<int:item_id>", methods=["GET", "POST"])
@@ -773,7 +821,7 @@ def bus_request_detail(item_id: int):
     }
 
     if request.method == "POST":
-        if not require_csrf():
+        if item.status == "spam" or not require_csrf():
             return redirect(url_for("admin.bus_request_detail", item_id=item.id))
 
         status = request.form.get("status", item.status)
@@ -792,7 +840,7 @@ def bus_request_detail(item_id: int):
     return render_template("admin/bus_request_detail.html", item=item, profiles=profiles,
                            school_pricing_mode=is_school_request(item),
                            confirmed_value=db.session.get(MarketingOrderValue,item.id),
-                           ae1_sync_row=db.session.get(AE1OrderSync,item.id))
+                           ae1_sync_row=db.session.get(AE1OrderSync,item.id), spam_protected=spam_locked(item))
 
 
 @admin_bp.post("/bus-rental-requests/<int:item_id>/status")
@@ -802,6 +850,8 @@ def bus_request_status(item_id: int):
         return redirect(url_for("admin.bus_request_detail", item_id=item_id))
 
     item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
+    if item.status == "spam":
+        return redirect(url_for("admin.bus_request_detail", item_id=item.id))
     allowed_statuses = {
         "new", "reviewed", "offer_in_preparation", "offer_sent",
         "accepted", "declined", "archived"
@@ -821,6 +871,8 @@ def bus_request_status(item_id: int):
 @login_required
 def bus_request_offer(item_id: int):
     item = BusRentalRequest.query.get_or_404(item_id)
+    if item.status == "spam":
+        return redirect(url_for("admin.bus_request_detail", item_id=item.id))
     calculation = None
 
     calculation_id = request.args.get("calculation_id", type=int)
@@ -846,6 +898,8 @@ def bus_request_mark_offer_sent(item_id: int):
         return redirect(url_for("admin.bus_request_offer", item_id=item_id))
 
     item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
+    if item.status == "spam":
+        return redirect(url_for("admin.bus_request_detail", item_id=item.id))
     item.status = "offer_sent"
     _commit_ae1_change(item.id)
     flash("Anfrage wurde als Angebot gesendet markiert.", "success")
@@ -1050,6 +1104,8 @@ def bus_request_calculate(item_id: int):
         return redirect(url_for("admin.bus_request_detail", item_id=item_id))
 
     item = BusRentalRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
+    if item.status == "spam":
+        return redirect(url_for("admin.bus_request_detail", item_id=item.id))
     profile = PricingProfile.query.get_or_404(to_int(request.form.get("profile_id"), 0))
 
     total_km = to_float(request.form.get("total_km"), 0)
@@ -1314,7 +1370,9 @@ def contact_requests_list():
     status = request.args.get("status", "new")
     query = ContactRequest.query
 
-    if status != "all":
+    if status == "all":
+        query = query.filter(ContactRequest.status != "spam")
+    else:
         query = query.filter_by(status=status)
 
     items = query.order_by(ContactRequest.created_at.desc(), ContactRequest.id.desc()).all()
@@ -1330,18 +1388,18 @@ def contact_requests_list():
         "admin/contact_requests_list.html",
         items=items,
         selected_status=status,
-        counts=counts,
+        counts=counts, spam_count=counts.get("spam",0),
     )
 
 
 @admin_bp.route("/contact-requests/<int:item_id>", methods=["GET", "POST"])
 @login_required
 def contact_request_detail(item_id: int):
-    item = ContactRequest.query.get_or_404(item_id)
+    item = ContactRequest.query.filter_by(id=item_id).with_for_update().first_or_404() if request.method == "POST" else ContactRequest.query.get_or_404(item_id)
     allowed_statuses = {"new", "read", "answered", "archived"}
 
     if request.method == "POST":
-        if not require_csrf():
+        if item.status == "spam" or not require_csrf():
             return redirect(url_for("admin.contact_request_detail", item_id=item.id))
 
         status = request.form.get("status", item.status)
@@ -1364,7 +1422,9 @@ def contact_request_status(item_id: int):
     if not require_csrf():
         return redirect(url_for("admin.contact_request_detail", item_id=item_id))
 
-    item = ContactRequest.query.get_or_404(item_id)
+    item = ContactRequest.query.filter_by(id=item_id).with_for_update().first_or_404()
+    if item.status == "spam":
+        return redirect(url_for("admin.contact_request_detail", item_id=item.id))
     allowed_statuses = {"new", "read", "answered", "archived"}
     status = request.form.get("status", item.status)
 
@@ -1381,15 +1441,8 @@ def contact_request_status(item_id: int):
 @admin_bp.post("/contact-requests/<int:item_id>/delete")
 @login_required
 def contact_request_delete(item_id: int):
-    if not require_csrf():
-        return redirect(url_for("admin.contact_requests_list"))
-
-    item = ContactRequest.query.get_or_404(item_id)
-    db.session.delete(item)
-    db.session.commit()
-
-    flash("Kontaktanfrage gelöscht.", "success")
-    return redirect(url_for("admin.contact_requests_list", status="all"))
+    flash("Bitte markieren Sie die Anfrage als Spam und verwenden Sie die bestätigte Löschung im Spam-Ordner.", "warning")
+    return redirect(url_for("admin.contact_request_detail", item_id=item_id))
 
 
 # ---------- Email Notifications ----------
@@ -1562,8 +1615,8 @@ def marketing_dashboard():
     end = datetime.combine(today + timedelta(days=1), datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
     busq = BusRentalRequest.query.options(selectinload(BusRentalRequest.attribution), selectinload(BusRentalRequest.calculations).selectinload(PricingCalculation.profile))
     contactq = ContactRequest.query.options(selectinload(ContactRequest.attribution))
-    busq = busq.filter(BusRentalRequest.created_at < end)
-    contactq = contactq.filter(ContactRequest.created_at < end.replace(tzinfo=None))
+    busq = busq.filter(BusRentalRequest.status != "spam", BusRentalRequest.created_at < end)
+    contactq = contactq.filter(ContactRequest.status != "spam", ContactRequest.created_at < end.replace(tzinfo=None))
     if start:
         busq = busq.filter(BusRentalRequest.created_at >= start)
         contactq = contactq.filter(ContactRequest.created_at >= start.replace(tzinfo=None))

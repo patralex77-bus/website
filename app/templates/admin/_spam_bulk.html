@@ -1,0 +1,13 @@
+{% if items %}
+<form id="spam-bulk" method="post" action="{{ url_for('admin.spam_action', kind=spam_kind) }}" class="mb-5 flex flex-wrap items-center gap-3">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <label><input type="checkbox" onchange="document.querySelectorAll('input[form=spam-bulk][name=ids]').forEach(x=>x.checked=this.checked)"> Alle auswählen</label>
+  {% if selected_status == 'spam' %}
+  <button name="action" value="restore" class="rounded-xl border px-4 py-2 font-bold">Kein Spam</button>
+  <label><input type="checkbox" name="confirm_delete" value="yes"> Endgültige Löschung bestätigen</label>
+  <button name="action" value="delete" onclick="return confirm('Ausgewählte Spam-Anfragen endgültig löschen?')" class="rounded-xl bg-red-700 px-4 py-2 font-bold text-white">Auswahl löschen</button>
+  {% else %}
+  <button name="action" value="mark" class="rounded-xl border px-4 py-2 font-bold">Als Spam markieren</button>
+  {% endif %}
+</form>
+{% endif %}

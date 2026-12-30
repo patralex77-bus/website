@@ -84,6 +84,9 @@ class ContactRequest(db.Model):
     message = db.Column(db.Text, nullable=False)
 
     status = db.Column(db.String(40), nullable=False, default="new", index=True)
+    spam_previous_status = db.Column(db.String(40))
+    spam_score = db.Column(db.Integer)
+    spam_reason = db.Column(db.Text)
     internal_notes = db.Column(db.Text)
 
     ip_address = db.Column(db.String(80))
@@ -276,6 +279,9 @@ class BusRentalRequest(db.Model):
     req_kitchen = db.Column(db.Boolean, default=False)
 
     status = db.Column(db.String(40), default="new", nullable=False, index=True)
+    spam_previous_status = db.Column(db.String(40))
+    spam_score = db.Column(db.Integer)
+    spam_reason = db.Column(db.Text)
     internal_notes = db.Column(db.Text, nullable=True)
 
     created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
@@ -404,3 +410,10 @@ class AE1OrderSync(db.Model):
     checked_at = db.Column(db.DateTime(timezone=True), nullable=True)
     last_error = db.Column(db.String(80), nullable=True)
     attempts = db.Column(db.Integer, nullable=False, default=0)
+
+
+class SecFormRate(db.Model):
+    __tablename__ = "sec_form_rate"
+    key = db.Column(db.String(64), primary_key=True)
+    bucket = db.Column(db.Integer, primary_key=True)
+    hits = db.Column(db.Integer, nullable=False)

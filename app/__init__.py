@@ -175,6 +175,8 @@ def register_cli(app: Flask) -> None:
     @app.cli.command("init-db")
     def init_db():
         db.create_all()
+        from .utils.spam import migrate
+        migrate()
 
         username = app.config["ADMIN_USERNAME"]
         password = app.config["ADMIN_PASSWORD"]

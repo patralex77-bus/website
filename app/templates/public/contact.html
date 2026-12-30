@@ -103,6 +103,7 @@
 
           <form action="{{ url_for('public.contact_submit') }}" method="post" class="mt-8 grid gap-5">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        {% include "public/_spam_fields.html" %}
             <div class="grid gap-5 sm:grid-cols-2">
               <label class="text-sm font-bold">Name<input class="field mt-2" name="name" placeholder="Vor- und Nachname" /></label>
               <label class="text-sm font-bold">Organisation / Firma<input class="field mt-2" name="organisation" placeholder="Firma, Schule, Verein..." /></label>

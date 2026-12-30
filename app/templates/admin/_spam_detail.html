@@ -1,0 +1,15 @@
+<section class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+{% if item.spam_score is not none %}<p class="mb-2 text-sm">Spam Score: {{ item.spam_score }} / 100{% if item.spam_reason %} · {{ item.spam_reason }}{% endif %}</p>{% endif %}
+{% if spam_protected %}<p class="text-sm">Bestätigte oder mit AE1 verknüpfte Anfragen sind geschützt.</p>
+{% else %}
+<form method="post" action="{{ url_for('admin.spam_action',kind=spam_kind) }}" class="flex flex-wrap items-center gap-3">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ids" value="{{ item.id }}">
+{% if item.status == "spam" %}
+<button name="action" value="restore" class="rounded-xl border px-4 py-2 font-bold">Kein Spam</button>
+<label><input name="confirm_delete" type="checkbox" value="yes"> Endgültige Löschung bestätigen</label>
+<button name="action" value="delete" onclick="return confirm('Spam-Anfrage endgültig löschen?')" class="rounded-xl bg-red-700 px-4 py-2 text-white font-bold">Löschen</button>
+{% else %}
+<button name="action" value="mark" class="rounded-xl border px-4 py-2 font-bold">Als Spam markieren</button>
+{% endif %}
+</form>{% endif %}
+</section>

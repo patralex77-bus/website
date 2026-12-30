@@ -16,6 +16,8 @@ from ..utils.csrf import validate_csrf_token
 from ..utils.email_notifications import notify_bus_rental_request, notify_contact_request
 
 
+from ..utils.spam import protect, score, client_ip
+
 public_bp = Blueprint("public", __name__)
 
 
@@ -633,7 +635,7 @@ def anfrage():
 
         selected_school_slug = request.form.get("school_destination_slug", "").strip()
         selected_school = None
-        if selected_school_slug:
+        if request_kind == "school" and selected_school_slug:
             selected_school = SchoolDestination.query.filter_by(slug=selected_school_slug, is_active=True).first()
 
         labels = {
@@ -656,7 +658,7 @@ def anfrage():
         else:
             required.extend(["customer_type", "trip_type", "destination"])
 
-        errors = [
+        errors = protect("bus") + [
             f"Bitte füllen Sie das Feld {labels.get(field, field)} aus."
             for field in required
             if not request.form.get(field, "").strip()
@@ -686,6 +688,7 @@ def anfrage():
         if request_kind == "school" and selected_school:
             destination_value = selected_school.title
 
+        spam_score, spam_reason = score("bus", request.form)
         inquiry = BusRentalRequest(
             customer_type="Institution / Schule" if request_kind == "school" else request.form.get("customer_type", "").strip(),
             organisation=request.form.get("organisation", "").strip() or None,
@@ -712,13 +715,18 @@ def anfrage():
             req_wifi=bool(request.form.get("req_wifi")),
             req_doubledecker=bool(request.form.get("req_doubledecker")),
             req_kitchen=bool(request.form.get("req_kitchen")),
-            status="new",
+            status="spam" if spam_score >= 70 else "new",
+            spam_score=spam_score, spam_reason=spam_reason or None,
         )
         from ..utils.lead_attribution import attach_attribution
-        attach_attribution(inquiry, "school" if request_kind == "school" else "bus_rental")
+        if inquiry.status != "spam":
+            attach_attribution(inquiry, "school" if request_kind == "school" else "bus_rental")
         db.session.add(inquiry)
         db.session.commit()
 
+        if inquiry.status == "spam":
+            session["analytics_inquiry_lead"] = "quarantined"
+            return redirect(url_for("public.inquiry_confirmation"), code=303)
         notify_bus_rental_request(inquiry)
 
         session["analytics_inquiry_lead"] = "school" if request_kind == "school" else "bus_rental"
@@ -737,7 +745,7 @@ def inquiry_confirmation():
     lead = session.pop("analytics_inquiry_lead", None)
     if lead is None:
         return redirect(url_for("public.anfrage"), code=303)
-    response = current_app.make_response(render_template("public/bus_rental_thank_you.html", analytics_lead=lead))
+    response = current_app.make_response(render_template("public/bus_rental_thank_you.html", analytics_lead=None if lead == "quarantined" else lead))
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Robots-Tag"] = "noindex"
     return response
@@ -763,7 +771,7 @@ def submit_review():
         rating = 5
     rating = max(1, min(5, rating))
 
-    errors = []
+    errors = protect("review")
     if not customer_name:
         errors.append("Bitte geben Sie Ihren Namen an.")
     if not email:
@@ -786,7 +794,7 @@ def submit_review():
         rating=rating,
         trip_type=trip_type,
         text=text,
-        status="pending",
+        status="spam" if score("review", request.form)[0] >= 70 else "pending",
     ))
     db.session.commit()
     return render_template("public/review_thank_you.html")
@@ -803,12 +811,12 @@ def contact_submit():
     email = request.form.get("email", "").strip()
     phone = request.form.get("phone", "").strip()
     request_type = request.form.get("request_type", "").strip()
-    preferred_contact = request.form.get("preferred_contact", "").strip()
+    preferred_contact = (request.form.get("preferred_contact_method") or request.form.get("preferred_contact", "")).strip()
     subject = request.form.get("subject", "").strip()
     message = request.form.get("message", "").strip()
     privacy = request.form.get("privacy_consent")
 
-    errors = []
+    errors = protect("contact")
     if not name:
         errors.append("Bitte geben Sie Ihren Namen an.")
     if not email:
@@ -823,6 +831,7 @@ def contact_submit():
             flash(error, "error")
         return redirect(url_for("public.contact"))
 
+    spam_score, spam_reason = score("contact", request.form)
     contact_request = ContactRequest(
         name=name,
         organisation=organisation or None,
@@ -832,18 +841,22 @@ def contact_submit():
         preferred_contact=preferred_contact or None,
         subject=subject or None,
         message=message,
-        status="new",
-        ip_address=request.headers.get("X-Forwarded-For", request.remote_addr),
-        user_agent=request.headers.get("User-Agent"),
+        status="spam" if spam_score >= 70 else "new",
+        spam_score=spam_score, spam_reason=spam_reason or None,
+        ip_address=client_ip()[:80],
+        user_agent=request.headers.get("User-Agent","")[:500],
     )
     from ..utils.lead_attribution import attach_attribution
-    attach_attribution(contact_request, "contact")
+    if contact_request.status != "spam":
+        attach_attribution(contact_request, "contact")
     db.session.add(contact_request)
     db.session.commit()
 
-    notify_contact_request(contact_request)
-
-    session["analytics_contact_lead"] = "contact"
+    if contact_request.status != "spam":
+        notify_contact_request(contact_request)
+        session["analytics_contact_lead"] = "contact"
+    else:
+        session.pop("analytics_contact_lead", None)
     flash("Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.", "success")
     return redirect(url_for("public.contact"))
 

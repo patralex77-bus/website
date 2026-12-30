@@ -5,7 +5,7 @@
   'new': 'Neu',
   'read': 'Gelesen',
   'answered': 'Beantwortet',
-  'archived': 'Archiv'
+  'archived': 'Archiv', 'spam': 'Spam-Anfragen'
 } %}
 
 <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -17,24 +17,27 @@
 </div>
 
 <div class="mb-6 flex flex-wrap gap-3">
-  {% for status in ['new','read','answered','archived','all'] %}
+  {% for status in ['new','read','answered','archived','all','spam'] %}
     <a href="{{ url_for('admin.contact_requests_list', status=status) }}"
        class="rounded-2xl border px-5 py-3 text-sm font-black {% if selected_status == status %}border-red-700 bg-red-700 text-white{% else %}border-slate-200 bg-white hover:bg-slate-50{% endif %}">
-      {{ status_labels[status] }}
-      {% if status != 'all' and counts.get(status) %}
+      {{ status_labels[status] }}{% if status == "spam" %} ({{ spam_count }}){% endif %}
+      {% if status not in ['all','spam'] and counts.get(status) %}
         <span class="ml-1 opacity-75">({{ counts.get(status) }})</span>
       {% endif %}
     </a>
   {% endfor %}
 </div>
 
+{% set spam_kind = "contact-requests" %}
+{% include "admin/_spam_bulk.html" %}
 <div class="grid gap-5">
   {% for item in items %}
     <article class="rounded-[2rem] bg-white p-6 shadow-sm">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-600">#{{ item.id }}</span>
+            <label class="flex items-center gap-2"><input type="checkbox" name="ids" value="{{ item.id }}" form="spam-bulk"> #{{ item.id }}</label>
+            {% if item.spam_score %}<span class="text-sm text-amber-700" title="{{ item.spam_reason }}">Spam Score: {{ item.spam_score }}{% if 40 <= item.spam_score < 70 %} · Bitte prüfen{% endif %}</span>{% endif %}
             <span class="rounded-full {% if item.status == 'new' %}bg-red-100 text-red-700{% elif item.status == 'answered' %}bg-green-100 text-green-700{% else %}bg-slate-100 text-slate-600{% endif %} px-3 py-1 text-xs font-black">{{ status_labels.get(item.status, item.status) }}</span>
             {% if item.request_type %}
               <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-600">{{ item.request_type }}</span>
@@ -51,7 +54,7 @@
         </div>
         <div class="flex shrink-0 flex-col gap-2">
           <a href="{{ url_for('admin.contact_request_detail', item_id=item.id) }}" class="rounded-xl bg-slate-900 px-5 py-3 text-center font-bold text-white hover:bg-red-700">Öffnen</a>
-          <a href="mailto:{{ item.email }}?subject=Ihre Anfrage bei Austria Express" class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-center font-bold hover:bg-slate-50">Antworten</a>
+          {% if item.status != "spam" %}<a href="mailto:{{ item.email }}?subject=Ihre Anfrage bei Austria Express" class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-center font-bold hover:bg-slate-50">Antworten</a>{% endif %}
         </div>
       </div>
     </article>

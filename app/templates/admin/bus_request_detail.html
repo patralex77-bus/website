@@ -7,7 +7,7 @@
   'offer_sent': 'Angebot gesendet',
   'accepted': 'Angenommen',
   'declined': 'Abgelehnt',
-  'archived': 'Archiv'
+  'archived': 'Archiv', 'spam': 'Spam'
 } %}
 {% set latest_calc = item.calculations[-1] if item.calculations else None %}
 {% set school_pricing_mode = school_pricing_mode if school_pricing_mode is defined else ('schul' in (((item.trip_type or '') ~ ' ' ~ (item.customer_type or '') ~ ' ' ~ (item.route_description or ''))|lower)) %}
@@ -18,15 +18,17 @@
     <h1 class="mt-3 text-4xl font-black">Bus Rental Anfrage #{{ item.id }}</h1>
     <p class="mt-2 text-slate-600">{{ item.created_at.strftime('%d.%m.%Y %H:%M') if item.created_at else '' }}</p>
   </div>
-  <div class="flex flex-wrap gap-2">
+  {% if item.status != "spam" %}<div class="flex flex-wrap gap-2">
     <a href="{{ url_for('admin.bus_request_offer', item_id=item.id) }}" class="rounded-2xl bg-red-700 px-5 py-3 font-black text-white hover:bg-red-800">Angebot erstellen</a>
     <a href="mailto:{{ item.email }}?subject=Ihre Busanfrage bei Austria Express" class="rounded-2xl bg-slate-900 px-5 py-3 font-black text-white">E-Mail</a>
     {% if item.phone %}
       <a href="tel:{{ item.phone }}" class="rounded-2xl border border-slate-200 bg-white px-5 py-3 font-black">Anrufen</a>
     {% endif %}
-  </div>
+  </div>{% endif %}
 </div>
 
+{% set spam_kind = "bus-rental-requests" %}
+{% include "admin/_spam_detail.html" %}
 <div class="grid gap-8 xl:grid-cols-[.95fr_1.05fr]">
   <section class="rounded-[2rem] bg-white p-8 shadow-sm">
     <div class="mb-6 flex flex-wrap gap-2">
@@ -83,7 +85,7 @@
       </div>
     </div>
 
-    <form method="post" class="mt-6 grid gap-4">
+    {% if item.status != "spam" %}<form method="post" class="mt-6 grid gap-4">
       <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
       <label class="font-bold">Status
         <select name="status" class="field mt-2">
@@ -106,10 +108,10 @@
           <button class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-black hover:bg-slate-50">{{ status_labels[s] }}</button>
         </form>
       {% endfor %}
-    </div>
+    </div>{% endif %}
   </section>
 
-  <section class="rounded-[2rem] bg-white p-8 shadow-sm">
+  {% if item.status != "spam" %}<section class="rounded-[2rem] bg-white p-8 shadow-sm">
     <h2 class="text-2xl font-black">Pricing Engine</h2>
     <p class="mt-2 text-slate-600">Interne Kalkulation. Die berechnete Summe wird nicht automatisch an den Kunden gesendet.</p>
 
@@ -210,6 +212,6 @@
       <div class="text-slate-600">Noch keine Berechnung.</div>
     {% endfor %}
   </div>
-</section>
+</section>{% endif %}
 {% endblock %}
 
