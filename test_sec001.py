@@ -99,6 +99,12 @@ class SpamTests(unittest.TestCase):
         verify.return_value.json.return_value={'success':True,'hostname':'austria-express.eu','action':'public_form'}
         self.contact(**{'cf-turnstile-response':'test-token'})
         self.assertEqual(ContactRequest.query.count(),1)
+    def test_validation_feedback(self):
+        for path, data in [('/kontakt', {'name':'Test','email':'invalid','message':'A long test message','privacy_consent':'on','website_url':'robot'}),('/bewertungen',{'customer_name':'Test','email':'invalid','review_text':'A long test review message','privacy_consent':'on','website_url':'robot'})]:
+            r=self.c.post(path,data={'_csrf_token':'token',**data},follow_redirects=True)
+            self.assertIn('Sicherheitsprüfung fehlgeschlagen'.encode(),r.data)
+        self.assertEqual(ContactRequest.query.count(),0)
+        self.assertEqual(CustomerReview.query.count(),0)
     def test_public_templates(self):
         for url in ('/anfrage','/kontakt','/aktuelles'):
             r=self.c.get(url)
