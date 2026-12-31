@@ -105,3 +105,27 @@ def trend(urls):
         states[row.url]=row.payload.get("verdict")
         days[day]={"day":day,"indexed":sum(v=="PASS" for v in states.values()),"total":len(urls),"known":sum(v in ("PASS","FAIL","NEUTRAL") for v in states.values())}
     return list(days.values())
+
+
+def start_worker_monitor(app):
+    import threading
+    import time
+    from sqlalchemy import text
+    def loop():
+        time.sleep(60)
+        while True:
+            try:
+                with app.app_context():
+                    if configured() and db.engine.dialect.name == "postgresql":
+                        with db.engine.connect() as conn:
+                            acquired = conn.execute(text("SELECT pg_try_advisory_lock(20830523)")).scalar()
+                            try:
+                                if acquired:
+                                    daily()
+                            finally:
+                                if acquired:
+                                    conn.execute(text("SELECT pg_advisory_unlock(20830523)"))
+            except Exception as exc:
+                app.logger.warning("SEO monitoring deferred: %s", type(exc).__name__)
+            time.sleep(3600)
+    threading.Thread(target=loop, name="seo-monitor", daemon=True).start()
