@@ -24,15 +24,18 @@ def collect(token):
         data, error = call(token, API+"/searchAnalytics/query", body)
         return job, data, error
     saved = 0
+    errors = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         for (keyword, period, last), data, error in pool.map(fetch, jobs):
-            if not error:
+            if error:
+                errors[error] = errors.get(error, 0) + 1
+            else:
                 rows = data.get("rows", [])
                 db.session.merge(SeoKeywordSnapshot(keyword=keyword, period=period, end_date=last,
                     payload={"metrics": rows[0] if rows else None}))
                 db.session.commit()
                 saved += 1
-    return saved
+    return {"saved": saved, "pending": len(jobs), "errors": errors, "total": SeoKeywordSnapshot.query.count()}
 
 def history(period):
     period = int(period)
