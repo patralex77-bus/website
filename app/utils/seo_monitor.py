@@ -122,6 +122,9 @@ def start_worker_monitor(app):
                             try:
                                 if acquired:
                                     daily()
+                                    if datetime.now(ZoneInfo("Europe/Vienna")).hour >= 6:
+                                        from .seo_history import collect
+                                        collect(access_token())
                             finally:
                                 if acquired:
                                     conn.execute(text("SELECT pg_advisory_unlock(20830523)"))
