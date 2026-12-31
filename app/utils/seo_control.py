@@ -77,5 +77,7 @@ def control(selected, period):
             leading = max(rows, key=lambda row: row.get("impressions", 0))
             status = "Zielseite führend" if urlsplit(leading["keys"][0]).path.rstrip("/") == "/"+target else "Andere Seite führend"
         result["keyword_status"][keyword] = status
+    from .seo_history import history
+    result["history"] = history(period)
     result["selected"] = selected if selected in result["urls"] else ""
     return result
