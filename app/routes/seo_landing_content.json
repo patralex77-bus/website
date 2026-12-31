@@ -1,10 +1,10 @@
 [
   {
     "slug": "bus-mieten-wien",
-    "title": "Bus mieten Wien – Busvermietung mit Fahrer | Austria Express",
-    "meta_description": "Bus mieten in Wien mit Fahrer: für Gruppen, Schulen, Firmen und Transfers. Fahrten in Österreich und Europa. Jetzt unverbindliches Angebot anfragen.",
+    "title": "Bus mieten Wien mit Fahrer | Austria Express",
+    "meta_description": "Bus in Wien mit Fahrer mieten: für Firmen, Vereine und private Gruppen. Fahrzeug, Route und Fahrzeiten individuell abstimmen und Angebot anfragen.",
     "badge": "Bus mieten Wien",
-    "h1": "Bus mieten in Wien – Ihre Busvermietung mit Fahrer",
+    "h1": "Bus mieten in Wien mit Fahrer",
     "lead": "Mieten Sie einen Reisebus mit Fahrer für Ihre Gruppe: vom Flughafentransfer über den Tagesausflug bis zur mehrtägigen Europareise. Austria Express organisiert Ihre Fahrt ab Wien, Niederösterreich und Burgenland nach Ihrem individuellen Programm.",
     "primary_cta": "Unverbindliches Busangebot anfragen",
     "sections": [
@@ -143,15 +143,23 @@
       {
         "slug": "doppeldecker-bus-mieten-wien",
         "label": "Doppeldecker Bus Mieten Wien"
+      },
+      {
+        "slug": "mannschaftsbus-mieten-wien",
+        "label": "Mannschaftsbus für Sportvereine"
+      },
+      {
+        "slug": "vereinsausflug-bus-wien",
+        "label": "Bus für Vereinsausflüge"
       }
     ]
   },
   {
     "slug": "reisebus-mieten-wien",
-    "title": "Reisebus mieten Wien – Gruppenreisen mit Fahrer | Austria Express",
-    "meta_description": "Reisebus in Wien mieten: komfortable Busreisen mit Fahrer für Reiseveranstalter, Vereine und Gruppen. Tagesfahrten und Mehrtagestouren in Europa anfragen.",
+    "title": "Reisebus mieten Wien für Gruppen | Austria Express",
+    "meta_description": "Reisebus ab Wien für Tagesfahrten und Mehrtagestouren mieten. Passende Busgröße, Gepäck und Reiseprogramm individuell abstimmen.",
     "badge": "Reisebus mieten Wien",
-    "h1": "Reisebus mieten in Wien – komfortabel durch Österreich und Europa",
+    "h1": "Reisebus mieten in Wien für Gruppenreisen",
     "lead": "Ob Kulturreise, Rundreise oder mehrtägige Gruppentour: Mit einem Reisebus von Austria Express gestalten Sie Ihre Reise nach Ihrem eigenen Programm. Wir planen Fahrzeug, Fahrer und Etappen passend zu Ihrer Gruppe.",
     "primary_cta": "Reisebusangebot anfordern",
     "sections": [
@@ -376,10 +384,10 @@
   },
   {
     "slug": "schulausflug-wien",
-    "title": "Schulausflug Wien – Ideen und Busfahrt | Austria Express",
-    "meta_description": "Schulausflug ab Wien planen: Natur, Geschichte, Tiere und Freizeit in Wien und Niederösterreich. Ausflugsziele und Busangebote entdecken.",
+    "title": "Schulausflug Wien: Ausflugsziele & Bus | Austria Express",
+    "meta_description": "Schulausflug ab Wien planen: Ziele für Wandertage, Exkursionen und Klassenausflüge in Wien und Niederösterreich entdecken und Bus anfragen.",
     "badge": "Schulausflug Wien",
-    "h1": "Schulausflug ab Wien – Ideen für Ihren nächsten Wandertag",
+    "h1": "Schulausflug ab Wien: Ziele und passende Busfahrt",
     "lead": "Entdecken Sie Ausflugsziele für Schulklassen nach Thema und Entfernung. Austria Express übernimmt die Busfahrt nach Ihrem Programm.",
     "primary_cta": "Ausflugsziele entdecken",
     "sections": [
@@ -760,10 +768,10 @@
   },
   {
     "slug": "vereinsausflug-bus-wien",
-    "title": "Vereinsausflug Bus Wien – Reisebus für Vereine | Austria Express",
-    "meta_description": "Vereinsausflug mit Bus ab Wien: Reisebus für Sportvereine, Kulturvereine, Gruppen, Tagesfahrten und mehrtägige Fahrten.",
+    "title": "Bus für Vereinsausflug ab Wien mieten | Austria Express",
+    "meta_description": "Reisebus mit Fahrer für Vereinsausflüge, Kulturvereine und Sportgruppen ab Wien. Tagesfahrten und mehrtägige Reisen individuell anfragen.",
     "badge": "Vereinsausflug Bus Wien",
-    "h1": "Vereinsausflug mit Bus ab Wien – gemeinsam reisen ohne Organisationsstress",
+    "h1": "Bus für Ihren Vereinsausflug ab Wien",
     "lead": "Für Vereine zählt eine einfache, faire und verlässliche Lösung. Ein Bus bringt Mitglieder, Ausrüstung und gute Stimmung gemeinsam ans Ziel.",
     "primary_cta": "Vereinsfahrt anfragen",
     "sections": [
@@ -1213,10 +1221,10 @@
   },
   {
     "slug": "busunternehmen-wien",
-    "title": "Busunternehmen Wien – Austria Express | Austria Express",
-    "meta_description": "Austria Express: Busunternehmen in Wien für Schulen, Firmen, Vereine und Reiseveranstalter. Reisebusse mit Fahrer und individuelle Angebote.",
+    "title": "Busunternehmen Wien für Gruppen | Austria Express",
+    "meta_description": "Ihr Busunternehmen in Wien für Schulen, Firmen, Vereine und Reisegruppen. Fuhrpark entdecken und ein individuelles Angebot anfragen.",
     "badge": "Busunternehmen Wien",
-    "h1": "Ihr Busunternehmen in Wien – Austria Express",
+    "h1": "Austria Express – Ihr Busunternehmen in Wien",
     "lead": "Austria Express ist die Marke der Austrian Incentive Service GmbH in Wien. Wir organisieren Busfahrten für Gruppen in Österreich und Europa.",
     "primary_cta": "Unverbindliches Angebot anfragen",
     "sections": [
@@ -1533,10 +1541,10 @@
   },
   {
     "slug": "mannschaftsbus-mieten-wien",
-    "title": "Mannschaftsbus mieten Wien – Sportvereine | Austria Express",
-    "meta_description": "Bus mit Fahrer für Sportmannschaften, Turniere und Auswärtsspiele ab Wien. Sportgepäck, Spielzeiten und Rückfahrt abstimmen.",
+    "title": "Mannschaftsbus mieten Wien für Sportvereine | Austria Express",
+    "meta_description": "Mannschaftsbus mit Fahrer ab Wien für Auswärtsspiele und Turniere. Abfahrtszeiten, Sportgepäck und Rückfahrt individuell abstimmen.",
     "badge": "Mannschaftsbus mieten Wien",
-    "h1": "Mannschaftsbus für Sportvereine und Auswärtsspiele",
+    "h1": "Mannschaftsbus mieten in Wien für Sportvereine",
     "lead": "Organisieren Sie die gemeinsame Anreise Ihrer Mannschaft zu Turnieren, Wettkämpfen und Trainingslagern.",
     "primary_cta": "Unverbindliches Angebot anfragen",
     "sections": [
