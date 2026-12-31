@@ -10,7 +10,7 @@ from ..models import GoogleReportingCredential
 
 SITE = "https://austria-express.eu/"
 API = "https://www.googleapis.com/webmasters/v3/sites/" + quote(SITE, safe="")
-TARGETS = {"bus mieten wien":"bus-mieten-wien","busvermietung wien":"bus-mieten-wien","reisebus mieten wien":"reisebus-mieten-wien","busunternehmen wien":"busunternehmen-wien","schulfahrten wien":"schulfahrten-wien","schulausflug":"schulausflug-wien","flughafentransfer wien":"flughafentransfer-wien-gruppen","mannschaftsbus mieten":"mannschaftsbus-mieten-wien","doppeldecker bus mieten":"doppeldecker-bus-mieten-wien","betriebsausflug ideen":"firmenausflug-bus-wien","bus mieten mit fahrer":"bus-rental","schulausflug wien":"schulausflug-wien","schulausflug bus":"schulen","vereinsausflug bus":"vereinsausflug-bus-wien","vereinsfahrt planen bus":"vereinsausflug-bus-wien","reisebus für vereine":"vereinsausflug-bus-wien","bus für firmenausflug":"firmenausflug-bus-wien","kindertransport wien":"kindertransport-wien","gruppentransport wien":"transportservice-wien"}
+TARGETS = {"bus mieten wien":"bus-mieten-wien","busvermietung wien":"bus-mieten-wien","reisebus mieten wien":"reisebus-mieten-wien","busunternehmen wien":"busunternehmen-wien","schulfahrten wien":"schulfahrten-wien","schulausflug":"schulausflug-wien","flughafentransfer wien":"flughafentransfer-wien-gruppen","mannschaftsbus mieten":"mannschaftsbus-mieten-wien","doppeldecker bus mieten":"doppeldecker-bus-mieten-wien","betriebsausflug ideen":"firmenausflug-bus-wien","bus mieten mit fahrer":"bus-rental","schulausflug wien":"schulausflug-wien","schulausflug bus":"schulausflug-wien","vereinsausflug bus":"vereinsausflug-bus-wien","vereinsfahrt planen bus":"vereinsausflug-bus-wien","reisebus für vereine":"vereinsausflug-bus-wien","bus für firmenausflug":"firmenausflug-bus-wien","kindertransport wien":"kindertransport-wien","gruppentransport wien":"transportservice-wien"}
 KEYWORDS = list(TARGETS)
 
 def inventory():
@@ -65,5 +65,17 @@ def control(selected, period):
         futures = {k:pool.submit(call,*v) for k,v in jobs.items()}
         for k,f in futures.items():
             result[k], result[k+"_error"] = f.result()
+    result["keyword_status"] = {}
+    for keyword, target in TARGETS.items():
+        key = "keyword:"+keyword
+        rows = result.get(key, {}).get("rows", [])
+        if result.get(key+"_error"):
+            status = "API-Fehler"
+        elif not rows:
+            status = "Keine Daten"
+        else:
+            leading = max(rows, key=lambda row: row.get("impressions", 0))
+            status = "Zielseite führend" if urlsplit(leading["keys"][0]).path.rstrip("/") == "/"+target else "Andere Seite führend"
+        result["keyword_status"][keyword] = status
     result["selected"] = selected if selected in result["urls"] else ""
     return result
