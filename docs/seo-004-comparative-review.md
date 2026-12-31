@@ -20,6 +20,7 @@ Austria Express metrics are sums of returned page rows, not property totals. Do 
 - https://pickuphungary.com/bus-rental/austria/vienna — Central Europe and corporate groups.
 Prioritize indexing existing operator, airport, corporate and pricing pages; strengthen contextual links from home, services and fleet. Add original itinerary examples and agency-oriented operational details after verification. Candidate terms: Vienna Prague Budapest coach hire; Imperial Capitals coach tour.
 ## Austria Express: regional groups
+- https://busreisenstahl.at/ — operator-nominated competitor; content and search visibility pending verification.
 - https://sramekreisen.at/bus-mieten/ — audience-specific services and fleet.
 - https://www.caesar-bus.at/schulausflug/ — school-specific FAQ and CTA.
 - https://www.caesar-bus.at/vereinsausflug/ — club-specific landing page.
