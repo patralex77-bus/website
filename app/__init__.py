@@ -30,6 +30,11 @@ def create_app(config_object=Config) -> Flask:
     from .utils.uploads import serve_upload
     app.add_url_rule("/static/uploads/<filename>", endpoint="stored_upload", view_func=serve_upload)
 
+    # Traditional root favicon URL for browsers and crawlers.
+    @app.get("/favicon.ico")
+    def favicon():
+        return app.send_static_file("favicon.ico")
+
     db.init_app(app)
 
     from .routes.public import public_bp
