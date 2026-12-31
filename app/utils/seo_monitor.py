@@ -122,10 +122,11 @@ def start_worker_monitor(app):
                             try:
                                 if acquired:
                                     daily()
+                                    app.logger.warning("SEO index monitoring cycle completed")
                                     if datetime.now(ZoneInfo("Europe/Vienna")).hour >= 6:
                                         from .seo_history import collect
                                         count = collect(access_token())
-                                        app.logger.info("SEO keyword history saved: %s snapshots", count)
+                                        app.logger.warning("SEO keyword history saved: %s snapshots", count)
                             finally:
                                 if acquired:
                                     conn.execute(text("SELECT pg_advisory_unlock(20830523)"))
