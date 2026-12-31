@@ -42,6 +42,6 @@
 </section>
 <section class="bg-white rounded-xl p-5"><h2 class="text-xl font-bold">Priorisierte Keywords</h2><p class="text-sm">Aus dem SEO-Plan. Fehlende Zeilen sind kein Nachweis für null Impressionen.</p>
 {% set rows=data.get('queries',{}).get('rows',[]) %}
-{% for keyword in data.keywords %}<div class="border-t py-2 flex justify-between"><span>{{ keyword }} · <a class="underline" href="/{{ data.targets[keyword] }}">/{{ data.targets[keyword] }}</a></span><span>{% set match=rows|selectattr('keys','equalto',[keyword])|list %}{% if match %}{{ match[0].impressions }} Impressionen · Pos. {{ '%.1f'|format(match[0].position) }}{% else %}Keine Zeile im Bericht{% endif %}</span></div>{% endfor %}
+{% for keyword in data.keywords %}<div class="border-t py-2 flex justify-between"><span>{{ keyword }} · <a class="underline" href="/{{ data.targets[keyword] }}">/{{ data.targets[keyword] }}</a></span><span>{% set actual=data.get('keyword:'+keyword,{}).get('rows',[]) %}{% if data.get('keyword:'+keyword+'_error') %}{{ data.get('keyword:'+keyword+'_error') }}{% elif actual %}{% for row in actual %}<div>{{ row['keys'][0] }} · {{ row.clicks }} Klicks · {{ row.impressions }} Impressionen · Pos. {{ '%.1f'|format(row.position) }}</div>{% endfor %}{% else %}Keine Daten aus Einzelabfrage{% endif %}</span></div>{% endfor %}
 </section></div>
 {% endblock %}
