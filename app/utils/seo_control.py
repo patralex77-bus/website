@@ -57,6 +57,8 @@ def control(selected, period):
         "pages": ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["page"], rowLimit=250)),
         "queries": ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["query"], rowLimit=250)),
     }
+    for keyword in KEYWORDS:
+        jobs["keyword:"+keyword] = ("POST", API+"/searchAnalytics/query", dict(body, dimensions=["page"], dimensionFilterGroups=[{"filters":[{"dimension":"query","operator":"equals","expression":keyword}]}], rowLimit=25))
     if selected in result["urls"]:
         jobs["inspection"] = ("POST", "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {"inspectionUrl":selected,"siteUrl":SITE,"languageCode":"de-DE"})
     with ThreadPoolExecutor(max_workers=4) as pool:
