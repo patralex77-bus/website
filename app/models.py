@@ -417,3 +417,11 @@ class SecFormRate(db.Model):
     key = db.Column(db.String(64), primary_key=True)
     bucket = db.Column(db.Integer, primary_key=True)
     hits = db.Column(db.Integer, nullable=False)
+
+
+class SeoKeywordSnapshot(db.Model):
+    __tablename__ = "seo_keyword_snapshots"
+    keyword = db.Column(db.String(160), primary_key=True)
+    period = db.Column(db.Integer, primary_key=True)
+    end_date = db.Column(db.Date, primary_key=True)
+    payload = db.Column(db.JSON, nullable=False)
