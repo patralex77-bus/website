@@ -115,7 +115,7 @@ def start_worker_monitor(app):
         time.sleep(60)
         while True:
             try:
-                with app.app_context():
+                with app.test_request_context("/", base_url=SITE):
                     if configured() and db.engine.dialect.name == "postgresql":
                         with db.engine.connect() as conn:
                             acquired = conn.execute(text("SELECT pg_try_advisory_lock(20830523)")).scalar()
@@ -124,7 +124,8 @@ def start_worker_monitor(app):
                                     daily()
                                     if datetime.now(ZoneInfo("Europe/Vienna")).hour >= 6:
                                         from .seo_history import collect
-                                        collect(access_token())
+                                        count = collect(access_token())
+                                        app.logger.info("SEO keyword history saved: %s snapshots", count)
                             finally:
                                 if acquired:
                                     conn.execute(text("SELECT pg_advisory_unlock(20830523)"))
