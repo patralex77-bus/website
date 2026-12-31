@@ -10,7 +10,8 @@ from ..models import GoogleReportingCredential
 
 SITE = "https://austria-express.eu/"
 API = "https://www.googleapis.com/webmasters/v3/sites/" + quote(SITE, safe="")
-KEYWORDS = ["bus mieten wien", "busvermietung wien", "reisebus mieten wien", "busunternehmen wien", "schulfahrten wien", "schulausflug", "flughafentransfer wien", "mannschaftsbus mieten", "doppeldecker bus mieten", "betriebsausflug ideen"]
+TARGETS = {"bus mieten wien":"bus-mieten-wien","busvermietung wien":"bus-mieten-wien","reisebus mieten wien":"reisebus-mieten-wien","busunternehmen wien":"busunternehmen-wien","schulfahrten wien":"schulfahrten-wien","schulausflug":"schulausflug-wien","flughafentransfer wien":"flughafentransfer-wien-gruppen","mannschaftsbus mieten":"mannschaftsbus-mieten-wien","doppeldecker bus mieten":"doppeldecker-bus-mieten-wien","betriebsausflug ideen":"firmenausflug-bus-wien","bus mieten mit fahrer":"bus-rental","schulausflug wien":"schulausflug-wien","schulausflug bus":"schulen","vereinsausflug bus":"vereinsausflug-bus-wien","vereinsfahrt planen bus":"vereinsausflug-bus-wien","reisebus für vereine":"vereinsausflug-bus-wien","bus für firmenausflug":"firmenausflug-bus-wien","kindertransport wien":"kindertransport-wien","gruppentransport wien":"transportservice-wien"}
+KEYWORDS = list(TARGETS)
 
 def inventory():
     from ..routes.public import sitemap_xml
@@ -19,7 +20,7 @@ def inventory():
     return sorted({n.text for n in root.findall(".//{*}loc") if n.text and n.text.startswith(SITE) and urlsplit(n.text).netloc == "austria-express.eu"})
 
 def control(selected, period):
-    result = {"urls": inventory(), "keywords": KEYWORDS}
+    result = {"urls": inventory(), "keywords": KEYWORDS, "targets": TARGETS}
     credential = GoogleReportingCredential.query.get(1)
     if not configured() or not credential:
         result["error"] = "Google-Verbindung fehlt."
