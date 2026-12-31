@@ -1703,7 +1703,7 @@ def marketing_google_callback():
 def marketing_google():
     from ..utils.google_reporting import report
     period = request.args.get("period","30")
-    if period not in {"7","30","90","365"}:
+    if period not in {"7","28","30","90","365"}:
         period = "30"
     return render_template("admin/marketing_google.html", period=period, report=report(period)), 200, {"Cache-Control":"no-store"}
 
