@@ -60,13 +60,20 @@ def overview():
     return dict(rows=rows,counts=counts,trend=trend(urls),local=local,changes=SeoChange.query.order_by(SeoChange.id.desc()).limit(200).all(),history=SeoInspection.query.order_by(SeoInspection.id.desc()).limit(200).all(),sitemaps=SeoSitemapSnapshot.query.order_by(SeoSitemapSnapshot.id.desc()).limit(30).all())
 
 def daily():
-    # Hourly scheduler can call this at 04:00 and 05:00 UTC; only 06:00 Vienna runs.
-    if datetime.now(ZoneInfo("Europe/Vienna")).hour != 6:
+    now = datetime.now(ZoneInfo("Europe/Vienna"))
+    if now.hour < 6:
+        return
+    cutoff = now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    urls = inventory()
+    pending = [url for url in urls if not SeoInspection.query.filter(SeoInspection.url==url, SeoInspection.checked_at>=cutoff, SeoInspection.error.is_(None)).first()]
+    needs_sitemap = not SeoSitemapSnapshot.query.filter(SeoSitemapSnapshot.checked_at>=cutoff, SeoSitemapSnapshot.error.is_(None)).first()
+    if not pending and not needs_sitemap:
         return
     token=access_token()
-    for url in inventory():
+    for url in pending:
         inspect(url,token)
-    sitemap(token)
+    if needs_sitemap:
+        sitemap(token)
 
 def local(value):
     if not value:
