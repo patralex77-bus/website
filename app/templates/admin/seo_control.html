@@ -31,7 +31,7 @@
 </section>
 <section class="bg-white rounded-xl p-5">
 <h2 class="text-xl font-bold">SEO Performance</h2>
-<form method="get" class="my-3"><select name="period" class="border p-2">{% for p in ['7','30','90','365'] %}<option {% if p==period %}selected{% endif %}>{{ p }}</option>{% endfor %}</select> Tage <button class="border rounded p-2">Anzeigen</button></form>
+<form method="get" class="my-3"><select name="period" class="border p-2">{% for p in ['7','28','30','90','365'] %}<option {% if p==period %}selected{% endif %}>{{ p }}</option>{% endfor %}</select> Tage <button class="border rounded p-2">Anzeigen</button></form>
 <p>{{ data.range|default('') }} · Finale Google-Daten · maximal 250 Zeilen je Bericht.</p>
 {% for key,label in [('pages','Seiten'),('queries','Suchbegriffe')] %}
 <h3 class="font-bold mt-5">{{ label }}</h3>
@@ -43,5 +43,12 @@
 <section class="bg-white rounded-xl p-5"><h2 class="text-xl font-bold">Priorisierte Keywords</h2><p class="text-sm">Aus dem SEO-Plan. Fehlende Zeilen sind kein Nachweis für null Impressionen.</p>
 {% set rows=data.get('queries',{}).get('rows',[]) %}
 {% for keyword in data.keywords %}<div class="border-t py-2 flex justify-between"><span>{{ keyword }} · <a class="underline" href="/{{ data.targets[keyword] }}">/{{ data.targets[keyword] }}</a> · <strong>{{ data.get("keyword_status",{}).get(keyword,"Nicht geprüft") }}</strong></span><span>{% set actual=data.get('keyword:'+keyword,{}).get('rows',[]) %}{% if data.get('keyword:'+keyword+'_error') %}{{ data.get('keyword:'+keyword+'_error') }}{% elif actual %}{% for row in actual %}<div>{{ row['keys'][0] }} · {{ row.clicks }} Klicks · {{ row.impressions }} Impressionen · Pos. {{ '%.1f'|format(row.position) }}</div>{% endfor %}{% else %}Keine Daten aus Einzelabfrage{% endif %}</span></div>{% endfor %}
-</section></div>
+</section>
+<section class="bg-white rounded-xl p-5"><h2 class="text-xl font-bold">Keyword-Verlauf und Periodenvergleich</h2>
+<p class="text-sm">Property-Daten, täglich gespeichert. Vergleich mit dem unmittelbar vorherigen gleich langen Zeitraum. Niedrigere Position ist besser. Fehlende Daten sind keine Nullwerte.</p>
+{% for keyword, h in data.get('history',{}).items() %}
+<details class="border-t py-3"><summary>{{ keyword }} · {% if h.current %}{{ h.current.clicks }} Klicks · {{ h.current.impressions }} Impressionen · {{ '%.2f'|format(h.current.ctr*100) }}% CTR · Pos. {{ '%.1f'|format(h.current.position) }}{% else %}Keine gespeicherten Daten{% endif %}</summary>
+{% if h.current and h.previous %}<p>Vorperiode: {{ h.previous.clicks }} Klicks · {{ h.previous.impressions }} Impressionen · {{ '%.2f'|format(h.previous.ctr*100) }}% CTR · Pos. {{ '%.1f'|format(h.previous.position) }}</p><p>Positionsverbesserung: {{ '%+.1f'|format(h.previous.position-h.current.position) }}</p>{% endif %}
+{% for point in h.points %}<div class="flex items-center gap-2 text-sm"><span>{{ point.date }}</span><div class="bg-slate-100 flex-1"><div class="bg-blue-600 h-3" style="width:{{ [point.position,100]|min }}%"></div></div><span>{{ '%.1f'|format(point.position) }}</span></div>{% endfor %}
+</details>{% endfor %}</section></div>
 {% endblock %}
