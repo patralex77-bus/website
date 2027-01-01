@@ -425,3 +425,31 @@ class SeoKeywordSnapshot(db.Model):
     period = db.Column(db.Integer, primary_key=True)
     end_date = db.Column(db.Date, primary_key=True)
     payload = db.Column(db.JSON, nullable=False)
+
+
+# CRM-001: independent tables, populated only for newly received enquiries
+# or an expressly requested resend. Existing enquiry rows are untouched.
+class InquiryConfirmation(db.Model):
+    __tablename__ = "crm_inquiry_confirmations"
+    id = db.Column(db.Integer, primary_key=True)
+    bus_id = db.Column(db.Integer, db.ForeignKey("bus_rental_requests.id", ondelete="CASCADE"), unique=True)
+    contact_id = db.Column(db.Integer, db.ForeignKey("contact_requests.id", ondelete="CASCADE"), unique=True)
+    reference = db.Column(db.String(48), unique=True, nullable=False)
+    language = db.Column(db.String(2), nullable=False, default="de")
+    status = db.Column(db.String(20), nullable=False, default="pending")
+    attempts = db.Column(db.Integer, nullable=False, default=0)
+    attempted_at = db.Column(db.DateTime(timezone=True))
+    sent_at = db.Column(db.DateTime(timezone=True))
+    last_error = db.Column(db.String(240))
+    pdf = db.Column(db.LargeBinary)
+    __table_args__ = (
+        db.CheckConstraint("(bus_id IS NOT NULL AND contact_id IS NULL) OR (bus_id IS NULL AND contact_id IS NOT NULL)", name="crm_confirmation_one_inquiry"),
+    )
+
+
+class InquiryConfirmationTemplate(db.Model):
+    __tablename__ = "crm_confirmation_templates"
+    key = db.Column(db.String(12), primary_key=True)
+    subject = db.Column(db.String(180), nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)

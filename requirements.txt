@@ -11,3 +11,5 @@ Pillow>=11.3,<13
 
 cryptography>=44,<48
 requests>=2.32,<3
+
+reportlab>=4.4,<5

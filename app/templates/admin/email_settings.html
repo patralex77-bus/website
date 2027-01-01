@@ -84,4 +84,27 @@ SMTP_USE_SSL=false</code></pre>
     </div>
   </div>
 </section>
+<section class="mt-8 rounded-[2rem] bg-white p-8 shadow-sm">
+  <h2 class="text-2xl font-black">Kundenbestätigungen · CRM-001</h2>
+  <p class="mt-2 text-sm text-slate-600">Bus- und Schulfahrten erhalten ein PDF; Kontaktanfragen eine E-Mail ohne Anhang. Anfragenummer, unverbindlicher Hinweis und Firmenangaben werden immer automatisch ergänzt. Spam wird nicht bestätigt.</p>
+  <form method="post" action="{{ url_for('admin.confirmation_test_email') }}" class="mt-5 flex flex-wrap items-end gap-3 rounded-xl bg-slate-50 p-4">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label class="text-sm font-bold">Testvorlage<select class="field mt-1" name="template_key"><option value="bus-de">Bus / Schule · Deutsch</option><option value="bus-en">Bus / school · English</option><option value="contact-de">Kontakt · Deutsch</option><option value="contact-en">Contact · English</option></select></label>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="confirm_send" value="yes" required> Test an {{ settings.notification_to }} bestätigen</label>
+    <button class="rounded-xl border border-slate-300 bg-white px-4 py-2 font-bold" type="submit">CRM-Test-E-Mail senden</button>
+    <p class="w-full text-xs text-slate-500">Nur an die konfigurierte Büroadresse; es wird keine echte Anfrage erstellt.</p>
+  </form>
+  <div class="mt-5 grid gap-4 lg:grid-cols-2">
+    {% for key, data in confirmation_templates.items() %}
+    <form method="post" action="{{ url_for('admin.confirmation_templates_save') }}" class="rounded-xl bg-slate-50 p-4 grid gap-3">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="template_key" value="{{ key }}">
+      <h3 class="font-black">{{ {'bus-de':'Bus / Schule · Deutsch','bus-en':'Bus / school · English','contact-de':'Kontakt · Deutsch','contact-en':'Contact · English'}[key] }}</h3>
+      <label class="text-sm font-bold">Betreff<input name="subject" class="field mt-1" maxlength="180" required value="{{ data.subject }}"></label>
+      <label class="text-sm font-bold">Text<textarea name="body" class="field mt-1 min-h-[180px]" maxlength="6000" required>{{ data.body }}</textarea></label>
+      <button type="submit" class="rounded-xl bg-red-700 px-4 py-2 text-white font-bold">Vorlage speichern</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}

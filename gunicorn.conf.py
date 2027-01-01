@@ -8,3 +8,6 @@ def post_worker_init(worker):
     start_worker_sync(worker.wsgi)
     from app.utils.seo_monitor import start_worker_monitor
     start_worker_monitor(worker.wsgi)
+
+# CRM-001: allow two independent SMTP notifications after enquiry commit.
+timeout = 90

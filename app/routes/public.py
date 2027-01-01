@@ -14,6 +14,7 @@ from ..extensions import db
 from ..models import BlogPost, BusRentalRequest, ContactRequest, CustomerReview, SchoolDestination, FleetVehicle, PricingProfile
 from ..utils.csrf import validate_csrf_token
 from ..utils.email_notifications import notify_bus_rental_request, notify_contact_request
+from ..utils.inquiry_confirmation import create_record, dispatch_safely, reference_for, lang
 
 
 from ..utils.spam import protect, score, client_ip
@@ -722,12 +723,22 @@ def anfrage():
         if inquiry.status != "spam":
             attach_attribution(inquiry, "school" if request_kind == "school" else "bus_rental")
         db.session.add(inquiry)
+        if inquiry.status != "spam":
+            db.session.flush()
+            create_record(inquiry, lang(request.form.get("confirmation_language")))
         db.session.commit()
 
+        session.pop("crm_receipt", None)
         if inquiry.status == "spam":
             session["analytics_inquiry_lead"] = "quarantined"
             return redirect(url_for("public.inquiry_confirmation"), code=303)
-        notify_bus_rental_request(inquiry)
+        try:
+            notify_bus_rental_request(inquiry)
+        except Exception:
+            current_app.logger.exception("Office notification failed")
+        ref = reference_for(inquiry)
+        ok, _ = dispatch_safely(inquiry)
+        session["crm_receipt"] = {"reference": ref, "sent": ok, "language": lang(request.form.get("confirmation_language"))}
 
         session["analytics_inquiry_lead"] = "school" if request_kind == "school" else "bus_rental"
         return redirect(url_for("public.inquiry_confirmation"), code=303)
@@ -745,7 +756,8 @@ def inquiry_confirmation():
     lead = session.pop("analytics_inquiry_lead", None)
     if lead is None:
         return redirect(url_for("public.anfrage"), code=303)
-    response = current_app.make_response(render_template("public/bus_rental_thank_you.html", analytics_lead=None if lead == "quarantined" else lead))
+    receipt = session.pop("crm_receipt", None)
+    response = current_app.make_response(render_template("public/bus_rental_thank_you.html", analytics_lead=None if lead == "quarantined" else lead, receipt=receipt))
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Robots-Tag"] = "noindex"
     return response
@@ -850,14 +862,27 @@ def contact_submit():
     if contact_request.status != "spam":
         attach_attribution(contact_request, "contact")
     db.session.add(contact_request)
+    if contact_request.status != "spam":
+        db.session.flush()
+        create_record(contact_request, lang(request.form.get("confirmation_language")))
     db.session.commit()
 
     if contact_request.status != "spam":
-        notify_contact_request(contact_request)
+        try:
+            notify_contact_request(contact_request)
+        except Exception:
+            current_app.logger.exception("Office notification failed")
+        ref = reference_for(contact_request)
+        ok, _ = dispatch_safely(contact_request)
+        if lang(request.form.get("confirmation_language")) == "en":
+            flash(f"Your enquiry was received. Reference: {ref}. " + ("Confirmation email sent." if ok else "Confirmation email could not be sent."), "success")
+        else:
+            flash(f"Ihre Anfrage wurde gespeichert. Anfragenummer: {ref}. " + ("Bestätigungs-E-Mail gesendet." if ok else "Bestätigungs-E-Mail konnte nicht gesendet werden."), "success")
         session["analytics_contact_lead"] = "contact"
     else:
         session.pop("analytics_contact_lead", None)
-    flash("Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.", "success")
+    if contact_request.status == "spam":
+        flash("Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.", "success")
     return redirect(url_for("public.contact"))
 
 @public_bp.route("/ausflugsziele")

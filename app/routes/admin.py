@@ -6,7 +6,7 @@ from urllib.parse import quote
 from pathlib import Path
 
 from flask import (
-    Blueprint, current_app, flash, redirect, render_template, request, session, url_for
+    Blueprint, current_app, flash, redirect, render_template, request, session, url_for, abort, send_file
 )
 from werkzeug.security import check_password_hash
 
@@ -19,7 +19,10 @@ from ..utils.csrf import validate_csrf_token
 from ..utils.slug import slugify
 from ..utils.uploads import save_uploaded_image, media_exists, r2_enabled, r2_client, bucket
 from ..utils.pricing import calculate_price
-from ..utils.email_notifications import get_email_settings, send_test_notification
+from ..utils.email_notifications import get_email_settings, send_test_notification, send_email
+from ..utils.inquiry_confirmation import get_record, reference_for, build_pdf, dispatch, lang, templates, DEFAULTS, mail_text
+from ..models import InquiryConfirmationTemplate
+from io import BytesIO
 
 
 admin_bp = Blueprint("admin", __name__)
@@ -789,6 +792,10 @@ def spam_action(kind):
             item.status = item.spam_previous_status or "new"
             item.spam_previous_status = None
         elif action == "delete" and item.status == "spam":
+            confirmation = get_record(item)
+            if confirmation:
+                db.session.delete(confirmation)
+                db.session.flush()
             db.session.delete(item)
         else:
             continue
@@ -840,7 +847,8 @@ def bus_request_detail(item_id: int):
     return render_template("admin/bus_request_detail.html", item=item, profiles=profiles,
                            school_pricing_mode=is_school_request(item),
                            confirmed_value=db.session.get(MarketingOrderValue,item.id),
-                           ae1_sync_row=db.session.get(AE1OrderSync,item.id), spam_protected=spam_locked(item))
+                           ae1_sync_row=db.session.get(AE1OrderSync,item.id), spam_protected=spam_locked(item),
+                           confirmation=get_record(item), confirmation_reference=reference_for(item), confirmation_kind="bus-rental-requests")
 
 
 @admin_bp.post("/bus-rental-requests/<int:item_id>/status")
@@ -1413,7 +1421,8 @@ def contact_request_detail(item_id: int):
         flash("Kontaktanfrage aktualisiert.", "success")
         return redirect(url_for("admin.contact_request_detail", item_id=item.id))
 
-    return render_template("admin/contact_request_detail.html", item=item)
+    return render_template("admin/contact_request_detail.html", item=item, confirmation=get_record(item),
+                           confirmation_reference=reference_for(item), confirmation_kind="contact-requests")
 
 
 @admin_bp.post("/contact-requests/<int:item_id>/status")
@@ -1445,6 +1454,98 @@ def contact_request_delete(item_id: int):
     return redirect(url_for("admin.contact_request_detail", item_id=item_id))
 
 
+# ---------- CRM-001 customer acknowledgements ----------
+@admin_bp.get("/bus-rental-requests/<int:item_id>/confirmation.pdf")
+@login_required
+def confirmation_pdf(item_id):
+    item = BusRentalRequest.query.get_or_404(item_id)
+    if item.status == "spam":
+        abort(404)
+    record = get_record(item)
+    ref = record.reference if record else reference_for(item)
+    data = record.pdf if record and record.pdf else build_pdf(item, record.language if record else "de", ref)
+    response = send_file(BytesIO(data), mimetype="application/pdf", as_attachment=True, download_name=f"Anfrage_{ref}.pdf", max_age=0)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@admin_bp.post("/<any('bus-rental-requests','contact-requests'):kind>/<int:item_id>/confirmation/resend")
+@login_required
+def confirmation_resend(kind, item_id):
+    model = BusRentalRequest if kind == "bus-rental-requests" else ContactRequest
+    endpoint = "admin.bus_request_detail" if model is BusRentalRequest else "admin.contact_request_detail"
+    target = url_for(endpoint, item_id=item_id)
+    if not require_csrf() or request.form.get("confirm_send") != "yes":
+        flash("Bitte bestätigen Sie den Versand.", "error")
+        return redirect(target)
+    item = model.query.get_or_404(item_id)
+    if item.status == "spam":
+        flash("Keine Bestätigung für Spam-Anfragen.", "error")
+        return redirect(target)
+    try:
+        ok, message = dispatch(item, manual=True, language=lang(request.form.get("confirmation_language")))
+    except Exception:
+        db.session.rollback()
+        current_app.logger.exception("Admin CRM resend failed")
+        ok, message = False, "Bestätigung konnte nicht gesendet werden."
+    flash(message, "success" if ok else "error")
+    return redirect(target)
+
+
+@admin_bp.post("/email-settings/confirmation-test")
+@login_required
+def confirmation_test_email():
+    """Office-only synthetic SMTP preview; never creates a business enquiry."""
+    target = url_for("admin.email_settings")
+    if not require_csrf() or request.form.get("confirm_send") != "yes":
+        return redirect(target)
+    key = request.form.get("template_key")
+    if key not in DEFAULTS:
+        return redirect(target)
+    kind, language = key.split("-")
+    ref = "AE-TEST" if kind == "bus" else "AE-K-TEST"
+    if kind == "bus":
+        item = BusRentalRequest(contact_name="Test Kunde / Test customer", organisation="Austria Express – TEST",
+                                email="test@example.invalid", customer_type="Firma", trip_type="Transfer",
+                                departure_place="Wien", destination="Salzburg", passengers=50,
+                                created_at=utcnow(), req_wc=True, req_wifi=True,
+                                route_description="TEST – keine echte Anfrage / not a real enquiry")
+    else:
+        item = ContactRequest(name="Test Kunde / Test customer", email="test@example.invalid", message="TEST", created_at=utcnow())
+    try:
+        subject, body = mail_text(item, language, ref)
+        attachment = (f"Anfrage_{ref}.pdf", build_pdf(item, language, ref)) if kind == "bus" else None
+        ok, _ = send_email("[TEST – CRM-001] " + subject, body, attachment=attachment)
+    except Exception:
+        current_app.logger.exception("CRM test email failed")
+        ok = False
+    flash("CRM-Test-E-Mail an die konfigurierte Büroadresse gesendet." if ok else "CRM-Test-E-Mail konnte nicht gesendet werden.", "success" if ok else "error")
+    return redirect(target)
+
+
+@admin_bp.post("/email-settings/confirmation-templates")
+@login_required
+def confirmation_templates_save():
+    target = url_for("admin.email_settings")
+    if not require_csrf():
+        return redirect(target)
+    key = request.form.get("template_key")
+    subject = request.form.get("subject", "").strip()
+    body = request.form.get("body", "").strip()
+    if key not in DEFAULTS or not subject or len(subject) > 180 or any(c in subject for c in "\r\n\x00") or not body or len(body) > 6000 or "\x00" in body:
+        flash("Bitte prüfen Sie Betreff und Text.", "error")
+        return redirect(target)
+    row = db.session.get(InquiryConfirmationTemplate, key)
+    if not row:
+        row = InquiryConfirmationTemplate(key=key)
+        db.session.add(row)
+    row.subject = subject
+    row.body = body
+    db.session.commit()
+    flash("Bestätigungsvorlage gespeichert.", "success")
+    return redirect(target)
+
+
 # ---------- Email Notifications ----------
 @admin_bp.route("/email-settings", methods=["GET", "POST"])
 @login_required
@@ -1463,7 +1564,7 @@ def email_settings():
 
         return redirect(url_for("admin.email_settings"))
 
-    return render_template("admin/email_settings.html", settings=settings)
+    return render_template("admin/email_settings.html", settings=settings, confirmation_templates=templates())
 
 
 

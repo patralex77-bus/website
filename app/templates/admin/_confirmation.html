@@ -1,0 +1,36 @@
+{% if item.status != 'spam' %}
+<section class="mb-6 rounded-2xl bg-white p-5 shadow-sm">
+  <h2 class="text-xl font-black">Kundenbestätigung</h2>
+  <div class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+    <div><strong>Anfragenummer:</strong> {{ confirmation.reference if confirmation else confirmation_reference }}</div>
+    <div><strong>Status:</strong>
+      {% if not confirmation %}Nicht versendet (Bestandsanfrage)
+      {% elif confirmation.status == 'sent' %}<span class="font-bold text-green-700">Gesendet</span>
+      {% elif confirmation.status == 'failed' %}<span class="font-bold text-red-700">Fehlgeschlagen</span>
+      {% elif confirmation.status == 'sending' %}<span class="font-bold text-amber-700">Versand läuft / unklar</span>
+      {% else %}Ausstehend{% endif %}
+    </div>
+    {% if confirmation %}
+    <div><strong>Sprache:</strong> {{ 'English' if confirmation.language == 'en' else 'Deutsch' }}</div>
+    <div><strong>Versuche:</strong> {{ confirmation.attempts }}</div>
+    {% if confirmation.attempted_at %}<div><strong>Letzter Versuch (UTC):</strong> {{ confirmation.attempted_at.strftime('%d.%m.%Y %H:%M') }}</div>{% endif %}
+    {% if confirmation.sent_at %}<div><strong>Zuletzt gesendet (UTC):</strong> {{ confirmation.sent_at.strftime('%d.%m.%Y %H:%M') }}</div>{% endif %}
+    {% if confirmation.last_error %}<p class="text-red-700">{{ confirmation.last_error }}</p>{% endif %}
+    {% endif %}
+  </div>
+  <div class="mt-4 flex flex-wrap items-end gap-3">
+    {% if confirmation_kind == 'bus-rental-requests' %}
+    <a class="rounded-xl border border-slate-300 px-4 py-2 font-bold" href="{{ url_for('admin.confirmation_pdf', item_id=item.id) }}">Anfragebestätigung (PDF)</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('admin.confirmation_resend', kind=confirmation_kind, item_id=item.id) }}" class="flex flex-wrap items-center gap-3">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      {% if not confirmation %}
+      <label class="text-sm">Sprache <select name="confirmation_language" class="field"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+      {% endif %}
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="confirm_send" value="yes" required> E-Mail an {{ item.email }} bestätigen</label>
+      <button class="rounded-xl bg-red-700 px-4 py-2 font-bold text-white" type="submit">{{ 'Bestätigung erneut senden' if confirmation and confirmation.attempts else 'Bestätigung senden' }}</button>
+    </form>
+  </div>
+  {% if confirmation and confirmation.status == 'sending' %}<p class="mt-2 text-sm text-slate-600">Bei unklarem Versandstatus erst nach 5 Minuten erneut versuchen. Prüfen Sie vorher, ob die E-Mail angekommen ist.</p>{% endif %}
+</section>
+{% endif %}

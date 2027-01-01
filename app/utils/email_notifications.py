@@ -73,7 +73,7 @@ def _format_from(settings: dict[str, Any]) -> str:
     return f"{name} <{email}>"
 
 
-def send_email(subject: str, body: str, *, reply_to: str | None = None, to_email: str | None = None) -> tuple[bool, str]:
+def send_email(subject: str, body: str, *, reply_to: str | None = None, to_email: str | None = None, attachment: tuple[str, bytes] | None = None) -> tuple[bool, str]:
     settings = get_email_settings()
 
     if not settings["enabled"]:
@@ -95,6 +95,9 @@ def send_email(subject: str, body: str, *, reply_to: str | None = None, to_email
         msg["Reply-To"] = reply_to
 
     msg.set_content(body)
+    if attachment:
+        filename, content = attachment
+        msg.add_attachment(content, maintype="application", subtype="pdf", filename=filename)
 
     try:
         if settings["use_ssl"]:
